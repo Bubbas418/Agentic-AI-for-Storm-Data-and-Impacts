@@ -33,6 +33,7 @@ def main():
                     CZ_NAME AS cz_name,
                     STATE_FIPS AS state_fips,
                     WFO AS wfo,
+                    CZ_TIMEZONE AS cz_timezone,
                     BEGIN_LOCATION AS begin_location,
                     END_LOCATION AS end_location,
                     SOURCE AS source,
