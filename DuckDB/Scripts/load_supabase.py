@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 
 import duckdb
@@ -37,91 +38,65 @@ def safe_error_reason(error):
     return "Database operation failed. Raw error hidden to protect credentials."
 
 
+# Tables this script is allowed to copy (names are inserted into SQL, so only
+# known names are accepted).
+ALLOWED_TABLES = ("storm_clean", "storm_patterns", "storm_itemsets", "storm_outliers")
+
+
 def main():
+    # Usage: python load_supabase.py [table ...]   (default: storm_clean)
+    tables = sys.argv[1:] or ["storm_clean"]
+    unknown = [t for t in tables if t not in ALLOWED_TABLES]
+    if unknown:
+        raise SystemExit(f"Unknown table(s): {', '.join(unknown)}. Allowed: {', '.join(ALLOWED_TABLES)}")
+
     # Read credentials from .env
     load_dotenv()
     db_url = os.environ.get("SUPABASE_DB_URL")
-
     if not db_url:
-        raise SystemExit(
-            "SUPABASE_DB_URL is missing from your environment."
-        )
+        raise SystemExit("SUPABASE_DB_URL is missing from your environment.")
 
     # Connect to existing DuckDB database
     db_path = Path(DATA_DIR) / "storm.duckdb"
-
     if not db_path.is_file():
-        raise SystemExit(
-            f"Local database not found: {db_path}"
-        )
+        raise SystemExit(f"Local database not found: {db_path}")
 
     stage = "opening DuckDB"
-
+    results = []
     try:
         with duckdb.connect(str(db_path)) as con:
-
-            # Count local rows
-            stage = "counting local rows"
-
-            local_count = con.execute("""
-                SELECT COUNT(*) FROM storm_clean
-            """).fetchall()[0][0]
-
-            print(f"Local storm_clean rows: {local_count:,}")
-
-            # PostgreSQL extension
             stage = "loading PostgreSQL extension"
-
             con.execute("INSTALL postgres")
             con.execute("LOAD postgres")
 
-            # Attach Supabase database
             stage = "connecting to Supabase"
-
             escaped_url = db_url.replace("'", "''")
+            con.execute(f"ATTACH '{escaped_url}' AS supa (TYPE postgres)")
 
-            con.execute(
-                f"ATTACH '{escaped_url}' AS supa (TYPE postgres)"
-            )
+            for table in tables:
+                stage = f"counting local rows in {table}"
+                local_count = con.execute(f"SELECT COUNT(*) FROM {table}").fetchall()[0][0]
+                print(f"Local {table} rows: {local_count:,}")
 
-            # Replace remote table
-            stage = "dropping old Supabase table"
+                # Replace remote table
+                stage = f"dropping old Supabase table {table}"
+                con.execute(f"DROP TABLE IF EXISTS supa.public.{table}")
 
-            con.execute("""
-                DROP TABLE IF EXISTS supa.public.storm_clean
-            """)
+                stage = f"uploading {table}"
+                con.execute(f"CREATE TABLE supa.public.{table} AS SELECT * FROM {table}")
 
-            stage = "uploading storm_clean"
-
-            con.execute("""
-                CREATE TABLE supa.public.storm_clean AS
-                SELECT * FROM storm_clean
-            """)
-
-            # Check uploaded rows
-            stage = "checking Supabase row count"
-
-            remote_count = con.execute("""
-                SELECT COUNT(*)
-                FROM supa.public.storm_clean
-            """).fetchall()[0][0]
+                stage = f"checking Supabase row count for {table}"
+                remote_count = con.execute(f"SELECT COUNT(*) FROM supa.public.{table}").fetchall()[0][0]
+                print(f"Supabase public.{table} rows: {remote_count:,}")
+                results.append((table, local_count, remote_count))
 
     except (duckdb.Error, OSError) as error:
-        raise SystemExit(
-            f"Failed while {stage}: {safe_error_reason(error)}"
-        ) from None
+        raise SystemExit(f"Failed while {stage}: {safe_error_reason(error)}") from None
 
-    print(
-        f"Supabase public.storm_clean rows: {remote_count:,}"
-    )
-
-    if remote_count != local_count:
-        raise SystemExit(
-            f"Row count mismatch! "
-            f"Local: {local_count:,}, "
-            f"Supabase: {remote_count:,}"
-        )
-
+    mismatched = [r for r in results if r[1] != r[2]]
+    if mismatched:
+        raise SystemExit("Row count mismatch: " + "; ".join(
+            f"{t} local {l:,} vs Supabase {r:,}" for t, l, r in mismatched))
     print("Row counts match.")
 
 
