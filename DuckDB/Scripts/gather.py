@@ -14,7 +14,7 @@ from pathlib import Path
 import duckdb
 
 # Where the raw files live, and the filename pattern for the 29 yearly files
-DATA_DIR = Path(r"C:\Users\mike\storm-data")
+DATA_DIR = Path.home() / "storm-data"
 FILE_PATTERN = (
 	"StormEvents_details-ftp_v1.0_d[0-9][0-9][0-9][0-9]"
 	"_c[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].csv.gz"
