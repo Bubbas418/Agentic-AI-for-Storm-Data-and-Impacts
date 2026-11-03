@@ -40,7 +40,8 @@ def safe_error_reason(error):
 
 # Tables this script is allowed to copy (names are inserted into SQL, so only
 # known names are accepted).
-ALLOWED_TABLES = ("storm_clean", "storm_patterns", "storm_itemsets", "storm_outliers")
+ALLOWED_TABLES = ("storm_clean", "storm_patterns", "storm_itemsets", "storm_outliers",
+                  "storm_predictions", "storm_model_metrics")
 
 
 def main():
