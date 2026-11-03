@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import duckdb
@@ -6,7 +7,8 @@ import pandas as pd
 from lightgbm import LGBMClassifier, early_stopping, log_evaluation
 from sklearn.metrics import confusion_matrix, f1_score, recall_score
 
-DB_PATH = Path.home() / "storm-data" / "storm.duckdb"
+DATA_FOLDER = Path.home() / "storm-data"
+DB_PATH = DATA_FOLDER / "storm.duckdb"
 LABELS = ["none", "minor", "significant", "severe"]
 CATEGORICAL = ["event_type", "magnitude_type", "cz_name"]
 FEATURES = ["event_type", "magnitude", "magnitude_type", "cz_name", "month"]
@@ -56,9 +58,16 @@ def main():
 
         # Only learn possible category names from TRAINING rows.
         # Anything new in validation/test becomes NaN, which LightGBM can use.
+        category_lists = {}
         for col in CATEGORICAL:
-            categories = pd.Index(train[col].dropna().unique())
+            # Convert categories to strings so we can save them in a JSON file.
             for frame in [train, val, test]:
+                frame[col] = frame[col].astype("string")
+            categories = train[col].dropna().unique().tolist()
+            category_lists[col] = categories
+            for frame in [train, val, test]:
+                # Blank out values not seen in training first (avoids the pandas warning).
+                frame[col] = frame[col].where(frame[col].isin(categories))
                 frame[col] = pd.Categorical(frame[col], categories=categories)
 
         for frame in [train, val, test]:
@@ -103,6 +112,24 @@ def main():
         predicted = model.predict(X_test)
         probabilities = model.predict_proba(X_test)
         print(f"Best boosting iteration: {model.best_iteration_}")
+        print()
+
+        # Keep the trained model for scoring new storms later.
+        model_path = DATA_FOLDER / "severity_lgbm.txt"
+        metadata_path = DATA_FOLDER / "severity_categories.json"
+        model.booster_.save_model(str(model_path))
+        metadata = {
+            "features": FEATURES,
+            "categorical_columns": CATEGORICAL,
+            "categories": category_lists,
+            "classes": model.classes_.tolist(),
+            "best_iteration": int(model.best_iteration_),
+        }
+        with metadata_path.open("w", encoding="utf-8") as file:
+            json.dump(metadata, file, indent=2)
+        print(f"Saved model: {model_path}")
+        print(f"Saved categories: {metadata_path}")
+        print("New storms must use the same feature order and category lists.")
         print()
 
         scores = [
