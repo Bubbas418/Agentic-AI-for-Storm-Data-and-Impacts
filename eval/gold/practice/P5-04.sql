@@ -1,5 +1,3 @@
-Γöé
-Γùç  Downloading snippet...
 SELECT event_id, begin_timestamp, cz_name, magnitude, magnitude_type,
        damage_property_usd,
        CASE WHEN magnitude < 50 THEN 'Low wind, high damage'
