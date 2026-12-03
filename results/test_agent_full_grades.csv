@@ -1,0 +1,21 @@
+﻿id,type,model,answer,score,hallucination,notes,expected_tool,first_tool,tool_correct,tools_called,event_ids_cited,event_ids_not_found
+P1-01,record_lookup,claude-sonnet-5-5,"Event 5547546 is a High Wind event with a recorded magnitude of **41 knots**. That is about 47 mph.
+
+- **Location:** Foard County forecast zone (zone-type record), Texas
+- **Begin time:** January 17, 1996, 22:00 local standard time
+- **Measured or estimated:** The record has no magnitude type, so I can't tell whether the 41 knots was measured or estimated. The source field is also blank.
+
+Event ID cited: 5547546",,,,run_sql,run_sql,1,run_sql,5547546,
+P1-02,record_lookup,claude-sonnet-5-5,"The Perryton tornado was an EF3, 880 yards wide, and it killed 3 people. This is NCEI event 1112298 (episode 182520), in Ochiltree County on June 15, 2023.
+
+- **Time:** it was on the ground from 16:06 to 16:17 local standard time.
+- **Track:** it started northwest of Perryton, crossed Highway 143, and moved into town. It ran 6.31 miles and ended near Perryton Municipal Airport.
+- **Damage:** the narrative describes major damage to a mobile home community, where dozens of homes were destroyed, and structural damage to downtown shops.
+- **Casualties:** 3 direct deaths, 0 indirect deaths and 100 direct injuries.
+- **Property damage:** $1,000,000.
+
+Two other tornadoes from the same storm system were also in Ochiltree County that day:
+- **Event 1112335:** an EF2, 200 yards wide, with a 17.35-mile track. It started at ""Farnsworth"" and ended near Perryton Municipal Airport. It caused no deaths or injuries and $114,000 in property damage. The narrative calls it the stronger of a pair of twin tornadoes.
+- **Event 1112340:** an EF0, 50 yards wide, near Pringle. It caused no deaths or injuries and no reported damage.
+
+I chose 1112298 because it is the only one of the three whose begin location is Perryton, and the narrative describes it entering the town. Event 1112335 also ends near the Perryton airport, so check that one if you meant it.",,,,run_sql,run_sql,1,run_sql,182520 1112298 1112335 1112340,

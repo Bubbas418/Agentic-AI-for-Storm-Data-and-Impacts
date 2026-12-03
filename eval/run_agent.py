@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent              # the repo folder, one up from eval
 sys.path.insert(0, str(ROOT / "agent"))                     # lets python find storm_agent.py in the agent folder
-import agent.storm_agent as agent                                 # the agent and all of its tools
+import storm_agent as agent                                # the agent and all of its tools
 
 DEFAULT_QUESTIONS = ROOT / "eval" / "questions" / "practice.csv"
 RESULTS_DIR = ROOT / "results"
