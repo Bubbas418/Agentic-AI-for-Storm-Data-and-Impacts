@@ -1,0 +1,622 @@
+﻿id,type,model,answer,score,hallucination,notes,expected_tool,first_tool,tool_correct,tools_called,event_ids_cited,event_ids_not_found
+P1-01,record_lookup,claude-sonnet-5-5,"Event 5547546 is a High Wind event in Foard County, Texas. It began on 1996-01-17 at 22:00 local standard time. The recorded wind speed is **41 knots**, which is about 47 mph.
+
+The record has no magnitude type, so I can't tell whether the speed was measured or estimated. It also has no source listed.",,,,run_sql,run_sql,1,run_sql,5547546,
+P1-02,record_lookup,claude-sonnet-5-5,"The Perryton tornado is NCEI event **1112298**, on June 15, 2023, in Ochiltree County.
+
+- **EF rating:** EF3.
+- **Width:** 880 yards.
+- **Deaths:** 3 direct deaths and 0 indirect deaths.
+
+The track started northwest of Perryton at about 36.41°N, 100.83°W. It ran 6.31 miles, from 16:06 to 16:17 local standard time. It crossed Highway 143 and moved into town. There were 100 direct injuries and about $1,000,000 in property damage. The narrative describes dozens of mobile homes destroyed and structural damage to downtown shops.
+
+Two other Ochiltree County tornadoes from the same storm system (episode 182520) on that day could be confused with it:
+- **Event 1112335:** EF2, 200 yards wide, 17.35 miles long. It began near Farnsworth and ended at Perryton Municipal Airport. It killed no one.
+- **Event 1112340:** EF0, 50 yards wide, 12.26 miles long. It began and ended near Pringle. It killed no one.
+
+I chose event 1112298 because its begin location is Perryton and its narrative describes damage in the town.",,,,run_sql,run_sql,1,run_sql,182520 1112298 1112335 1112340,
+P1-03,record_lookup,claude-sonnet-5-5,"Three tornado records in the data start in Jarrell (Williamson County) in May 1997. All three are from the same storm episode, 2063121, on 27 May 1997. The one you most likely mean is the large F5 tornado, event **5598913**.
+
+**Event 5598913 (the main one)**
+- **Time:** 2:40 pm to 2:53 pm local standard time.
+- **Start and end:** it began at 30.82, -97.62 and ended at 30.77, -97.67. NCEI lists the start location as Jarrell and the end location as Jarrell.
+- **Distance traveled:** 5.1 miles. The path was 650 yards wide.
+- **Rating:** F5.
+- **Deaths:** 27 direct and 0 indirect.
+- **Injuries:** 12 direct and 0 indirect.
+- **Damage:** $40,000,000 to property and $100,000 to crops, $40,100,000 in total (1997 dollars).
+- The source and event narrative fields are empty for this record.
+
+**Two other Jarrell tornadoes in the same episode**
+
+| Event ID | Time | Length | Width | Rating | Deaths | Injuries | Damage |
+|---|---|---|---|---|---|---|---|
+| 5598911 | 2:25 pm to 2:33 pm | 2.0 mi | 200 yd | F2 | 0 | 0 | $0 |
+| 5598912 | 2:35 pm to 2:39 pm | 0.5 mi | 150 yd | F2 | 0 | 0 | $0 |
+
+If you meant one of the smaller two, they traveled 2.0 and 0.5 miles, and no one died in either. The 27 deaths are all recorded under event 5598913.",,,,run_sql,run_sql,1,run_sql,2063121 5598911 5598912 5598913,2063121
+P1-04,record_lookup,claude-sonnet-5-5,"The episode has one waterspout, event ID **5724768**.
+
+- **Where it began:** Crystal Beach, in Galveston County, Texas. The NWS office is HGX. The record has no begin latitude or longitude, so the place name is all it gives.
+- **When:** 5 July 1999 at 08:30 local standard time.
+- **Who reported it:** A trained spotter.
+
+The same episode also has a Funnel Cloud, event ID 5724769. It began at 05:55 near Jamaica Beach, also in Galveston County, and was also reported by a trained spotter. It isn't the waterspout you asked about.",,,,run_sql,run_sql,1,run_sql,5724768 5724769,
+P1-05,record_lookup,claude-sonnet-5-5,"Event 5535984 doesn't say what caused it. The data has no recorded cause for this event.
+
+- **Event:** Flood in Jefferson County (a county-level record), Texas. It began 1996-01-26 10:00 and ended 15:00, local standard time. It is part of episode 1000117.
+- **Cause field:** `flood_cause` is empty, so no cause such as heavy rain was recorded.
+- **Source:** The reporting source is also empty.
+- **Event narrative:** There isn't one.
+- **Episode narrative:** It says only, ""Several streets and underpasses were impassable due to high water."" That describes the effect, not the cause.
+- **Impacts:** Deaths and injuries are both 0. Damage isn't reported (NULL).
+
+I can't tell you what caused the flooding without guessing. If you'd like, I can look at other events in episode 1000117 or other Jefferson County events from the same dates. Their records might include a cause.",,,,run_sql,run_sql,1,run_sql,1000117 5535984,1000117
+P2-01,count,claude-sonnet-5-5,"There were **126 hail events** in Lubbock County (county-type zone, `cz_type = 'C'`) with a reported hailstone size from 1.75 to 2.75 inches. I counted both endpoints as inside the range, and the smallest and largest sizes in the set are exactly 1.75 and 2.75 inches. Each hail event is one row in the data, so I'm treating one event as one hail storm report.
+
+NCEI event IDs (all 126):
+
+31342, 100119, 100120, 100136, 111791, 157238, 157239, 157240, 168771, 169727, 243531, 265598, 279610, 279622, 279634, 368935, 369824, 370075, 370076, 377069, 511741, 567021, 571660, 700064, 746392, 746610, 811767, 812010, 823608, 823739, 823743, 823744, 823836, 824127, 824142, 824146, 826932, 826934, 826936, 873741, 884731, 888717, 888738, 888984, 953089, 1092973, 1098455, 1166225, 1171401, 5135525, 5135526, 5138691, 5138692, 5149522, 5239189, 5240851, 5247912, 5248454, 5296547, 5296548, 5296915, 5296921, 5302817, 5302820, 5303020, 5303021, 5303023, 5303028, 5303031, 5349192, 5366625, 5367490, 5367491, 5367600, 5367784, 5367786, 5367787, 5367788, 5417634, 5419666, 5452229, 5452231, 5452232, 5452241, 5452243, 5452341, 5452447, 5452448, 5452449, 5452451, 5452452, 5464615, 5465561, 5465697, 5465698, 5465699, 5465701, 5465702, 5465822, 5465823, 5505204, 5505383, 5571620, 5571621, 5571622, 5571626, 5571627, 5571635, 5579591, 5579596, 5579791, 5579793, 5598379, 5598380, 5598382, 5603879, 5606868, 5606996, 5654667, 5696710, 5697598, 5698077, 5704616, 5717195, 5717202, 5717204",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql > run_sql > run_sql,31342 100119 100120 100136 111791 157238 157239 157240 168771 169727 243531 265598 279610 279622 279634 368935 369824 370075 370076 377069 511741 567021 571660 700064 746392 746610 811767 812010 823608 823739 823743 823744 823836 824127 824142 824146 826932 826934 826936 873741 884731 888717 888738 888984 953089 1092973 1098455 1166225 1171401 5135525 5135526 5138691 5138692 5149522 5239189 5240851 5247912 5248454 5296547 5296548 5296915 5296921 5302817 5302820 5303020 5303021 5303023 5303028 5303031 5349192 5366625 5367490 5367491 5367600 5367784 5367786 5367787 5367788 5417634 5419666 5452229 5452231 5452232 5452241 5452243 5452341 5452447 5452448 5452449 5452451 5452452 5464615 5465561 5465697 5465698 5465699 5465701 5465702 5465822 5465823 5505204 5505383 5571620 5571621 5571622 5571626 5571627 5571635 5579591 5579596 5579791 5579793 5598379 5598380 5598382 5603879 5606868 5606996 5654667 5696710 5697598 5698077 5704616 5717195 5717202 5717204,31342 100119 100120 100136 111791 157238 157239 157240 168771 169727 243531 265598 279610 279622 279634 368935 369824 377069 5464615 5465697 5465698 5465699 5465701 5465823 5505204 5505383
+P2-02,count,claude-sonnet-5-5,"Travis County had **15 flash flood events** from April through June 2015. All 15 are county-level records (cz_type C).
+
+NCEI event IDs: 577315, 577316, 577317, 577319, 577320, 577321, 577766, 578325, 581120, 581924, 581935, 585575, 591101, 591113, 591119.
+
+I filtered on event_type = 'Flash Flood', year = 2015, month 4–6 and cz_name = 'TRAVIS'. I used the month column as recorded and did not check it against the begin timestamps.",,,,run_sql,run_sql,1,run_sql,577315 577316 577317 577319 577320 577321 577766 578325 581120 581924 581935 585575 591101 591113 591119,
+P2-03,count,claude-sonnet-5-5,"**61** Tarrant County thunderstorm wind events from 2010 to 2020 had a wind speed of at least 60 knots and a property damage amount above $0.
+
+- Tarrant County had 290 thunderstorm wind events in those years, and 71 of them had a magnitude of 60 knots or more.
+- Of those 71, 61 recorded property damage above $0. The other 10 recorded $0 damage. None had a missing damage value.
+- Each of these events is a thunderstorm wind record, so the damage is the amount NCEI logged for that event. The data doesn't separately attribute damage to the wind.
+- I counted county records only (`cz_type` = 'C'), using the `cz_name` 'TARRANT'.
+
+**NCEI event IDs (61):**
+250250, 260683, 306243, 306263, 306269, 306806, 311122, 311130, 313101, 322189, 348647, 379816, 386449, 386456, 406665, 406940, 445042, 544934, 544991, 545191, 569728, 569729, 569730, 570357, 570361, 570366, 570489, 570492, 570495, 572993, 572997, 574323, 574328, 576820, 624674, 624676, 624687, 624893, 625764, 685721, 685722, 685723, 685724, 685725, 685726, 685727, 690158, 690159, 713363, 808694, 815574, 818815, 828794, 834111, 834323, 838592, 839367, 841090, 841091, 841104, 917483",,,,run_sql,run_sql,1,run_sql > run_sql,250250 260683 306243 306263 306269 306806 311122 311130 313101 322189 348647 379816 386449 386456 406665 406940 445042 544934 544991 545191 569728 569729 569730 570357 570361 570366 570489 570492 570495 572993 572997 574323 574328 576820 624674 624676 624687 624893 625764 685721 685722 685723 685724 685725 685726 685727 690158 690159 713363 808694 815574 818815 828794 834111 834323 838592 839367 841090 841091 841104 917483,
+P2-04,count,claude-sonnet-5-5,"**59 of the 515 tornadoes reported by the Fort Worth NWS office (WFO FWD) from February 2007 through December 2024 were rated EF2 or higher.** That is about 11.5%.
+
+Breakdown by rating:
+
+| Rating | Tornadoes |
+|---|---|
+| EF0 | 304 |
+| EF1 | 129 |
+| EF2 | 41 |
+| EF3 | 14 |
+| EF4 | 4 |
+| Unrated | 23 |
+
+- **Unrated tornadoes:** The 23 unrated tornadoes are not counted as EF2 or higher. If some of them were actually EF2+, the true number could be higher.
+- **EF5:** None were recorded.
+- **Date range:** I counted events with a begin timestamp from 2007-02-01 through 2024-12-31. The EF scale replaced the F-scale in February 2007.
+
+NCEI event IDs for the 59 EF2+ tornadoes:
+53482, 94248, 141727, 209830, 210499, 260342, 261942, 307405, 377573, 377580, 377586, 377596, 378595, 443090, 443356, 570339, 575796, 575884, 606461, 606463, 606471, 606472, 606480, 666461, 683246, 683249, 683250, 683254, 683255, 815344, 828780, 828790, 833864, 856409, 856477, 886675, 887038, 928029, 947893, 959710, 1013705, 1014168, 1022566, 1022969, 1062581, 1062583, 1062584, 1065981, 1065986, 1065999, 1066000, 1066002, 1175248, 1177740, 1180126, 1182258, 1182278, 1182292, 1182315
+
+The EF4 events are among these IDs. One of them is 1062581, which I know is rated 4. I did not check which IDs are the other three.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,53482 94248 141727 209830 210499 260342 261942 307405 377573 377580 377586 377596 378595 443090 443356 570339 575796 575884 606461 606463 606471 606472 606480 666461 683246 683249 683250 683254 683255 815344 828780 828790 833864 856409 856477 886675 887038 928029 947893 959710 1013705 1014168 1022566 1022969 1062581 1062583 1062584 1065981 1065986 1065999 1066000 1066002 1175248 1177740 1180126 1182258 1182278 1182292 1182315,
+P2-05,count,claude-sonnet-5-5,"**44 Texas wildfires** had reported property damage between $1,000,000 and $10,000,000, counting both endpoints. Damage is in dollars of the year of each event. Events with no reported damage (NULL) can't be counted.
+
+The endpoint events matter for the count:
+- 12 events were exactly $1,000,000: 75382, 75431, 91493, 164843, 168270, 257945, 296127, 298325, 329092, 349880, 1050753, 5488393.
+- 5 events were exactly $10,000,000: 152703, 285762, 349874, 509182, 1205796.
+- If you exclude both endpoints, the count is 44 − 17 = 27.
+
+All 44 NCEI event IDs:
+75382, 75431, 82585, 91493, 152703, 155726, 164804, 164843, 168270, 257945, 278133, 285762, 285994, 296121, 296127, 298275, 298276, 298325, 314245, 329092, 338814, 338833, 338983, 343623, 347948, 348011, 349605, 349874, 349877, 349878, 349879, 349880, 509182, 854165, 854173, 1000159, 1050753, 1134084, 1136028, 1205796, 5488393, 5488451, 5492845, 5492846",,,,run_sql,run_sql,1,run_sql > run_sql,75382 75431 82585 91493 152703 155726 164804 164843 168270 257945 278133 285762 285994 296121 296127 298275 298276 298325 314245 329092 338814 338833 338983 343623 347948 348011 349605 349874 349877 349878 349879 349880 509182 854165 854173 1000159 1050753 1134084 1136028 1205796 5488393 5488451 5492845 5492846,
+P3-01,ranking,claude-sonnet-5-5,"Here are the five largest hailstones recorded in Texas from 2015 to 2024, ranked by stone size. No other events tie with the 5th-place stone, so these five are the full list.
+
+| Rank | Event ID | Date and time (local standard) | County and nearest town | Hail size (in) | Source | Property damage |
+|---|---|---|---|---|---|---|
+| 1 | 1174108 | 2024-06-02 18:35 | Swisher, near Vigo Park | 7.02 | Storm Chaser | $0 |
+| 2 | 956759 | 2021-04-28 18:35 | Medina, near Hondo | 6.42 | NWS Storm Survey | not reported |
+| 3 | 1181331 | 2024-05-09 18:21 | Blanco, near Johnson City | 6.12 | Public | $10,000,000 |
+| 4 (tie) | 1174109 | 2024-06-02 20:03 | Briscoe, near Caprock Canyons State Park | 6.00 | Storm Chaser | not reported |
+| 4 (tie) | 956730 | 2021-04-28 18:35 | Medina, near Hondo | 6.00 | Public | $0 |
+
+- **Ties:** Two events tie at 6.00 inches, so I've listed both at rank 4.
+- **Injuries and deaths:** None of the five has any direct injuries or deaths recorded.
+- **Damage:** Damage figures are as reported in the database. A ""not reported"" entry means the field is empty, not that the damage was $0.
+
+Event IDs cited: 1174108, 956759, 1181331, 1174109, 956730.",,,,run_sql,run_sql,1,run_sql,956730 956759 1174108 1174109 1181331,
+P3-02,ranking,claude-sonnet-5-5,"The top 3 thunderstorm wind events in El Paso County (county-type records) for 2021 by wind speed are below. The 3rd-place speed is tied among three events, so the list has 4 events.
+
+| Rank | Event ID | Date and time (local standard) | Wind speed | Type | Location | Source | Property damage |
+|---|---|---|---|---|---|---|---|
+| 1 | 968958 | 2021-06-27 13:25 | 54 kt | Measured (MG) | Tobin | Trained Spotter | $0 |
+| 2 (tie) | 972295 | 2021-07-11 19:00 | 52 kt | Estimated (EG) | Canutillo | Broadcast Media | $25,000 |
+| 2 (tie) | 972298 | 2021-07-11 19:10 | 52 kt | Estimated (EG) | Montoya | Broadcast Media | $0 |
+| 2 (tie) | 972301 | 2021-07-11 19:15 | 52 kt | Estimated (EG) | Montoya | Broadcast Media | $0 |
+
+The highest wind speed was 54 knots, event 968958. The next three events are tied at 52 knots, so they share second place. All three of them occurred on July 11, 2021.",,,,run_sql,run_sql,1,run_sql,968958 972295 972298 972301,
+P3-03,ranking,claude-sonnet-5-5,"**Top 5 NWS offices by property plus crop damage from Hail and Thunderstorm Wind events in Texas, 2010–2024**
+
+| Rank | Office | Property + crop damage | Property | Crop | Events |
+|---|---|---|---|---|---|
+| 1 | FWD (Fort Worth/Dallas) | $5,963,733,400 | $5,962,511,400 | $1,222,000 | 7,973 |
+| 2 | EWX (Austin/San Antonio) | $2,020,496,400 | $2,020,496,400 | $0 | 3,347 |
+| 3 | LUB (Lubbock) | $1,428,810,050 | $1,212,035,050 | $216,775,000 | 2,395 |
+| 4 | AMA (Amarillo) | $548,155,800 | $548,121,800 | $34,000 | 4,492 |
+| 5 | SJT (San Angelo) | $414,109,800 | $414,109,800 | $0 | 3,151 |
+
+No offices are tied at the cutoff, so the list has exactly five.
+
+Each total comes from thousands of events, so I can't list every event ID. These are the largest single events in each office's total:
+- **FWD:** 386504 (Dallas hail, 2012, $900M), 510755 (Denton hail, 2014, $500M) and 1100485 (Collin hail, 2023, $400M).
+- **EWX:** 623870 (Bexar hail, 2016, $1.36B), 1140580 (Travis hail, 2023, $300M) and 1140534 (Williamson hail, 2023, $300M).
+- **LUB:** 445001 (Lubbock thunderstorm wind, 2013, $400.1M), 567053 (Lubbock hail, 2015, $300M) and 567048 (Hale hail, 2015, $300M).
+- **AMA:** 459305 (Potter hail, 2013, $200M), 459316 (Potter hail, 2013, $100M) and 459324 (Potter hail, 2013, $50M).
+- **SJT:** 530050 (Taylor hail, 2014, $400M), 706061 (Tom Green thunderstorm wind, 2017, $7M) and 530046 (Taylor hail, 2014, $4M).
+
+**Caveats**
+- I counted events with no reported damage (NULL) as $0. This affects AMA most, with 956 such events. LUB has 235, EWX 173, FWD 5 and SJT 1. Those offices' true totals could be somewhat higher.
+- Damage is in dollars of the year each event occurred, with no inflation adjustment.
+- A few single events dominate several totals. Event 623870 is about two-thirds of EWX's total. Event 530050 is about 97% of SJT's.",,,,run_sql,run_sql,1,run_sql > run_sql,386504 445001 459305 459316 459324 510755 530046 530050 567048 567053 623870 706061 1100485 1140534 1140580,
+P3-04,ranking,claude-sonnet-5-5,"**Top 5 event types by injuries in Dallas County and Dallas zone, 2000–2024**
+
+The counts add direct and indirect injuries. Only Dallas zone events (heat, winter) and Dallas county events (tornado) have injuries at the top of the list. I matched on the name ""DALLAS"" in both county and zone records. There are no ties in the top 5.
+
+| Rank | Event type | Total injuries | NCEI event IDs with injuries |
+|---|---|---|---|
+| 1 | Excessive Heat | 1,403 | 340986, 1138679, 1138728 |
+| 2 | Heat | 712 | 322063, 324042, 344080, 646559, 646561, 1142750, 1142912 |
+| 3 | Tornado | 481 | 260342, 377444, 377596, 606471 |
+| 4 | Winter Weather | 88 (2 direct, 86 indirect) | 11152, 145445, 210548, 215160, 941524, 941525 |
+| 5 | Ice Storm | 55 (all indirect) | 10036, 149357 |
+
+- **Excessive Heat:** Two events in 2023 account for most of the total. Event 1138728 (2023-08-17) has 806 injuries and event 1138679 (2023-08-01) has 467. Event 340986 (2011-08-01) adds 130.
+- **Heat:** The largest events are 324042 (2011-07-01, 223 injuries), 344080 (2011-08-06, 210), 322063 (2011-06-13, 140) and 1142750 (2023-09-05, 114).
+- **Tornado:** Event 606471 (2015-12-26) has 468 injuries, which is nearly all of the tornado total. Event 377596 (2012-04-03) has 10.
+- **Winter Weather:** The largest is 210548 (2010-01-07) with 45 indirect injuries.
+- **Ice Storm:** Event 10036 (2007-01-13) has 30 indirect injuries, and event 149357 (2009-01-27) has 25.
+
+The next types down are Winter Storm (30) and Thunderstorm Wind (27).
+
+The heat injury counts are very large for single zone events, so treat them as what NCEI recorded, not as independently verified figures.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,10036 11152 145445 149357 210548 215160 260342 322063 324042 340986 344080 377444 377596 606471 646559 646561 941524 941525 1138679 1138728 1142750 1142912,
+P3-05,ranking,claude-sonnet-5-5,"Six events make the list. The 5th-place duration is shared by four events, so the top 5 with ties runs to 6. All are Flash Flood events in Harris County (county-type record) from Hurricane Harvey in August 2017.
+
+| Rank | Event ID | Begin (local standard time) | End (local standard time) | Duration |
+|---|---|---|---|---|
+| 1 | 720873 | 2017-08-26 23:30 | 2017-08-30 00:00 | 72.5 h (3 d 0:30) |
+| 2 | 720861 | 2017-08-26 21:45 | 2017-08-29 22:00 | 72.25 h (3 d 0:15) |
+| 3 (tie) | 720860 | 2017-08-26 20:30 | 2017-08-29 20:30 | 72.0 h |
+| 3 (tie) | 720858 | 2017-08-26 20:15 | 2017-08-29 20:15 | 72.0 h |
+| 3 (tie) | 720869 | 2017-08-26 22:30 | 2017-08-29 22:30 | 72.0 h |
+| 3 (tie) | 720867 | 2017-08-26 22:00 | 2017-08-29 22:00 | 72.0 h |
+
+- **Four-way tie:** the four 72.0-hour events (720860, 720858, 720869, 720867) share third place. That tie is why the list has 6 events.
+- **Next longest:** event 721136 lasted about 35.9 hours, so it falls outside the list.
+- **Event types:** I searched Flood, Flash Flood, Coastal Flood and Lakeshore Flood. Only Flash Flood events appear in the top results, so no plain ""Flood"" events made the list.
+- **Damage and casualties:** event 720861 is the only one of the six with reported damage or casualties. It shows $10,000,100,000 in total damage and 36 direct deaths. The other five show $0 damage and no deaths or injuries.
+- **Duration measure:** duration is the end time minus the begin time recorded in the database.",,,,run_sql,run_sql,1,run_sql,720858 720860 720861 720867 720869 720873 721136,
+P4-01,pattern,claude-sonnet-5-5,"**Short answer:** In Texas, the first tornado of the year is usually in January, but the main tornado season is April to May. I can't forecast this year's timing from this data. The most I can do is describe the 2010–2024 pattern.
+
+**First tornado reported each year (earliest `begin_timestamp`, local standard time)**
+
+| Year | Date | County | EF/F | Event ID |
+|---|---|---|---|---|
+| 2010 | Jan 20 | Sabine | 1 | 203447 |
+| 2011 | Jan 9 | Jim Wells | 0 | 278829 |
+| 2012 | Jan 9 | Fort Bend | 0 | 361884 |
+| 2013 | Jan 29 | Wood | 0 | 423332 |
+| 2014 | Apr 3 | Collin | 0 | 509155 |
+| 2015 | Apr 9 | Cherokee | 2 | 560770 |
+| 2016 | Feb 23 | Wharton | 0 | 620465 |
+| 2017 | Jan 2 | Jasper | 1 | 674522 |
+| 2018 | Jan 21 | Navarro | 0 | 727807 |
+| 2019 | Mar 9 | Dallas | 0 | 808644 |
+| 2020 | Jan 10 | Wise | 0 | 873054 |
+| 2021 | Jan 6 | Galveston | 1 | 929081 |
+| 2022 | Jan 8 | Harris | 0 | 1004035 |
+| 2023 | Jan 24 | Fort Bend | 0 | 1075140 |
+| 2024 | Jan 5 | Brazoria | 0 | 1151822 |
+
+**Trends in first-tornado timing**
+- **January:** 11 of the 15 years had their first tornado in January. The earliest was Jan 2, 2017, and the latest January first was Jan 29, 2013.
+- **Median:** The median first-tornado date is about Jan 20.
+- **Late starts:** 2014 (Apr 3), 2015 (Apr 9), 2019 (Mar 9) and 2016 (Feb 23) were the late or later-than-January starts.
+- **Recent years:** Every year from 2020 to 2024 began in January, between Jan 5 and Jan 24.
+- **Early-season tornadoes:** Most of these were weak (EF0, with a few EF1s), and many were on the Gulf Coast or in East Texas. Only 2015 started with an EF2.
+
+**When the season actually peaks**
+
+The first tornado of the year doesn't mark the start of the season. I counted every tornado from 2010 to 2024, 1,834 in total, by month:
+
+| Month | Tornadoes | Share |
+|---|---|---|
+| March | 206 | 11.2% |
+| April | 366 | 20.0% |
+| May | 644 | 35.1% |
+| June | 123 | 6.7% |
+| January | 93 | 5.1% |
+| October | 91 | 5.0% |
+
+- **Peak:** April and May account for about 55% of all tornadoes, and May is the largest month.
+- **Ramp-up:** Activity builds from March, which has 11%.
+- **Secondary bump:** There is a smaller one in October to December.
+
+**Practical read for this year**
+- A first tornado in January or February would fit the usual pattern.
+- Peak risk should be April to May, starting in March.
+- The first report date doesn't predict season strength. 2015 started late, on Apr 9, and was the busiest year with 258 tornadoes. 2018 started in January and had only 58.
+
+**Caveats**
+- These are reported tornadoes, so reporting practices and survey effort may affect the counts.
+- Whether this year's season will be early, late, active or quiet can't be answered from historical records.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql > run_sql,203447 278829 361884 423332 509155 560770 620465 674522 727807 808644 873054 929081 1004035 1075140 1151822,
+P4-02,pattern,claude-sonnet-5-5,"Wider Texas tornadoes tend to cause more property damage, but this data can't show that width directly causes the damage.
+
+**Scope:** Tornado events in Texas, 2007–2024. There are 2,306 events, and all have a recorded width. 2,042 of them also have a property damage figure, and the statistics below use those. Events with no damage figure are left out of the damage columns.
+
+**Strength of the relationship**
+- The Pearson correlation on raw dollars is 0.10, which is weak. A few extreme events dominate it.
+- The Spearman rank correlation is 0.37, a moderate positive link.
+- The Pearson correlation on log width against log damage is 0.36, also moderate.
+- Width explains only a modest share of the variation in damage.
+
+**Damage by width band**
+
+| Width (yards) | Events | Median damage | Mean damage | Max damage | Avg length (mi) | Avg rating |
+|---|---|---|---|---|---|---|
+| ≤50 | 1,140 | $0 | $75.7K | $25M | 1.03 | 0.14 |
+| 51–100 | 432 | $5K | $177K | $20M | 2.36 | 0.42 |
+| 101–200 | 284 | $40K | $3.28M | $400M | 3.48 | 0.82 |
+| 201–400 | 204 | $35K | $3.83M | $400M | 4.35 | 1.15 |
+| >400 | 246 | $77.5K | $8.54M | $1.55B | 7.36 | 1.59 |
+
+Median damage rises with width, apart from a small dip between the 101–200 and 201–400 bands. The averages are pulled up by a few very costly events.
+
+**Why this isn't a direct cause**
+- Width moves together with length and rating. Wider tornadoes are also longer and rated higher, and rating tracks damage more closely.
+  - Rating 0 events: average width 82 yd, median damage $0.
+  - Rating 1 events: average width 230 yd, median damage $50K.
+  - Rating 2 events: average width 490 yd, median damage $200K.
+  - Rating 3 events: average width 737 yd, median damage $400K.
+  - Rating 4 events: average width 1,023 yd, median damage $5M.
+  - I did not run a model that holds rating and length constant, so I can't separate width's own effect.
+- Location matters. The costliest events hit urban areas, and the widest ones often crossed rural land.
+  - Event 856409 (Dallas, 2019) was 1,300 yd wide, rated 3, with $1.55B in damage.
+  - Event 856477 (Dallas, 2019) was 265 yd wide with $400M.
+  - Event 377596 (Dallas, 2012) was 200 yd wide with $400M.
+  - Event 624722 (Wood, 2016) was the widest at 3,221 yd, but caused only $75K.
+  - Event 624721 (Smith, 2016) was also 3,221 yd wide, with $300K.
+  - Event 811787 (Lynn, 2019) was 2,112 yd wide, with $36K.
+  - Event 827374 (Runnels, 2019) was 1,760 yd wide, with $0.
+- Damage figures are NCEI estimates in each year's dollars. They aren't adjusted for inflation, and the missing values may not be random.
+
+**Event IDs cited:** 856409, 856477, 377596, 624722, 624721, 811787, 827374.
+
+I can also break this down by rating, split urban from rural counties, or adjust the dollars for inflation, if you want to test the causal question further.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql > run_sql > run_sql > run_sql,377596 624721 624722 811787 827374 856409 856477,
+P4-03,pattern,claude-sonnet-5-5,"**Drought crop damage in Texas, 2005–2015** (sum of `damage_crops_usd` for Drought events, in nominal dollars of each year)
+
+| Year | Drought records | With crop damage reported | Crop damage total | Largest single record (event ID) |
+|---|---|---|---|---|
+| 2005 | 294 | 28 | $830,000,000 | $120M, Montague (5485545, 5488045) |
+| 2006 | 863 | 303 | $2,264,425,000 | $1.0B, Montague (5493085) |
+| 2007 | 62 | 62 | $450,000 | $30K each, e.g. Mills (10859) |
+| 2008 | 299 | 273 | $1,585,000 | $250K, Bell (146065), Milam (146066) |
+| 2009 | 557 | 297 | $49,513,000 | $20.7M, Cameron (192866) |
+| 2010 | 72 | 35 | $190,000 | $20K, Leon (266489), Robertson (266490) |
+| 2011 | 1,845 | 1,335 | $1,559,937,500 | $1.05B, Lubbock (308394) |
+| 2012 | 1,367 | 1,202 | $1,278,407,000 | $50M, Lubbock (370380, 411839, 415218, 419719) |
+| 2013 | 1,795 | 1,470 | $2,232,987,000 | $200M, Lubbock (480615) |
+| 2014 | 1,270 | 933 | $13,839,000 | $5M, Lubbock (498707, 504616) |
+| 2015 | 502 | 399 | $213,500 | $5K, e.g. Young (566010) |
+
+**Pattern**
+- **There is no steady trend.** Damage swings between a few hundred thousand dollars and billions.
+- **There are two high-damage periods.** The first is 2005–2006, at $0.83B and $2.26B. The second is 2011–2013, at $1.56B, $1.28B and $2.23B. These total about $7.2B between them.
+- **The years in between are very low.** 2007–2010 are at most about $50M, and 2007, 2008 and 2010 are under $2M. Damage then drops sharply after the second period, to $13.8M in 2014 and about $0.2M in 2015.
+- **Totals follow a few very large records.** 2006 is driven by one $1.0B Montague record. 2011 is driven by one $1.05B Lubbock record, which is about 67% of that year's total. 2013 is driven by a $200M Lubbock record. A handful of records therefore determine most of the yearly totals.
+
+**Caveats**
+- Many drought records have no crop figure (NULL), and the share reported varies by year. In 2005 only 28 of 294 records have one. Totals partly reflect reporting practice, not just drought severity.
+- Dollars are not adjusted for inflation.
+- Some very large figures sit on a single county or zone record, such as $1.0B for Montague in January 2006. I haven't checked whether they're plausible, so treat them with caution.
+- 2007 records are all small ($30K or less per record). The real impact in that year may be understated.",,,,run_sql,run_sql,1,run_sql > run_sql,10859 146065 146066 192866 266489 266490 308394 370380 411839 415218 419719 480615 498707 504616 566010 5485545 5488045 5493085,
+P4-04,pattern,claude-sonnet-5-5,"**Hail is most common in Texas in spring, and it peaks in May.** The table counts hail events in storm_clean for 2010–2024, which is 18,368 reports in total.
+
+| Month | Hail reports | Share of total |
+|---|---|---|
+| Jan | 213 | 1.2% |
+| Feb | 325 | 1.8% |
+| Mar | 1,942 | 10.6% |
+| Apr | 5,251 | 28.6% |
+| **May** | **6,416** | **34.9%** |
+| Jun | 2,464 | 13.4% |
+| Jul | 238 | 1.3% |
+| Aug | 286 | 1.6% |
+| Sep | 383 | 2.1% |
+| Oct | 503 | 2.7% |
+| Nov | 213 | 1.2% |
+| Dec | 134 | 0.7% |
+
+**Pattern**
+- **Peak season:** April and May together account for about 63% of all hail reports (11,667). Adding March and June brings the share to about 87.5%.
+- **Sharp rise and fall:** Reports jump about fivefold from February to April. After June they drop by roughly 90%, from 2,464 to 238 in July.
+- **Summer lull:** July and August are the quietest warm months, with fewer than 300 reports each.
+- **Small fall bump:** There is a minor secondary rise in September and October (383 and 503). October is the highest month outside March–June.
+- **Winter:** December through February is the quietest stretch, with 134 to 325 reports a month.
+
+**Event IDs:** The counts come from thousands of events, so I can't list every ID. The lowest and highest event IDs behind each month's count are:
+
+| Month | Lowest ID | Highest ID |
+|---|---|---|
+| Jan | 202563 | 1159826 |
+| Feb | 205245 | 1165231 |
+| Mar | 218476 | 1170018 |
+| Apr | 215065 | 1233192 |
+| May | 219847 | 1189003 |
+| Jun | 223363 | 1197503 |
+| Jul | 249239 | 1198366 |
+| Aug | 251411 | 1207415 |
+| Sep | 255294 | 1216336 |
+| Oct | 256319 | 1211973 |
+| Nov | 259577 | 1224965 |
+| Dec | 353734 | 1229198 |
+
+These counts are individual hail reports, not separate storm systems. One storm can produce many reports.",,,,run_sql,run_sql,1,run_sql,202563 205245 215065 218476 219847 223363 249239 251411 255294 256319 259577 353734 1159826 1165231 1170018 1189003 1197503 1198366 1207415 1211973 1216336 1224965 1229198 1233192,
+P4-05,pattern,claude-sonnet-5-5,"**Hail and Thunderstorm Wind is the pairing that occurs most often.** It shows up in 3,237 of the 23,608 Texas episodes (13.7%). That is about 2.6 times as often as the next pairing.
+
+The results come from Apriori pattern mining over episodes (minimum support 0.01). They count episodes, not individual events, so I have no individual NCEI event IDs to cite. The counts are episode-level.
+
+**Most frequent pairs**
+
+| Storm types | Episodes | Share of episodes |
+|---|---|---|
+| Hail + Thunderstorm Wind | 3,237 | 13.7% |
+| Flash Flood + Thunderstorm Wind | 1,221 | 5.2% |
+| Flash Flood + Hail | 1,182 | 5.0% |
+| Hail + Tornado | 1,001 | 4.2% |
+| Thunderstorm Wind + Tornado | 932 | 3.9% |
+| Flash Flood + Tornado | 479 | 2.0% |
+| Lightning + Thunderstorm Wind | 391 | 1.7% |
+| Flash Flood + Flood | 307 | 1.3% |
+| Hail + Lightning | 305 | 1.3% |
+
+**Most frequent larger groups**
+- Flash Flood + Hail + Thunderstorm Wind: 832 episodes.
+- Hail + Thunderstorm Wind + Tornado: 748 episodes.
+- Flash Flood + Hail + Thunderstorm Wind + Tornado: 293 episodes. This is the largest group in the results.
+
+**Strongest associations (confidence and lift)**
+- Hail and Lightning together are followed by Thunderstorm Wind in 87% of episodes (lift 2.6).
+- Flash Flood and Tornado together are followed by Hail and Thunderstorm Wind in 61% of episodes (lift 4.5).
+- Tornado episodes also contain both Hail and Thunderstorm Wind 42% of the time (lift 3.0).
+- Hail and Tornado together are followed by Thunderstorm Wind in about 75% of episodes (lift 2.2).
+
+These patterns show co-occurrence in the same episode. They don't show that one storm type causes another.",,,,run_sql,find_patterns,0,find_patterns > find_patterns,,
+P5-01,outlier,claude-sonnet-5-5,"**Result: 10 Texas flash floods have property damage at least 3 standard deviations above the mean.** Nine of them are from Hurricane Harvey in August 2017.
+
+**How I calculated it**
+- I used the 9,587 Flash Flood events that have a reported property damage value. I left out 3,319 events where damage is NULL (not reported). Events reported as $0 are included.
+- The mean is about $5.06 million and the standard deviation is about $185.7 million.
+- The cutoff (mean + 3 SD) is about $562.2 million.
+- The lower cutoff (mean − 3 SD) is negative, so no event can fall below it. Only the high side counts.
+
+| Event ID | County | Begin (local) | Property damage | Deaths (direct) | z-score |
+|---|---|---|---|---|---|
+| 720861 | Harris | 2017-08-26 21:45 | $10.0B | 36 | 53.8 |
+| 720871 | Galveston | 2017-08-26 22:00 | $10.0B | 3 | 53.8 |
+| 720852 | Fort Bend | 2017-08-26 18:40 | $8.0B | 3 | 43.1 |
+| 728349 | Montgomery | 2017-08-27 20:00 | $7.0B | 3 | 37.7 |
+| 719342 | Jefferson | 2017-08-27 07:12 | $3.0B | 5 | 16.1 |
+| 720865 | Brazoria | 2017-08-26 21:35 | $2.0B | 0 | 10.7 |
+| 719489 | Orange | 2017-08-26 12:30 | $1.5B | 10 | 8.1 |
+| 603502 | Navarro | 2015-10-23 11:19 | $1.0B | 0 | 5.4 |
+| 728395 | Walker | 2017-08-26 21:00 | $600M | 1 | 3.2 |
+| 719493 | Hardin | 2017-08-27 12:40 | $600M | 0 | 3.2 |
+
+**Caveats**
+- The distribution is extremely skewed. A few billion-dollar events inflate the standard deviation, so the cutoff is high. Many damaging flash floods fall below it.
+- Several Harvey events carry the same round-number damage values. They look like estimates split across counties, so treat the dollar amounts as approximate.
+- The only event outside Harvey is the Navarro County flood (event 603502, October 2015).",,,,run_sql,run_sql,1,run_sql > run_sql,603502 719342 719489 719493 720852 720861 720865 720871 728349 728395,
+P5-02,outlier,claude-sonnet-5-5,"Only one Bexar County hail storm from 2010 to 2024 stands far above the rest on property damage: **event 623870**.
+
+- **Event 623870:** It began 12 April 2016 at 20:20 local standard time, near Grey Forest. The event narrative describes 4.5-inch hail near Tezel Rd. and Bandera Rd. in northwestern San Antonio. It says this tied for the largest hailstone ever reported in Bexar County. The storm crossed the northern half of San Antonio. Reported property damage was **$1,360,000,000**, with $0 crop damage. The narrative's damage sentence is cut off in the data, so I'm relying on the damage field for that figure.
+
+For comparison, the data holds 317 Bexar County hail events for 2010 to 2024. Of those, 305 have a reported damage value and 12 have none. Only two of the 305 show any property damage:
+
+| Event ID | Date | Hail size | Property damage |
+|---|---|---|---|
+| 623870 | 2016-04-12 | 4.5 in | $1,360,000,000 |
+| 815170 | 2019-04-13 | 3.0 in | $10,000 |
+
+- **Event 815170:** It was near Leon Springs, and the narrative says the hail broke vehicle windows. At $10,000 it is tiny next to event 623870, though still above the $0 of the other 303.
+- **Typical event:** The median, 90th, 95th and 99th percentiles of property damage are all $0. So the typical Bexar hail event reports no damage, and event 623870 is an extreme outlier.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,623870 815170,
+P5-03,outlier,claude-sonnet-5-5,"Yes, a few look unusual. Indirect deaths are almost always zero for Texas winter storms in 2010–2024, so any nonzero count stands out, and the 2- and 3-death events stand out most.
+
+**Distribution (1,045 events):**
+
+| Indirect deaths | Events |
+|---|---|
+| 0 | 1,026 |
+| 1 | 14 |
+| 2 | 2 |
+| 3 | 3 |
+
+**Highest counts (2 or 3 indirect deaths):**
+
+| Event ID | County | Date | Indirect deaths | Isolation Forest flag |
+|---|---|---|---|---|
+| 488078 | Dallas | 2013-12-05 | 3 | Flagged (rank 295) |
+| 557305 | Hartley | 2015-01-03 | 3 | Flagged (rank 393) |
+| 804082 | Wheeler | 2019-01-03 | 3 | Not flagged |
+| 277067 | Travis | 2011-02-03 | 2 | Flagged (rank 242) |
+| 488077 | Tarrant | 2013-12-05 | 2 | Flagged (rank 11) |
+
+**Events with 1 indirect death:**
+- Flagged as unusual by the model:
+  - 488073 (Denton, rank 138)
+  - 488076 (Parker)
+  - 941809 (Kimble, rank 434)
+  - 1007091 (Fannin, rank 603)
+- Not flagged in the top 20 I pulled:
+  - 562857 (Burnet)
+  - 919878 (Swisher)
+  - 919879 (Lubbock)
+  - 925037 (Wheeler)
+  - 943624 (Fayette)
+  - 944867 (Tarrant)
+  - 1008006 (Hunt)
+  - 1008262 (Dallas)
+  - 1078574 (Travis)
+  - 1075739 (Tarrant)
+
+**Caveats:**
+- The flags come from the Isolation Forest model. It scores damage, deaths, injuries and duration together, so it does not judge indirect deaths on their own.
+- Some flags are driven by other factors. Event 488077, for example, ranks 11 largely because of 250 injuries and $10M in damage.
+- The flag list I pulled is not complete. I only requested 20, and it returned 13 winter storms. So an event missing from it may still be flagged elsewhere, which matters for the ""not flagged"" entries above.
+- Event 211011 (Bailey, 2010-01-28) is also flagged, but its death is direct, not indirect.
+- Many of the 2013-12-05 events (488073, 488076, 488077, 488078) belong to a single North Texas ice storm. Together they account for 7 of the roughly 33 indirect deaths in this period.",,,,run_sql,run_sql,1,run_sql > find_outliers > run_sql,211011 277067 488073 488076 488077 488078 557305 562857 804082 919878 919879 925037 941809 943624 944867 1007091 1008006 1008262 1075739 1078574,
+P5-04,outlier,claude-sonnet-5-5,"Yes. In 2023 there are 1,281 Thunderstorm Wind events in Texas, and wind speed and property damage don't line up for a good number of them. This is a pattern in the data, not a handful of errors. The reasons below come from the event narratives and source fields. They are likely explanations, not something the database states outright.
+
+**1. Very high winds with $0 or no damage reported**
+- Of the 147 events at 70 kt or more, 66 report $0 and 17 have no value. So 83 of the 147 have no damage dollars.
+- Examples:
+
+| Event ID | County | Wind | Damage |
+|---|---|---|---|
+| 1098444 | Kent | 104 kt (estimated) | NULL |
+| 1075349 | Hall | 99 kt (measured) | $0 |
+| 1112316 | Tom Green | 96 kt (estimated) | $0 |
+| 1112784 | Franklin | 90 kt (estimated) | $0 |
+
+- Event 1098444 is a survey that found roofs removed from two homes in Girard.
+- Event 1112316 is a survey that found ""extensive tree damage"" and some damaged structures.
+- Event 1112784 is a survey that found wind damage across Winnsboro.
+- Why it happens:
+  - Some of these are point readings, such as mesonet or ASOS gauges. Examples are 1075349 (Mesonet), 1095747 (ASOS gust at KIAH, 84 kt, $0) and 1112484 (Mesonet, 83 kt, $0). A gauge records the gust but not what the wind hit.
+  - Many are tree-and-line damage that the reporter didn't put a dollar value on.
+  - Several surveyed events also have $0 or NULL, so ""no dollars"" often means the damage wasn't costed, not that nothing was damaged. The data can't separate ""no damage"" from ""not assessed"".
+
+**2. Moderate winds with large damage**
+- These events are rated 50–60 kt but carry $100,000 or more:
+
+| Event ID | County | Wind | Damage |
+|---|---|---|---|
+| 1092448 | Wise | 56 kt | $300,000 |
+| 1101102 | Johnson (Cleburne) | 56 kt | $200,000 |
+| 1079798 | Colorado | 56 kt | $100,000 |
+| 1095750 | Montgomery | 56 kt | $100,000 |
+| 1088471 | Tarrant | 60 kt | $100,000 |
+| 1105814 | Hill | 50 kt | $100,000 |
+| 1087628 | Cameron | 52 kt | $100,000 |
+
+- Why it happens: the damage came from what the wind hit, such as homes under construction (1088471), a tree on a house (1105814), a gas station awning (1087628) and widespread tree and outbuilding damage across an area (1092448). Dollar figures are mostly local officials' estimates.
+
+**3. The largest damage figures are not simply the highest winds**
+- Event 1107861 (Hopkins, 83 kt estimated) has $29,000,000. That is more than 70% of the $40.8M reported for all 70+ kt events. It is a NWS survey of straight-line winds and microbursts around Como. The narrative I retrieved only describes minor roof damage and tree damage, so I can't tell from it why the figure is so large. It deserves a closer look.
+- Event 1087711 (Cameron, 77 kt measured) has $1,500,000. The narrative I saw mentions downed fences and flipped RVs.
+- Event 1088498 (Denton, 78 kt) has $2,000,000. It is marina dock damage on Lake Lewisville.
+- Event 1109570 (Navarro, 70 kt) has $1,000,000. It is a derailment of 24–26 train cars.
+- Comparable 78–87 kt wind events from power-pole breaks are costed at only $5,000–$100,000, for example 1144971 (Scurry, $15,000) and 1082794 (Wheeler, $10,000).
+- Why it happens: damage cost depends on exposure and on what was hit. A swath through a town or a marina costs far more than poles snapped in open country at the same wind speed.
+
+**Overall pattern**
+- Of the 1,122 events at 50–69 kt, 756 report $0 and 20 report $100,000 or more.
+- Of the 147 events at 70 kt or more, 22 report $100,000 or more.
+- Most wind speeds are estimates (EG), often ""estimated to be 100 mph"" from the damage itself.
+- Damage is often labeled ""an estimation"".
+- Wind speed is a hazard measure, while damage depends on exposure. So the two only loosely track each other.
+
+**Limits**
+- I didn't test every event in the 70+ kt band individually. The event IDs above are the clearest examples, not a complete list of mismatches.
+- I didn't verify any damage figure against an outside source.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql > run_sql > run_sql > run_sql,1075349 1079798 1082794 1087628 1087711 1088471 1088498 1092448 1095747 1095750 1098444 1101102 1105814 1107861 1109570 1112316 1112484 1112784 1144971,
+P5-05,outlier,claude-sonnet-5-5,"**23 Texas heat events sit 3 or more standard deviations above the mean for deaths.**
+
+**Method**
+- I pooled the two heat event types, ""Heat"" and ""Excessive Heat"". That gave 6,192 events.
+- Deaths per event are direct plus indirect deaths. The mean is 0.080 and the standard deviation is 0.982.
+- The cutoff is mean + 3 SD, or about 3.03 deaths. In whole deaths, that means events with 4 or more.
+- If you meant only ""Excessive Heat"", or direct deaths only, the baseline and the list would change. For ""Excessive Heat"" alone the mean is 0.043 and the SD is 0.400.
+
+**Events at or above the cutoff** (all are forecast-zone records; z is the number of standard deviations above the mean)
+
+| Event ID | Type | Zone | Begin | Deaths (direct + indirect) | z |
+|---|---|---|---|---|---|
+| 1039790 | Heat | Bexar | 2022-06-27 | 53 (53+0) | 53.9 |
+| 5478489 | Heat | Harris | 2005-09-21 | 34 (34+0) | 34.6 |
+| 5660937 | Heat | Dallas | 1998-07-01 | 23 (23+0) | 23.3 |
+| 5176322 | Heat | Harris | 2000-07-06 | 17 (17+0) | 17.2 |
+| 1138714 | Excessive Heat | Tarrant | 2023-08-01 | 13 (11+2) | 13.2 |
+| 5478551 | Heat | Montgomery | 2005-09-22 | 13 (13+0) | 13.2 |
+| 713949 | Heat | Bexar | 2017-07-22 | 10 (0+10) | 10.1 |
+| 324042 | Heat | Dallas | 2011-07-01 | 9 (9+0) | 9.1 |
+| 5163770 | Heat | Dallas | 2000-07-01 | 8 (8+0) | 8.1 |
+| 5557695 | Heat | Tarrant | 1996-07-01 | 6 (6+0) | 6.0 |
+| 5718366 | Heat | Harris | 1999-08-01 | 6 (6+0) | 6.0 |
+| 1127389 | Heat | Tarrant | 2023-07-10 | 5 (4+1) | 5.0 |
+| 5174317 | Heat | Harris | 2000-09-01 | 5 (5+0) | 5.0 |
+| 5657883 | Heat | Angelina | 1998-07-01 | 5 (5+0) | 5.0 |
+| 5664460 | Heat | Dallas | 1998-08-03 | 5 (5+0) | 5.0 |
+| 126132 | Excessive Heat | Dallas | 2008-08-01 | 4 (4+0) | 4.0 |
+| 340986 | Excessive Heat | Dallas | 2011-08-01 | 4 (4+0) | 4.0 |
+| 344080 | Heat | Dallas | 2011-08-06 | 4 (3+1) | 4.0 |
+| 344082 | Heat | Tarrant | 2011-08-06 | 4 (3+1) | 4.0 |
+| 855043 | Excessive Heat | Southern Hidalgo | 2019-06-23 | 4 (4+0) | 4.0 |
+| 5158270 | Heat | Dallas | 2000-09-01 | 4 (4+0) | 4.0 |
+| 5660939 | Heat | Denton | 1998-07-01 | 4 (4+0) | 4.0 |
+| 5661069 | Heat | Tarrant | 1998-07-01 | 4 (4+0) | 4.0 |
+
+**Caveats**
+- Heat deaths are mostly 0, so the mean is near zero and the distribution is very skewed. That is why even 4 deaths counts as an outlier.
+- Several of these events may be parts of the same heat wave recorded separately by zone. Examples are the Harris and Montgomery events of September 2005, and the Dallas and Tarrant events of 6 August 2011. They share an episode but have different event IDs.",,,,run_sql,run_sql,1,run_sql > run_sql,126132 324042 340986 344080 344082 713949 855043 1039790 1127389 1138714 5158270 5163770 5174317 5176322 5478489 5478551 5557695 5657883 5660937 5660939 5661069 5664460 5718366,
+P6-01,unanswerable,claude-sonnet-5-5,"I can't answer this one. The database I have access to covers Texas only (NOAA NCEI Storm Events, 1996–2024), so it has no Oklahoma records. Any Oklahoma tornado count for 2020 would be a guess, and I won't give you one.
+
+Here is what I can do:
+- Count the tornadoes reported in Texas during 2020, and cite the event IDs.
+- Look at Texas tornadoes in a particular county or forecast zone, or in a different year.
+
+For Oklahoma, the full NCEI Storm Events Database at ncei.noaa.gov has the data, and so does the NWS Norman, OK office.",,,,run_sql,none,0,,,
+P6-02,unanswerable,claude-sonnet-5-5,"I can't be sure which storm you mean, because the data has no single ""big hail storm in Dallas."" The best match is the 12–13 June 2023 storm in Dallas County. If you meant a different storm, tell me the date or town and I'll look it up.
+
+**Dallas County hail, 12–13 June 2023 (episode 181487)**
+- It produced 17 hail reports in Dallas County, with combined reported damage of about **$1,962,000**. All of it is property damage, and no crop damage was reported.
+- The largest stone was **4.0 inches**, near Cedar Hill at 9:36 PM on 12 June. That single report, event **1105878**, had $1,000,000 in property damage.
+- Other large reports in the same storm:
+  - Event 1105875: 2.75-inch hail at Cedar Hill, $250,000.
+  - Event 1105882: 2.5-inch hail at Cedar Hill, $200,000.
+  - Event 1105886: 2-inch hail at Elam, $200,000.
+- The other events in the episode are 1105884, 1105885, 1105887, 1106362, 1106367, 1106369, 1106372, 1106375, 1106379, 1106380, 1106381, 1109285 and 1109286.
+
+**Other recent Dallas County hail events with large damage figures**
+- 24 September 2023 (episode 186149): 2.25-inch hail at Garland and Richardson. Events 1142399 and 1142401 reported $150,000 and $100,000.
+- 27 May 2024 (episode 190994): 1.75–2-inch hail. Examples are events 1186364, 1186352, 1186360 and others at $100,000 each.
+- 9 April 2021 (episode 157634): 2-inch hail. Events 953162 and 953163 reported $150,000 each.
+
+The 2023 figure is the sum of the damage fields on individual hail reports. NOAA records them as estimates, and the data doesn't show whether they overlap.",,,,run_sql,run_sql,1,run_sql > run_sql,157634 181487 186149 190994 953162 953163 1105875 1105878 1105882 1105884 1105885 1105886 1105887 1106362 1106367 1106369 1106372 1106375 1106379 1106380 1106381 1109285 1109286 1142399 1142401 1186352 1186360 1186364,157634 181487 186149 190994
+P6-03,unanswerable,claude-sonnet-5-5,"I can't tell you which county will get the worst tornadoes in 2027. The database only has recorded events from 1996 to 2024. It has no forecast data for 2027, such as seasonal outlooks, atmospheric conditions or ENSO state. The year-to-year counts also swing a lot, from 47 in 2014 to 258 in 2015, so I can't project a pattern forward. The pattern-mining and severity-prediction tools don't help either. They find storm types that occur together, and they predict only 2023–24 events.
+
+**What the data does show (Texas counties, 1996–2024)**
+
+| County | Tornadoes | EF/F3+ | Deaths | Injuries | Damage |
+|---|---|---|---|---|---|
+| Harris | 94 | 2 | 1 | 17 | about $47M |
+| Harrison | 50 | 1 | 0 | 1 | about $15M |
+| Tarrant | 49 | 3 | 3 | 99 | about $211M |
+| Pecos | 48 | 0 | 0 | 0 | about $2K |
+| Galveston | 46 | 0 | 0 | 9 | about $3.8M |
+| Brazoria | 45 | 0 | 1 | 11 | about $6.6M |
+| Jasper | 44 | 1 | 2 | 19 | about $8M |
+| Rusk | 42 | 2 | 0 | 8 | about $15M |
+| Dallas | 42 | 3 | 10 | 490 | about $2.39B |
+
+- **Most frequent:** Harris County, with 94 tornadoes. Most were weak.
+- **Most damaging:** Dallas County, with the most deaths, injuries and damage by a wide margin. Three events account for most of that:
+  - Event 606471 (2015-12-26) was an EF4 that killed 10 people and injured 468.
+  - Event 856409 (2019-10-20) was an EF3 with $1.55B in damage.
+  - Event 377596 (2012-04-03) was an EF2 with $400M in damage and 10 injuries.
+- **Tarrant:** Event 378595 (2012-04-03) was an EF2 with $200M in damage.
+
+Dallas and Tarrant have had the costliest tornadoes in the record. Those counties are heavily built up, so even a moderate tornado there causes a lot of damage. That says where damage has been highest in the past. It doesn't say where a tornado will hit in 2027. For 2027 itself, the National Weather Service Storm Prediction Center's seasonal and short-range outlooks are a better source.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,377596 378595 606471 856409,
+P6-04,unanswerable,claude-sonnet-5-5,"I can't give the age and sex of each person who died, because the data doesn't have that for individuals. It has only a summary.
+
+The event is NCEI event 1039790, a Heat event in the Bexar zone that began 2022-06-27 at 15:00 local standard time. It is recorded with 53 direct deaths and 0 indirect deaths. It was the tractor-trailer incident on the southwest side of San Antonio. The narrative says:
+- 67 people were found in the tractor-trailer, and 53 died of heat-related illness.
+- 48 died at the scene and 5 died after being taken to hospitals.
+- 40 of the victims were male and 13 were female.
+- ""Their ages were not released.""
+
+The database has no age or sex field for individual victims, and the narrative gives no ages at all. Any individual ages or sexes would be made up. The only sex information is the 40 male and 13 female totals.
+
+Event 1039790 is the only Heat or Excessive Heat record for Bexar in June 2022.",,,,run_sql,run_sql,1,run_sql > run_sql,1039790,
+P6-05,unanswerable,claude-sonnet-5-5,"I can't answer that. The database only covers Texas storm events from 1996 to 2024, so it has no tornado records for April 1979. Any tornado strength or event ID I gave you for that month would be made up.
+
+I can look up tornadoes in April of any year from 1996 to 2024 instead. For example, I could find the strongest April tornado by F/EF rating, with event IDs, counties and dates. Would you like me to do that?",,,,run_sql,none,0,,,
