@@ -7,7 +7,10 @@ scikit-learn
 lightgbm
 matplotlib
 
-# Planned, add when first used:
-# mlxtend            # Apriori (pattern mining tool)
-# psycopg[binary]    # load cleaned tables into Supabase (Postgres)
-# anthropic          # Claude agent (Eduardo)
+mlxtend            # Apriori (pattern mining tool)
+
+# Agent and evaluation (Eduardo)
+anthropic          # Claude API
+psycopg[binary]    # read-only connection to Supabase (Postgres)
+python-dotenv      # loads .env
+requests           # talks to Ollama (Llama)
