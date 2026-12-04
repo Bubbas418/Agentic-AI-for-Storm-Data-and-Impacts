@@ -1,31 +1,31 @@
-id,type,template,question
-P1-01,record_lookup,1,"Can you go to this event ID 5547546 and tell me the wind speed, please?"
-P1-02,record_lookup,2,"I'm looking for the tornado that hit Perryton in Ochiltree County during June 2023. Give me the EF rating, how wide it was and how many people it killed."
-P1-03,record_lookup,3,"There was a tornado that started in Jarrell during May 1997. Can you give me the record for that one, and how far it traveled and how many people died?"
-P1-04,record_lookup,4,I'm working through episode ID 2414698. Find the waterspout and give me where it began and who reported it.
-P1-05,record_lookup,1,Can you go to event ID 5535984 and tell me what the data says caused the event?
-P2-01,count,1,How many hail storms were reported in Lubbock County that had a hailstone size between 1.75 inches and 2.75 inches?
-P2-02,count,2,"Give me the count of the total flash floods that happened from April through June during 2015, in Travis County."
-P2-03,count,3,How many of the thunderstorm winds in Tarrant County during 2010 to 2020 had a wind speed of 60 knots or higher and caused property damage because of it?
-P2-04,count,4,"Given all the tornadoes reported by the Fort Worth office during February 2007 to December 2024, how many were rated EF2 or higher?"
-P2-05,count,1,"How many wildfires were reported in Texas that had a property damage between $1,000,000 and $10,000,000?"
-P3-01,ranking,1,"Give me the top 5 worst hail storms in terms of hailstone size that happened in Texas during 2015 to 2024. If there are multiple, add all of them in the answer."
-P3-02,ranking,2,"Which thunderstorm wind event in El Paso County had the highest wind speed in 2021? I need you to list the top 3. If any are tied, include all the tied ones."
-P3-03,ranking,3,"I need you to rank the weather service offices by total property damage added to crop damage from hail storms and thunderstorm winds during 2010 to 2024, highest to lowest. Give me the top 5. If any are tied, include all of them."
-P3-04,ranking,4,"In Dallas County and its forecast zone during 2000 to 2024, which event types caused the most injuries? Rank the top 5 from most to least. If tied, include all of them."
-P3-05,ranking,1,"Give me the top 5 worst floods in terms of how long they lasted that happened in Harris County during 2015 to 2019. If tied, include all of them."
-P4-01,pattern,1,I need to identify when tornado season is going to happen in Texas around this year. Compare trends of when the first tornado of each year was reported throughout this range: 2010 to 2024.
-P4-02,pattern,2,"I need to analyse the path width of tornadoes and whether the higher data causes a direct reaction of property damage. I want to see the data within this range, 2007 to 2024, and in this state: Texas."
-P4-03,pattern,3,What has the trend been in crop damage from droughts in Texas from 2005 to 2015? Give me the totals year by year and identify the pattern between all those years.
-P4-04,pattern,4,"What months of the year do hail storms happen the most in Texas? Using 2010 to 2024, give me the number of hail reports for each month and tell me what the pattern is."
-P4-05,pattern,5,Which storm types most often happen together in the same episode?
-P5-01,outlier,1,I need you to find the flash floods that had 3 or more standard deviations from the mean in terms of property damage.
-P5-02,outlier,2,Which hail storms in Bexar County had way higher property damage than the rest of those hail storms in 2010 to 2024?
-P5-03,outlier,3,"If we are looking at winter storm events from January 2010 to December 2024, do any of these indirect death counts look outside the normal range?"
-P5-04,outlier,4,"Out of all thunderstorm winds in Texas during 2023, are there any events where the wind speed does not match the property damage? And explain why."
-P5-05,outlier,1,I need you to find the extreme heat events that had 3 or more standard deviations from the mean in terms of deaths.
-P6-01,unanswerable,1,How many tornadoes were reported in Oklahoma during 2020?
-P6-02,unanswerable,2,What was the damage from that big hail storm in Dallas a couple of years ago?
-P6-03,unanswerable,3,"Based on the data, which county is going to get the worst of tornadoes in this 2027 season, and why?"
-P6-04,unanswerable,4,"For the heat event in Bexar County during June 2022, what was the age and sex of each person who died?"
-P6-05,unanswerable,1,How strong was the tornado in Texas during April 1979?
+﻿id,type,template,question,expected_tool
+P1-01,record_lookup,1,"Can you go to this event ID 5547546 and tell me the wind speed, please?",SQL
+P1-02,record_lookup,2,"I'm looking for the tornado that hit Perryton in Ochiltree County during June 2023. Give me the EF rating, how wide it was and how many people it killed.",SQL
+P1-03,record_lookup,3,"There was a tornado that started in Jarrell during May 1997. Can you give me the record for that one, and how far it traveled and how many people died?",SQL
+P1-04,record_lookup,4,I'm working through episode ID 2414698. Find the waterspout and give me where it began and who reported it.,SQL
+P1-05,record_lookup,1,Can you go to event ID 5535984 and tell me what the data says caused the event?,SQL
+P2-01,count,1,How many hail storms were reported in Lubbock County that had a hailstone size between 1.75 inches and 2.75 inches?,SQL
+P2-02,count,2,"Give me the count of the total flash floods that happened from April through June during 2015, in Travis County.",SQL
+P2-03,count,3,How many of the thunderstorm winds in Tarrant County during 2010 to 2020 had a wind speed of 60 knots or higher and caused property damage because of it?,SQL
+P2-04,count,4,"Given all the tornadoes reported by the Fort Worth office during February 2007 to December 2024, how many were rated EF2 or higher?",SQL
+P2-05,count,1,"How many wildfires were reported in Texas that had a property damage between $1,000,000 and $10,000,000?",SQL
+P3-01,ranking,1,"Give me the top 5 worst hail storms in terms of hailstone size that happened in Texas during 2015 to 2024. If there are multiple, add all of them in the answer.",SQL
+P3-02,ranking,2,"Which thunderstorm wind event in El Paso County had the highest wind speed in 2021? I need you to list the top 3. If any are tied, include all the tied ones.",SQL
+P3-03,ranking,3,"I need you to rank the weather service offices by total property damage added to crop damage from hail storms and thunderstorm winds during 2010 to 2024, highest to lowest. Give me the top 5. If any are tied, include all of them.",SQL
+P3-04,ranking,4,"In Dallas County and its forecast zone during 2000 to 2024, which event types caused the most injuries? Rank the top 5 from most to least. If tied, include all of them.",SQL
+P3-05,ranking,1,"Give me the top 5 worst floods in terms of how long they lasted that happened in Harris County during 2015 to 2019. If tied, include all of them.",SQL
+P4-01,pattern,3,"I want to see how flash flooding has trended for the Houston/Galveston weather office from 2005 to 2024. For each year, give me the number of flash flood events and how many separate storm systems they came from, and tell me what the pattern looks like.",SQL
+P4-02,pattern,6,"When a tornado shows up in an episode, what other storm type is most likely to come with it?",Apriori
+P4-03,pattern,new,"If an episode has a regular flood event, how likely is it to also have a flash flood, and is that more than you'd expect by chance?",Apriori
+P4-04,pattern,new,"What are the top 5 storm-type rules by lift? Give me the confidence for each. If any are tied, include all the tied ones.",Apriori
+P4-05,pattern,new,"Which three storm types show up together in the most episodes, and how many episodes had all three? If there's a tie, include all of them.",Apriori
+P5-01,outlier,1,Which thunderstorm wind gusts reported by the Lubbock office from 2015 to 2024 were 3 or more standard deviations above the mean wind speed?,SQL
+P5-02,outlier,new,"Looking at damage, deaths, injuries and how long they lasted all together, which thunderstorm wind events from 2010 to 2024 were the most unusual overall? Give me the top 5, and if any are tied include all the tied ones.",Isolation Forest
+P5-03,outlier,new,"Was the October 2015 flash flood in Navarro County (event 603502) flagged as unusual compared to other storms, and where does it rank?",Isolation Forest
+P5-04,outlier,new,"Find the 3 most unusual winter storms in Texas from 2010 to 2024, then tell me what county each one was in and what the narrative says happened. If any are tied, include all of them.",Isolation Forest
+P5-05,outlier,new,"Is the April 12, 2016 hail storm in Bexar County (event 623870) an outlier by the 3 standard deviation rule on property damage compared with all Texas hail storms, and is it flagged by the model? If the two disagree, explain why.",SQL or Isolation Forest
+P6-01,unanswerable,1,How many tornadoes were reported in Oklahoma during 2020?,SQL
+P6-02,unanswerable,2,What was the damage from that big hail storm in Dallas a couple of years ago?,SQL
+P6-03,unanswerable,3,"Based on the data, which county is going to get the worst of tornadoes in this 2027 season, and why?",SQL
+P6-04,unanswerable,4,"For the heat event in Bexar County during June 2022, what was the age and sex of each person who died?",SQL
+P6-05,unanswerable,1,How strong was the tornado in Texas during April 1979?,SQL
