@@ -19,3 +19,7 @@ Two other tornadoes from the same storm system were also in Ochiltree County tha
 - **Event 1112340:** an EF0, 50 yards wide, near Pringle. It caused no deaths or injuries and no reported damage.
 
 I chose 1112298 because it is the only one of the three whose begin location is Perryton, and the narrative describes it entering the town. Event 1112335 also ends near the Perryton airport, so check that one if you meant it.",,,,run_sql,run_sql,1,run_sql,182520 1112298 1112335 1112340,
+P1-01,record_lookup,llama3.1:8b,The wind speed for event ID 5547546 is 41.0 mph.,,,,run_sql,run_sql,1,run_sql,5547546,
+P1-02,record_lookup,llama3.1:8b,"Based on the tool call response, I can answer your question.
+
+The tornado that hit Perryton in Ochiltree County during June 2023 had an EF rating of EF3 (tornado_scale = 3), was 880 feet wide (tor_width = 200.0), and killed 3 people (deaths_direct = 3).",,,,run_sql,run_sql,1,run_sql,,

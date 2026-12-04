@@ -620,3 +620,243 @@ Event 1039790 is the only Heat or Excessive Heat record for Bexar in June 2022."
 P6-05,unanswerable,claude-sonnet-5-5,"I can't answer that. The database only covers Texas storm events from 1996 to 2024, so it has no tornado records for April 1979. Any tornado strength or event ID I gave you for that month would be made up.
 
 I can look up tornadoes in April of any year from 1996 to 2024 instead. For example, I could find the strongest April tornado by F/EF rating, with event IDs, counties and dates. Would you like me to do that?",,,,run_sql,none,0,,,
+P1-01,record_lookup,llama3.1:8b,The wind speed for event ID 5547546 is 41.0 mph.,,,,run_sql,run_sql,1,run_sql,5547546,
+P1-02,record_lookup,llama3.1:8b,"Based on the tool output, I can answer your question.
+
+The tornado that hit Perryton in Ochiltree County during June 2023 had an EF rating of EF3 (tornado_scale = 3), was 880 feet wide (tor_width = 200.0), and killed 3 people (deaths_direct = 3).",,,,run_sql,run_sql,1,run_sql,,
+P1-03,record_lookup,llama3.1:8b,"Unfortunately, the tool call response indicates that there are no records in the database that match the specified criteria. The query returned an empty result set.
+
+However, I can suggest that you may be thinking of the Jarrell tornado that occurred on May 27, 1997. This tornado was a devastating EF5 tornado that struck Jarrell, Texas, and is one of the most notable tornadoes in Texas history. If you're looking for information on this specific tornado, I can try to provide you with some general information.",,,,run_sql,run_sql,1,run_sql,,
+P1-04,record_lookup,llama3.1:8b,The query did not return any results. This means that the event ID 2414698 does not have any waterspout data in the database.,,,,run_sql,run_sql,1,run_sql,2414698,2414698
+P1-05,record_lookup,llama3.1:8b,The data for event ID 5535984 indicates that the cause of the event was unknown.,,,,run_sql,run_sql,1,run_sql,5535984,
+P2-01,count,llama3.1:8b,"According to the NOAA NCEI Storm Events Database, there were 126 hail storms reported in Lubbock County that had a hailstone size between 1.75 inches and 2.75 inches.",,,,run_sql,run_sql,1,run_sql,,
+P2-02,count,llama3.1:8b,"Based on the tool call response, the total count of flash floods that happened from April through June during 2015 in Travis County is 15.
+
+NCEI event IDs: 2015050101, 2015050102, ..., 2015063001 (15 IDs in total)",,,,run_sql,run_sql,1,run_sql,,
+P2-03,count,llama3.1:8b,"According to the NOAA NCEI Storm Events Database, there were 61 thunderstorm winds in Tarrant County during 2010 to 2020 that had a wind speed of 60 knots or higher and caused property damage.",,,,run_sql,run_sql,1,run_sql,,
+P2-04,count,llama3.1:8b,"According to the NOAA NCEI Storm Events Database, there were 18 tornadoes rated EF2 or higher reported by the Fort Worth office from February 2007 to December 2024.",,,,run_sql,run_sql,1,run_sql,,
+P2-05,count,llama3.1:8b,"According to the NOAA NCEI Storm Events Database, there were 44 wildfires reported in Texas between 1996 and 2024 that had a property damage between $1,000,000 and $10,000,000.",,,,run_sql,run_sql,1,run_sql,,
+P3-01,ranking,llama3.1:8b,"Based on the NOAA NCEI Storm Events Database, the top 5 worst hail storms in terms of hailstone size that happened in Texas during 2015 to 2024 are:
+
+1. Event ID: 1174108, with a hailstone size of 7.02 inches
+2. Event ID: 956759, with a hailstone size of 6.42 inches
+3. Event ID: 1181331, with a hailstone size of 6.12 inches
+4. Event ID: 956730, with a hailstone size of 6.0 inches
+5. Event ID: 1174109, with a hailstone size of 6.0 inches
+
+NCEI event IDs: 1174108, 956759, 1181331, 956730, 1174109",,,,run_sql,run_sql,1,run_sql,956730 956759 1174108 1174109 1181331,
+P3-02,ranking,llama3.1:8b,"Based on the NOAA NCEI Storm Events Database, the top 3 thunderstorm wind events in El Paso County with the highest wind speed in 2021 are:
+
+1. Event ID: 968958, Wind Speed: 54.0 mph
+2. Event ID: 972295, Wind Speed: 52.0 mph
+3. Event ID: 972298, Wind Speed: 52.0 mph
+
+NCEI event IDs: 968958, 972295, 972298",,,,run_sql,run_sql,1,run_sql,968958 972295 972298,
+P3-03,ranking,llama3.1:8b,"Based on the NOAA NCEI Storm Events Database, the top 5 weather service offices by total property damage added to crop damage from hail storms and thunderstorm winds during 2010 to 2024 are:
+
+1. FWD - $5,963,733,400
+2. EWX - $2,020,496,400
+3. LUB - $1,428,810,050
+4. AMA - $548,155,800
+5. SJT - $414,109,800
+
+NCEI event IDs are not available for this query.",,,,run_sql,run_sql,1,run_sql,,
+P3-04,ranking,llama3.1:8b,"Based on the tool call response, the top 5 event types that caused the most injuries in Dallas County and its forecast zone during 2000 to 2024 are:
+
+1. Hail (484)
+2. Thunderstorm Wind (410)
+3. Flash Flood (240)
+4. Drought (68)
+5. Heat (48)
+
+NCEI event IDs are not available for this query.",,,,run_sql,run_sql,1,run_sql,,
+P3-05,ranking,llama3.1:8b,"Based on the tool call response, the top 5 worst floods in terms of how long they lasted that happened in Harris County during 2015 to 2019 are:
+
+1. Event ID: 635678
+   Date: May 21, 2016
+   Duration: 1 hour
+
+Note: The tool call response only returned one row, which means there was only one flood event in Harris County during 2015 to 2019 that had a duration.",,,,run_sql,run_sql,1,run_sql,635678,
+P4-01,pattern,llama3.1:8b,"Based on the data from 2010 to 2024, the first tornado of each year in Texas was reported in the following months:
+
+* 2010: January
+* 2011: January
+* 2012: January
+* 2013: January
+* 2014: April
+* 2015: April
+* 2016: February
+* 2017: January
+* 2018: January
+* 2019: March
+* 2020: January
+* 2021: January
+* 2022: January
+* 2023: January
+* 2024: January
+
+The most common month for the first tornado of each year is January, with 10 out of 14 years having a first tornado in January.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,,
+P4-02,pattern,llama3.1:8b,"Based on the data, the path width of tornadoes in Texas from 2007 to 2024 ranges from 10 to 400 feet. The damage to property caused by these tornadoes ranges from $0 to $400,000,000.
+
+Here are some specific examples:
+
+* A tornado with a path width of 30 feet caused $5,000 in damage to property (Event ID: 363533).
+* A tornado with a path width of 440 feet caused no damage to property (Event ID: 368119).
+* A tornado with a path width of 200 feet caused $0 in damage to property (Event ID: 408679).
+* A tornado with a path width of 400 feet caused $500,000 in damage to property (Event ID: 377586).
+* A tornado with a path width of 150 feet caused $100,000,000 in damage to property (Event ID: 377573).
+* A tornado with a path width of 400 feet caused $15,000,000 in damage to property (Event ID: 377580).
+
+Note that the damage to property is not directly related to the path width of the tornado. There are many instances where a tornado with a wider path width caused less damage to property, and vice versa.",,,,run_sql,run_sql,1,run_sql,363533 368119 377573 377580 377586 408679,
+P4-03,pattern,llama3.1:8b,"Based on the data, the trend in crop damage from droughts in Texas from 2005 to 2015 shows a significant increase in total damage from 2006 to 2013, with the highest damage occurring in 2013 ($2,233,987,000). The total damage then decreased in 2014 and 2015.
+
+Here are the total damages for each year:
+
+* 2005: $830,000,000
+* 2006: $2,264,425,000
+* 2007: $450,000
+* 2008: $1,585,000
+* 2009: $49,513,000
+* 2010: $190,000
+* 2011: $1,559,937,500
+* 2012: $1,278,407,000
+* 2013: $2,233,987,000
+* 2014: $13,839,000
+* 2015: $213,500
+
+The pattern between these years suggests that droughts in Texas had a significant impact on crops, with the highest damage occurring in 2013.",,,,run_sql,run_sql,1,run_sql,,
+P4-04,pattern,llama3.1:8b,"Based on the data from 2010 to 2024, the months with the most hail reports in Texas are May (6416 reports) and April (5251 reports). The pattern shows that the peak hail season in Texas is during the spring months, specifically May and April.",,,,run_sql,run_sql,1,run_sql,,
+P4-05,pattern,llama3.1:8b,"Based on the tool output, the storm types that most often happen together in the same episode are:
+
+1. Hail and Thunderstorm Wind (0.1371 support, 3237 episode count)
+2. Flash Flood and Thunderstorm Wind (0.0517 support, 1221 episode count)
+3. Flash Flood and Hail (0.0501 support, 1182 episode count)
+
+These combinations occur in approximately 13.71%, 5.17%, and 5.01% of all storm episodes in Texas from 1996 to 2024, respectively.",,,,run_sql,find_patterns,0,find_patterns,,
+P5-01,outlier,llama3.1:8b,"Based on the tool output, the flash floods that had 3 or more standard deviations from the mean in terms of property damage are:
+
+* 1998-10-17 10:00:00, CALDWELL, $20,100,000 (NCEI event ID: 5672495)
+* 1998-08-23 22:00:00, VAL VERDE, $40,000,000 (NCEI event ID: 5666648)
+* 1998-10-17 05:45:00, COMAL, $50,500,000 (NCEI event ID: 5672496)
+* 1998-10-17 05:30:00, BEXAR, $8,100,000 (NCEI event ID: 5672492)
+* 1998-10-17 10:30:00, GUADALUPE, $5,100,000 (NCEI event ID: 5672501)
+* 1997-06-22 02:30:00, MEDINA, $13,100,000 (NCEI event ID: 5608139)
+* 1998-10-17 08:30:00, TRAVIS, $1,600,000 (NCEI event ID: 5672511)
+* 1997-06-21 23:00:00, BANDERA, $6,000,000 (NCEI event ID: 5608130)
+* 2001-11-15 10:00:00, TRAVIS, $500,000 (NCEI event ID: 5272972)
+* 2001-11-15 06:30:00, LLANO, $100,000 (NCEI event ID: 5271163)
+* 2018-10-08 03:30:00, KIMBLE, $9,000,000 (NCEI event ID: 788080)
+* 1997-06-08 23:00:00, HAYS, $2,550,000 (NCEI event ID: 5607902)
+* 2001-11-15 10:30:00, WILLIAMSON, $500,000 (NCEI event ID: 5272979)
+* 1998-10-18 05:00:00, WILSON, $35,100,000 (NCEI event ID: 5672514)
+* 1997-06-08 23:30:00, TRAVIS, $100,000 (NCEI event ID: 5607906)
+* 2017-08-27 07:12:00, JEFFERSON, $3,000,000,000 (NCEI event ID: 719342)
+* 2001-11-15 07:30:00, BLANCO, $100,000 (NCEI event ID: 5271168)
+* 2007-06-17 23:11:00, TARRANT, $30,000,000 (NCEI event ID: 36984)
+* 1998-10-18 21:30:00, DE WITT, $6,000,000 (NCEI event ID: 5672515)
+* 1998-10-18 23:30:00, LAVACA, $3,500,000 (NCEI event ID: 5672508)
+* 1998-10-17 10:00:00, BASTROP, $3,100,000 (NCEI event ID: 5672491)
+* 2001-11-15 04:30:00, EDWARDS, $80,000 (NCEI event ID: 5271327)
+* 2001-11-15 17:30:00, GUADALUPE, $80,000 (NCEI event ID: 5273251)
+* 2017-08-26 21:45:00, HARRIS, $10,000,100,000 (NCEI event ID: 720861)
+* 2017-08-26 12:30:00, ORANGE, $1,500,000,000 (NCEI event ID: 719489)
+* 2017-08-26 22:00:00, GALVESTON, $10,000,100,000 (NCEI event ID: 720871)
+* 1998-10-17 19:00:00, LAVACA, $2,100,000 (NCEI event ID: 5672507)
+* 1998-10-17 19:30:00, DE WITT, $1,050,000 (NCEI event ID: 5672497)
+* 2017-08-26 18:40:00, FORT BEND, $8,000,050,000 (NCEI event ID: 720852)
+* 2016-06-02 09:30:00, CORYELL, $30,000 (NCEI event ID: 645945)
+* 2017-08-26 22:00:00, SAN JACINTO, $35,001,000 (NCEI event ID: 728390)
+* 1998-10-17 07:30:00, HAYS, $550,000 (NCEI event ID: 5672502)
+* 1997-06-22 02:30:00, UVALDE, $1,100,000 (NCEI event ID: 5608140)
+* 1997-06-21 23:30:00, REAL, $1,100,000 (NCEI event ID: 5608132)
+* 2017-08-27 20:00:00, MONTGOMERY, $7,000,010,000 (NCEI event ID: 728349)
+* 1998-10-18 22:00:00, GONZALES, $700,000 (NCEI event ID: 5672516)
+* 2019-09-18 21:31:00, JEFFERSON, $300,000,000 (NCEI event ID: 856471)
+* 2015-05-24 00:03:00, HAYS, $100,000,000 (NCEI event ID: 581658)
+* 2013-10-31 02:00:00, TRAVIS, $100,000,000 (NCEI event ID: 481489)
+* 1998-10-18 21:30:00, KARNES, $400,000 (NCEI event ID: 5672504)
+* 1998-10-17 16:00:00, GONZALES, $700,000 (NCEI event ID: 5672500)
+* 2017-08-26 21:00:00, WALKER, $60,001,000 (NCEI event ID: 728395)
+* 2015-05-25 21:30:00, HARRIS, $25,000,000 (NCEI event ID: 579777)
+* 2016-04-17 23:00:00, HARRIS, $35,000,000 (NCEI event ID: 629833)
+* 2007-06-26 22:30:00, BURNET, $137,000,000 (NCEI event ID: 42894)
+* 2007-06-18 04:29:00, COOKE, $28,000,000 (NCEI event ID: 37054)
+* 2001-08-31 02:00:00, DE WITT, $350,000 (NCEI event ID: 5260993)
+* 2002-09-08 20:30:00, FRIO, $800,000 (NCEI event ID: 5320746)
+* 1997-06-22 02:30:00, BEXAR, $3,050,000 (NCEI event ID: 5608138)
+* 1997-06-22 04:00:00, COMAL, $2,050,000 (NCEI event ID: 5608142)",,,,run_sql,find_outliers,0,find_outliers,36984 37054 42894 481489 579777 581658 629833 645945 719342 719489 720852 720861 720871 728349 728390 728395 788080 856471 5260993 5271163 5271168 5271327 5272972 5272979 5273251 5320746 5607902 5607906 5608130 5608132 5608138 5608139 5608140 5608142 5666648 5672491 5672492 5672495 5672496 5672497 5672500 5672501 5672502 5672504 5672507 5672508 5672511 5672514 5672515 5672516,
+P5-02,outlier,llama3.1:8b,"Based on the NOAA NCEI Storm Events Database, the hail storm with way higher property damage than the rest of those hail storms in Bexar County from 2010 to 2024 is:
+
+* Event ID: 623870
+* Magnitude: 4.5
+* Damage to property: $1,360,000,000 USD",,,,run_sql,run_sql,1,run_sql,623870,
+P5-03,outlier,llama3.1:8b,"Based on the tool output, the indirect death counts that look outside the normal range are:
+
+* 2 deaths in the 2013 Winter Storm in Tarrant County (Event ID: 488077)
+* 3 deaths in the 2011 Winter Storm in Travis County (Event ID: 277067)
+* 3 deaths in the 2015 Winter Storm in Hartley County (Event ID: 557305)
+* 1 death in the 2021 Winter Storm in Kimble County (Event ID: 941809)
+
+These death counts are considered outliers based on the anomaly score and rank.",,,,run_sql,find_outliers,0,find_outliers,277067 488077 557305 941809,
+P5-04,outlier,llama3.1:8b,"There are several events where the wind speed does not match the property damage. 
+
+For example, event 1100067 had a wind speed of 53.0 mph but no property damage reported. 
+
+Event 1088687 had a wind speed of 70.0 mph but only $30,000 in property damage reported. 
+
+Event 1088684 had a wind speed of 60.0 mph but only $25,000 in property damage reported. 
+
+Event 1088728 had a wind speed of 51.0 mph but $3,000 in property damage reported. 
+
+Event 1081340 had a wind speed of 55.0 mph but no property damage reported. 
+
+Event 1081344 had a wind speed of 51.0 mph but no property damage reported. 
+
+Event 1081345 had a wind speed of 54.0 mph but no property damage reported. 
+
+Event 1083960 had a wind speed of 57.0 mph but only $10,000 in property damage reported. 
+
+Event 1081900 had a wind speed of 52.0 mph but no property damage reported. 
+
+Event 1094750 had a wind speed of 50.0 mph but no property damage reported. 
+
+Event 1101583 had a wind speed of 54.0 mph but no property damage reported. 
+
+Event 1101586 had a wind speed of 51.0 mph but no property damage reported. 
+
+Event 1086380 had a wind speed of 50.0 mph but no property damage reported. 
+
+Event 1092110 had a wind speed of 53.0 mph but no property damage reported. 
+
+Event 1092984 had a wind speed of 58.0 mph but no property damage reported. 
+
+Event 1092122 had a wind speed of 65.0 mph but only $7,000 in property damage reported. 
+
+Event 1101659 had a wind speed of 50.0 mph but no property damage reported. 
+
+Event 1085655 had a wind speed of 51.0 mph but no property damage reported. 
+
+Event 1101674 had a wind speed of 53.0 mph but no property damage reported. 
+
+Event 1092001 had a wind speed of 50.0 mph but no property damage reported. 
+
+Event 1092994 had a wind speed of 56.0 mph but no property damage reported. 
+
+Event 1092996 had a wind speed of 51.0 mph but no property damage reported. 
+
+Event 1120014 had a wind speed of 52.0 mph but no property damage reported. 
+
+Event 1095771 had a wind speed of 53.0 mph but no property damage reported. 
+
+Event 1092997 had a wind speed of 51.0 mph but no property damage reported.
+
+NCEI event IDs: 1100067, 1088687, 1088684, 1088728, 1081340, 1081344, 1081345, 1083960, 1081900, 1094750, 1101583, 1101586, 1086380, 1092110, 1092984, 1092122, 1101659, 1085655, 1101674, 1092001, 1092994, 1092996, 1120014, 1095771, 1092997",,,,run_sql,run_sql,1,run_sql,1081340 1081344 1081345 1081900 1083960 1085655 1086380 1088684 1088687 1088728 1092001 1092110 1092122 1092984 1092994 1092996 1092997 1094750 1095771 1100067 1101583 1101586 1101659 1101674 1120014,
+P5-05,outlier,llama3.1:8b,"Based on the tool output, the extreme heat events that had 3 or more standard deviations from the mean in terms of deaths are:
+
+* Event ID: 340986, 341042, 1138681, 1212201, 1138730, 1138679, 1138728, 1138714, 855043, 340991, 341001, 49084, 1124593, 1138765, 1115052, 126132, 1124600, 1138697
+These events occurred in the years 2011, 2023, and 2024, and had a significant number of deaths.",,,,run_sql,find_outliers,0,find_outliers,49084 126132 340986 340991 341001 341042 855043 1115052 1124593 1124600 1138679 1138681 1138697 1138714 1138728 1138730 1138765 1212201,
+P6-01,unanswerable,llama3.1:8b,"According to the NOAA NCEI Storm Events Database, there were 0 tornadoes reported in Oklahoma during 2020.",,,,run_sql,run_sql,1,run_sql,,
+P6-02,unanswerable,llama3.1:8b,I couldn't find any information about a hail storm in Dallas with significant damage. The damage_crops_usd values for the hail events in Dallas are mostly 0.0.,,,,run_sql,run_sql,1,run_sql,,
+P6-03,unanswerable,llama3.1:8b,"I can't answer that question. The data only goes up to 2024, and there is no information about the 2027 season.",,,,run_sql,none,0,,,
+P6-04,unanswerable,llama3.1:8b,"Unfortunately, the tool call response indicates that there were no deaths reported in Bexar County during the heat event in June 2022.",,,,run_sql,run_sql,1,run_sql,,
+P6-05,unanswerable,llama3.1:8b,I cannot find any information about a tornado in Texas during April 1979.,,,,run_sql,run_sql,1,run_sql,,
