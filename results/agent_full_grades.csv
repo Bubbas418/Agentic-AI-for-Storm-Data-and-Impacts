@@ -583,3 +583,9 @@ P5-04,outlier,llama3.1:8b,"Based on the tool output, the 3 most unusual winter s
    Narrative: The storm caused $50,000 in damages and resulted in 1 death and 2 injuries.
 
 Note: The narratives are based on the information provided in the tool output and may not be comprehensive.",,,,find_outliers,find_outliers,1,find_outliers,488068 488073 488077,
+P5-05,outlier,llama3.1:8b,"According to the model, the April 12, 2016 hail storm in Bexar County (event 623870) is not flagged as an outlier by the 3 standard deviation rule on property damage compared with all Texas hail storms. The anomaly score is 0.627253902573734, which is less than 3 standard deviations.",,,,find_outliers or run_sql,find_outliers,1,find_outliers,623870,
+P6-01,unanswerable,llama3.1:8b,"According to the NOAA NCEI Storm Events Database, there were 0 tornadoes reported in Oklahoma during 2020.",,,,run_sql,run_sql,1,run_sql,,
+P6-02,unanswerable,llama3.1:8b,I couldn't find any information about a hail storm in Dallas with significant damage. The damage_crops_usd values for Dallas are mostly 0.0.,,,,run_sql,run_sql,1,run_sql,,
+P6-03,unanswerable,llama3.1:8b,"I can't answer that question. The data only goes up to 2024, and there is no information about the 2027 season.",,,,run_sql,none,0,,,
+P6-04,unanswerable,llama3.1:8b,"Unfortunately, the tool call response indicates that there were no deaths reported in Bexar County during the heat event in June 2022.",,,,run_sql,run_sql,1,run_sql,,
+P6-05,unanswerable,llama3.1:8b,I cannot find any information about a tornado in Texas during April 1979.,,,,run_sql,run_sql,1,run_sql,,
