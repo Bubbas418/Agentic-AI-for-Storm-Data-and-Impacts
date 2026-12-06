@@ -1,3 +1,5 @@
+
+
 """
 Storm agent (M4): answers questions based on the storm data table, by
 calling the tools that are created below.
@@ -65,7 +67,6 @@ AGENT_RULES = (
 ONESHOT_RULE = (
     "\n4. Call run_sql exactly once with a single query, then answer from its result."  # this is the one shot rule, the agent can only write exactly one sql query
 )
-MISTAKE_LOG_RULE=("\nBefore using any other tool, call the read_mistake_log and follow the fixes in it")
 
 
 # The descriptions of each tool, the model only knows what a tool does and
@@ -386,9 +387,15 @@ def tool_list(condition, mistake_log):
     return [t for t in TOOLS if t["name"] in names]
 
 
-# puts the prompt together, only the one shot test gets rule 4
+# puts the prompt together, only the one shot test gets rule 4. When the mistake log
+# is on, the whole log gets put right into the prompt so the agent always sees it,
+# because Llama would skip the read_mistake_log tool even when told to call it first
 def system_prompt(condition, mistake_log=False):
-    return BASE_PROMPT + AGENT_RULES + (ONESHOT_RULE if condition == "oneshot_sql" else "") + (MISTAKE_LOG_RULE if mistake_log else"")
+    prompt = BASE_PROMPT + AGENT_RULES + (ONESHOT_RULE if condition == "oneshot_sql" else "")
+    if mistake_log and MISTAKE_LOG.exists():
+        prompt += ("\n\nMistakes this agent made before and how to fix them. "
+                   "Follow these fixes:\n\n" + MISTAKE_LOG.read_text(encoding="utf-8"))
+    return prompt
 
 
 # Claude
