@@ -162,7 +162,7 @@ def main():
                     "max_tokens": agent.MAX_TOKENS,
                     "temperature": agent.CLAUDE_TEMPERATURE if model_name == "claude" else agent.LLAMA_TEMPERATURE,
                     "seed": None if model_name == "claude" else agent.LLAMA_SEED,
-                    "system_prompt": agent.system_prompt(args.condition),
+                    "system_prompt": agent.system_prompt(args.condition,args.mistake_log),
                 }
                 log_file.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
 

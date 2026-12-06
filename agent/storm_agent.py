@@ -65,6 +65,7 @@ AGENT_RULES = (
 ONESHOT_RULE = (
     "\n4. Call run_sql exactly once with a single query, then answer from its result."  # this is the one shot rule, the agent can only write exactly one sql query
 )
+MISTAKE_LOG_RULE=("\nBefore using any other tool, call the read_mistake_log and follow the fixes in it")
 
 
 # The descriptions of each tool, the model only knows what a tool does and
@@ -386,8 +387,8 @@ def tool_list(condition, mistake_log):
 
 
 # puts the prompt together, only the one shot test gets rule 4
-def system_prompt(condition):
-    return BASE_PROMPT + AGENT_RULES + (ONESHOT_RULE if condition == "oneshot_sql" else "")
+def system_prompt(condition, mistake_log=False):
+    return BASE_PROMPT + AGENT_RULES + (ONESHOT_RULE if condition == "oneshot_sql" else "") + (MISTAKE_LOG_RULE if mistake_log else"")
 
 
 # Claude
@@ -409,7 +410,7 @@ def ask_claude(db, question, condition="agent", mistake_log=False):
     steps, usage = [], {"input_tokens": 0, "output_tokens": 0}
     stop = ""
     for turn in range(MAX_TOOL_CALLS + 1):
-        kwargs = dict(model=CLAUDE_MODEL, max_tokens=MAX_TOKENS, system=system_prompt(condition),
+        kwargs = dict(model=CLAUDE_MODEL, max_tokens=MAX_TOKENS, system=system_prompt(condition,mistake_log),
                       tools=tools, messages=messages)
         # for the one shot test, after the first query the tools will get turned off so
         # Claude will have to answer from that one result
@@ -461,7 +462,7 @@ def ask_llama(db, question, condition="agent", mistake_log=False):
     tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                "parameters": t["schema"]}} for t in tool_specs]
     allowed = {t["name"] for t in tool_specs}
-    messages = [{"role": "system", "content": system_prompt(condition)},
+    messages = [{"role": "system", "content": system_prompt(condition, mistake_log)},
                 {"role": "user", "content": question}]
     steps, usage = [], {"input_tokens": 0, "output_tokens": 0}
     stop, model = "", OLLAMA_MODEL
