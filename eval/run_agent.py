@@ -133,7 +133,9 @@ def main():
                 # Tool accuracy for RQ2, the first tool the agent called has to match the
                 # expected tool. If it didn't call any tool the first tool is "none"
                 expected = expected_tools(q.get("expected_tool"))
-                first_tool = steps[0]["tool"] if steps else "none"
+                real_steps=[s for s in steps if s["tool"] !="read_mistake_log"]
+                
+                first_tool = real_steps[0]["tool"] if real_steps else "none"
                 tool_correct = int(first_tool in expected)
 
                 # pulls the event ids out of the answer and checks which ones don't exist
