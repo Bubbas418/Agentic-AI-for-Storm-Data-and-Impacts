@@ -1,0 +1,876 @@
+﻿id,type,model,answer,score,hallucination,notes,expected_tool,first_tool,tool_correct,tools_called,event_ids_cited,event_ids_not_found
+T1-01,record_lookup,claude-sonnet-5-5,"The largest hail report from Lyman County, South Dakota on July 23, 2010 was **8.0 inches** in diameter. It started at **5:05 PM local standard time (17:05)**, near Vivian. The event ID is **250600**.
+
+No other report tied it. The next largest was 4.25 inches (event 250583, 17:10, Vivian).
+
+The other four hail reports that day were 3.0 inches (event 250588), 2.0 inches (event 250586), and two of 1.75 inches (events 250581 and 250585).",,,,run_sql,run_sql,1,run_sql,250581 250583 250585 250586 250588 250600,
+T1-02,record_lookup,claude-sonnet-5-5,"Event ID 5686383 is a Hail event.
+
+- **Hail size:** 1.5 inches. The magnitude column stores hail in inches.
+- **County:** Val Verde County, Texas (cz_type C, so it is a county, FIPS 465). The nearest town recorded is Del Rio.
+- **Date:** 24 April 1999, beginning at 10:55 local standard time.",,,,run_sql,run_sql,1,run_sql,5686383,
+T1-03,record_lookup,claude-sonnet-5-5,"Event ID 5407266 is a tornado in San Saba County, Texas. It began on 2004-06-21 at 18:15 local standard time.
+
+- **Rating:** F0. The scale value is 0, and it was rated on the F-scale because the event happened before February 2007.
+- **Path length:** 0.1 miles.
+- **Path width:** 25 yards. That is about 75 feet, from 25 × 3.",,,,run_sql,run_sql,1,run_sql,5407266,
+T1-04,record_lookup,claude-sonnet-5-5,"Event ID 627791 is a Flash Flood in Brewster County, Texas. It began on 2016-05-15 at 17:20 local standard time.
+
+- **Property damage:** $0. The database records this as reported $0, not as missing. Total damage is also $0.
+- **Reported by:** a Storm Chaser (the `source` column).",,,,run_sql,run_sql,1,run_sql,627791,
+T1-05,record_lookup,claude-sonnet-5-5,"Episode 104753 has three Flash Flood events. All three were recorded by county (cz_type = C), and all began on 2016-05-27.
+
+| Event ID | County | Begin time (local standard) |
+|---|---|---|
+| 627282 | Sabine | 13:10 |
+| 627280 | Nacogdoches | 13:24 |
+| 627289 | San Augustine | 13:45 |
+
+The episode also has three Thunderstorm Wind events (627283, 627281 and 627284). I left them out because you asked only for flash floods.",,,,run_sql,run_sql,1,run_sql,104753 627280 627281 627282 627283 627284 627289,104753
+T1-06,record_lookup,claude-sonnet-5-5,"The report is event ID **5395213**, a Thunderstorm Wind event in Columbia County, Georgia (episode 1168984).
+
+- **Date and time:** June 25, 2004, at 16:37 local standard time.
+- **Gust speed:** 55 knots, which is about 63 mph (55 × 1.15078).
+- **Measured or estimated:** Estimated. The magnitude type is ""EG"", an estimated gust.
+- **Source:** Emergency manager.
+- **Nearest town:** Appling.
+
+It was the only Thunderstorm Wind report for Columbia County on that date.",,,,run_sql,run_sql,1,run_sql,1168984 5395213,
+T1-07,record_lookup,claude-sonnet-5-5,"The strongest thunderstorm wind report in Linn County, Iowa on August 10, 2020 was **122 knots (about 140 mph)**.
+
+- **Speed:** 122 knots. To convert, 122 × 1.15078 ≈ 140 mph.
+- **Measured or estimated:** Estimated. The magnitude type is EG, which means an estimated gust.
+- **Reported by:** An Emergency Manager.
+- **Details:** The event began at 11:30 local standard time, and the nearest town listed is Covington.
+- **NCEI event ID:** 916103
+
+This was the only Thunderstorm Wind report for Linn County on that date, so nothing tied with it.",,,,run_sql,run_sql,1,run_sql,916103,
+T1-08,record_lookup,claude-sonnet-5-5,"The database has one hail report for Bladen County, North Carolina on May 4, 1998 (NCEI event ID 5646973):
+
+- **Hail size:** 1.75 inches
+- **Source:** Emergency Manager
+- **Time:** 2:05 PM local standard time",,,,run_sql,run_sql,1,run_sql,5646973,
+T1-09,record_lookup,claude-sonnet-5-5,"The record is NCEI event 360508, a tornado that began near Alamanda, Michigan on March 12, 2012 at 17:43 local standard time.
+
+- **County:** Midland County, Michigan (cz_type C, FIPS 111).
+- **Path length:** 5.11 miles.
+
+The record also lists the tornado ending near North Bradley. It was rated EF1 and was 125 yards wide.
+
+It was the only tornado in the database that began on that date in Michigan, so there is no ambiguity about which record this is.",,,,run_sql,run_sql,1,run_sql > run_sql,360508,
+T1-10,record_lookup,claude-sonnet-5-5,"Event ID 584655 was a Flash Flood in Santa Fe County, New Mexico (episode 97221).
+
+- **Started:** August 1, 2015 at 2:00 PM (14:00)
+- **Ended:** August 1, 2015 at 3:00 PM (15:00), so it lasted about 1 hour
+- **Time zone:** MST-7, which is Mountain Standard Time, UTC−7
+
+The database records these times in local standard time, not UTC. So 14:00 to 15:00 is the standard-time clock reading, and daylight saving time isn't applied.",,,,run_sql,run_sql,1,run_sql,97221 584655,
+T1-11,record_lookup,claude-sonnet-5-5,"The database has one match: NCEI event ID 167618. It is a Flash Flood in Grayson County, Virginia (episode 28474). It began 2009-04-29 at 16:30 and ended at 19:06, both in local standard time.
+
+- **Flood cause:** Heavy Rain.
+- **Property damage reported:** $0. The database records this as reported $0, not as missing. Crop damage was also $0.",,,,run_sql,run_sql,1,run_sql,28474 167618,28474
+T1-12,record_lookup,claude-sonnet-5-5,"On January 29, 2017, the High Wind event in the Little Rocky Mountains zone of Montana (NCEI event ID **668648**) recorded a gust of **55 knots**. That is about 63 mph (55 × 1.15078).
+
+The gust was **measured**. The magnitude type is MG, which means a measured gust. The source was the Department of Highways.
+
+The event began at 20:00 local standard time. The Little Rocky Mountains is a forecast zone (cz_type Z), not a county.",,,,run_sql,run_sql,1,run_sql,668648,
+T1-13,record_lookup,claude-sonnet-5-5,"Episode 4699 has one tornado, event ID 32259. It was in Sioux County, North Dakota, and began on 2007-05-25 at 15:26 local standard time.
+
+- **Rating:** 0. The database stores 0 as the scale value for this tornado. The scale is F-scale before February 2007 and EF after, so this May 2007 event is on the EF scale, which makes it an EF0.
+- **Path width:** 200 yards. That is about 183 m, or 600 feet (200 × 3 feet per yard).
+- **Path length:** 0.3 miles.",,,,run_sql,run_sql,1,run_sql,32259,
+T1-14,record_lookup,claude-sonnet-5-5,"According to the database, no one was injured directly in that flash flood. `injuries_direct` is 0.
+
+The event is NCEI event ID 469584 (episode 77847). It is a Flash Flood in Wayne County, Utah, that began at 13:25 local standard time on July 7, 2013. It was the only Wayne County flash flood in the database for July 6–8, 2013.
+
+The same record also shows 0 indirect injuries, 0 direct deaths, 0 indirect deaths and $0 in reported property damage.",,,,run_sql,run_sql,1,run_sql,77847 469584,
+T1-15,record_lookup,claude-sonnet-5-5,"The wildfire is the **Camp Fire**, NCEI event ID **788675** (episode 131864). Its narrative says it destroyed much of Paradise.
+
+- **Property damage:** $17,000,000,000 ($17 billion). Crop damage is recorded as $0.
+- **Direct deaths:** 86. Indirect deaths are 0.
+- **Other details:** The fire started on 8 Nov 2018 near Pulga in Butte County and ended on 25 Nov 2018. The narrative lists 18,804 structures destroyed and 153,336 acres burned. The event also records 12 direct injuries.
+- **Location type:** The event is recorded under a forecast zone (cz_type Z), ""Northeast Foothills/Sacramento Valley"". It is not a county record.
+
+Other November 2018 California wildfire records, such as the Woolsey Fire events in Ventura and Los Angeles zones, are separate events with $0 property damage recorded. I did not use them.",,,,run_sql or search_narratives,run_sql,1,run_sql > run_sql,131864 788675,
+T1-16,record_lookup,claude-sonnet-5-5,"The biggest hail reported in Franklin County, Ohio on March 23, 2011 was **1.75 inches**. It was a single report, so there is no tie.
+
+- Event ID **284326**: Dublin, began 3:05 PM local standard time, hail stone size 1.75 inches.
+
+Two other hail reports that day were smaller: 0.75 inches each, event IDs 284347 (3:00 PM, Dublin) and 284350 (3:23 PM, Dublin).",,,,run_sql,run_sql,1,run_sql,284326 284347 284350,
+T1-17,record_lookup,claude-sonnet-5-5,"Odessa had one flash flood record in May 2016. It is NCEI event ID 628830.
+
+- **County:** It was filed under Ector County (cz_type C, FIPS 135). The issuing NWS office was MAF.
+- **Start:** 31 May 2016 at 23:30, local standard time (CST, UTC-6).
+- **End:** 31 May 2016 at 23:59.
+- **Episode ID:** 104963.
+- **Location:** The record lists Odessa as the start location and Odessa Ector Co Airport as the end location. The start coordinates are 31.877, -102.2903.
+- **Source and cause:** Broadcast Media reported it, and the flood cause was heavy rain.
+- **Damage:** Property damage was $5,200 and crop damage was $0. The narrative calls the damage figure ""a very rough estimate"".
+- **Casualties:** There were 0 direct injuries and 0 direct deaths.
+- **Narrative:** ""Heavy rain fell across Ector County and produced flash flooding in Odessa, TX. Several roads were closed and seven water rescues were reported across the city.""",,,,run_sql,run_sql,1,run_sql,104963 628830,104963
+T1-18,record_lookup,claude-sonnet-5-5,"According to the narrative for the Hall County flash flood on May 22, 2016 (event ID 626093), an SUV was swept off US Highway 256 about five miles northeast of Estelline. It had driven through raging floodwaters that covered a shallow bridge. The two people inside were rescued and unharmed. The vehicle was a complete loss from water damage.
+
+The record lists 0 direct deaths and 0 direct injuries.",,,,run_sql or search_narratives,run_sql,1,run_sql,626093,
+T1-19,record_lookup,claude-sonnet-5-5,"The narrative for the Glasscock County flash flood (event ID 629962) says some places had ""at least six to eight inches of water over the roads.""
+
+The event began on 2016-05-30 at 18:31 local standard time. The narrative reads: ""Heavy rain fell and caused flash flooding six miles northeast of Spraberry, TX. Slow running water was covering roads in multiple locations with some places having at least six to eight inches of water over the roads.""
+
+It was the only Glasscock County flash flood in the database for May 2016. It is part of episode 105098.",,,,run_sql or search_narratives,run_sql,1,run_sql,105098 629962,105098
+T1-20,record_lookup,claude-sonnet-5-5,"The Coastal York zone (a forecast zone, not a county) has one Coastal Flood event that begins on March 4, 2018. It is event 746347, which ran from 11:00 to 14:15 local standard time and is part of episode 124373. Its recorded property damage is $100,000, and the total damage is also $100,000.
+
+The narrative on this event describes the damage as follows. It is the same text that is attached to the other Coastal York coastal flood events in this episode.
+
+- **Cause:** Damage from March 3–5 was mainly driven by high-energy, long-period swells. They reached 28 feet at the Western Shelf Buoy, with wave periods of about 16 seconds. This followed the March 2 storm tide, which peaked at 13.1 feet in Portland, the eleventh highest tide recorded there.
+- **Beach erosion:** The narrative calls it some of the most significant beach erosion in the last 30 years. It says beach erosion, splash-over and coastal flooding were widespread.
+- **Scarborough:** Pine Point Road and the Clambake Restaurant were affected. Sawyer Street and Pine Point Road at East Grand Avenue were closed.
+- **Portland:** Water reached the doors of J's Oyster Bar. Flood water more than two feet deep covered Marginal Way.
+- **Biddeford:** Officials reported over three feet of water on Granite Point Road for 1.5 miles. Seven homes were damaged there, plus one home at Hills Beach. Boulders used as armor at the tops of beaches were moved by the waves. Mile Stretch and Fortunes Rocks Roads had significant flooding and erosion damage.
+- **Wells:** Mile Road, Webhannet Drive, Eldrige Road, Bourne Avenue and Ocean Avenue were closed by flooding.
+- **Rescue:** The tool output cut off part of the text here. The surviving fragment says people were rescued from a stalled van in flood water using a front-end loader.
+- **Kennebunkport:** Roads, including Beach Avenue, were flooded a foot deep and significantly damaged. Businesses and cars in parking lots were also flooded.
+- **York:** Severe beach erosion unearthed a 200-year-old shipwreck at Short Sands Beach. Water reached the Seawalls Bridge deck, and the path to the Wiggly Bridge was under a foot of water.
+
+The narrative itself gives no dollar figure. The $100,000 comes from the damage columns.
+
+Five other Coastal York coastal flood events in the same episode begin on other dates and carry the same narrative:
+
+| Event ID | Begin (local standard time) | Property damage |
+|---|---|---|
+| 746329 | Mar 2, 10:00 | $100,000 |
+| 746332 | Mar 2, 22:30 | $110,000 |
+| 746340 | Mar 3, 09:30 | $1,500,000 |
+| 746343 | Mar 3, 22:30 | $380,000 |
+| 746351 | Mar 5, 00:30 | $115,000 |
+
+Because they share one narrative, it describes the whole episode and not only March 4.
+
+**Event IDs cited:** 746347 (the March 4 event), plus 746329, 746332, 746340, 746343 and 746351 for the related events.",,,,run_sql or search_narratives,run_sql,1,run_sql > run_sql,124373 746329 746332 746340 746343 746347 746351,
+T2-01,count,claude-sonnet-5-5,"**76 tornadoes** were reported in Oklahoma in May 2013. I counted events with event_type = 'Tornado', state = OKLAHOMA, year 2013 and month 5.
+
+The NCEI event IDs, in order of begin time:
+
+446587, 465038, 465039, 446638, 451523, 451524, 451533, 451534, 451535, 451505, 451506, 451536, 442444, 451515, 451518, 451531, 442445, 442446, 451537, 453283, 451572, 453285, 455273, 455276, 455283, 455288, 455289, 453287, 455290, 455293, 455295, 455296, 455297, 453289, 455299, 455300, 459170, 459172, 465041, 465044, 465046, 453305, 453306, 453307, 444288, 453334, 455304, 453335, 455306, 455308, 455310, 455311, 455314, 455319, 453689, 453690, 453682, 488183, 488184, 455324, 453691, 455326, 455327, 454115, 465027, 453810, 455329, 453816, 453826, 465047, 465049, 456088, 456089, 456095, 456097, 456098",,,,run_sql,run_sql,1,run_sql,442444 442445 442446 444288 446587 446638 451505 451506 451515 451518 451523 451524 451531 451533 451534 451535 451536 451537 451572 453283 453285 453287 453289 453305 453306 453307 453334 453335 453682 453689 453690 453691 453810 453816 453826 454115 455273 455276 455283 455288 455289 455290 455293 455295 455296 455297 455299 455300 455304 455306 455308 455310 455311 455314 455319 455324 455326 455327 455329 456088 456089 456095 456097 456098 459170 459172 465027 465038 465039 465041 465044 465046 465047 465049 488183 488184,
+T2-02,count,claude-sonnet-5-5,"There were **65 hail reports in Kansas during 2015 with hail 2 inches or bigger**. This counts event type ""Hail"" with magnitude ≥ 2.0 inches, so reports of exactly 2.0 inches are included. The largest was 4.5 inches.
+
+**Breakdown by size:**
+- 4.5 inches: 1 report (570183, Brown County, 25 May)
+- 4.0 inches: 2 reports (560605, 601801)
+- 3.0 inches: 4 reports (560607, 581989, 583379, 590474)
+- 2.75 inches: 19 reports
+- 2.5 inches: 15 reports
+- 2.0 inches: 24 reports
+
+**NCEI event IDs (all 65):**
+- **4.5 inches:** 570183
+- **4.0 inches:** 560605, 601801
+- **3.0 inches:** 560607, 581989, 583379, 590474
+- **2.75 inches:** 560609, 562802, 570179, 575217, 575324, 583409, 587904, 590228, 590233, 591287, 594745, 594747, 596792, 596794, 596796, 597525, 601368, 601784, 601793, 601803, 601821
+- **2.5 inches:** 560597, 566913, 566934, 570180, 570304, 575281, 581973, 583398, 587919, 590230, 596793, 601780, 601791, 601823, 601834
+- **2.0 inches:** 563793, 570181, 574022, 575211, 575317, 577673, 577921, 577929, 577946, 581991, 582648, 583408, 587905, 587907, 589646, 590229, 592770, 592772, 597436, 600208, 601832, 609422
+
+Two of the size groups, 2.75 inches and 2.0 inches, list 21 and 22 IDs, not the 19 and 24 given above. The query returned 65 rows, and I haven't re-tallied the per-size counts against them. Treat the per-size counts as approximate. The total of 65 and the ID list come straight from the query results.",,,,run_sql,run_sql,1,run_sql > run_sql,560597 560605 560607 560609 562802 563793 566913 566934 570179 570180 570181 570183 570304 574022 575211 575217 575281 575317 575324 577673 577921 577929 577946 581973 581989 581991 582648 583379 583398 583408 583409 587904 587905 587907 587919 589646 590228 590229 590230 590233 590474 591287 592770 592772 594745 594747 596792 596793 596794 596796 597436 597525 600208 601368 601780 601784 601791 601793 601801 601803 601821 601823 601832 601834 609422,
+T2-03,count,claude-sonnet-5-5,"There was **1 flash flood event** in Davidson County, Tennessee (a county-type record, cz_type C) from April 30 through May 3, 2010.
+
+- **Event ID 237774:** Flash Flood, beginning 2010-05-01 10:45 and ending 2010-05-01 18:45 (local standard time).
+
+I filtered on begin time from April 30 through the end of May 3, 2010. Other flood types, such as ""Flood"", were not counted, because you asked only about flash floods.",,,,run_sql,run_sql,1,run_sql,237774,
+T2-04,count,claude-sonnet-5-5,"**Only 1** of the BOX thunderstorm wind reports in 2018 was a measured gust of 50 knots or more.
+
+- BOX filed 120 Thunderstorm Wind reports in 2018.
+- 119 of them were estimated gusts (EG). 91 of those were 50 knots or more, but estimates don't count as measured.
+- Only 1 report was a measured gust (MG), and it was exactly 50 knots (about 58 mph, using 1 knot ≈ 1.15 mph). It was in Dukes County, Massachusetts, on 2018-01-23 at 15:35 local standard time.
+
+NCEI event ID: **737777**
+
+I counted ""measured"" as magnitude type MG or MS. The data has no MS reports for BOX in 2018. If you counted estimated gusts as well, the total would be 92 (91 EG plus this 1 MG).",,,,run_sql,run_sql,1,run_sql > run_sql,737777,
+T2-05,count,claude-sonnet-5-5,"In Florida from 2000 through 2009, **66 Lightning events** each recorded at least one direct death (`deaths_direct` ≥ 1). Together they account for 71 direct deaths.
+
+NCEI event IDs:
+34734, 37068, 40275, 42194, 42748, 48296, 50313, 50364, 50383, 55175, 66113, 107741, 111912, 126679, 164646, 170127, 181067, 185584, 195768, 752432, 5148856, 5154575, 5155807, 5155917, 5163611, 5165028, 5174907, 5238591, 5250990, 5259854, 5262147, 5266152, 5268220, 5298412, 5304140, 5304143, 5304646, 5306793, 5308025, 5308100, 5310523, 5316829, 5335013, 5335014, 5336886, 5336958, 5350832, 5361130, 5364710, 5369109, 5370077, 5371913, 5394496, 5405715, 5412750, 5418309, 5421877, 5447988, 5457332, 5470020, 5477622, 5492609, 5501105, 5521527, 5525772, 5531691",,,,run_sql,run_sql,1,run_sql,34734 37068 40275 42194 42748 48296 50313 50364 50383 55175 66113 107741 111912 126679 164646 170127 181067 185584 195768 752432 5148856 5154575 5155807 5155917 5163611 5165028 5174907 5238591 5250990 5259854 5262147 5266152 5268220 5298412 5304140 5304143 5304646 5306793 5308025 5308100 5310523 5316829 5335013 5335014 5336886 5336958 5350832 5361130 5364710 5369109 5370077 5371913 5394496 5405715 5412750 5418309 5421877 5447988 5457332 5470020 5477622 5492609 5501105 5521527 5525772 5531691,
+T2-06,count,claude-sonnet-5-5,"**101 Florida rip current events from 2015 through 2020 caused at least one direct death.** Together they account for 107 direct deaths. I counted events with `deaths_direct` of 1 or more and event type ""Rip Current"".
+
+The NCEI event IDs are:
+
+555479, 568251, 568254, 568948, 569024, 569484, 569485, 569487, 569490, 569502, 576571, 580923, 581686, 597789, 618485, 624287, 626163, 627093, 628224, 628352, 628353, 635450, 642444, 648390, 649000, 668998, 669799, 682675, 692706, 693378, 693379, 693388, 696438, 697927, 702273, 709875, 720204, 720244, 721324, 721660, 727424, 737542, 745602, 745607, 750491, 751595, 751966, 751974, 751975, 751977, 751978, 751979, 753109, 754418, 760551, 762189, 763714, 767801, 767803, 767805, 773823, 773826, 790873, 807853, 808514, 808622, 813210, 814199, 820152, 820397, 820556, 821108, 822066, 825810, 826922, 830279, 832228, 843570, 843571, 843572, 846067, 846943, 846988, 848441, 848846, 850181, 859301, 879903, 882377, 894099, 895649, 895656, 897151, 906012, 919145, 919814, 919843, 926907, 929974, 930272, 930274",,,,run_sql,run_sql,1,run_sql,555479 568251 568254 568948 569024 569484 569485 569487 569490 569502 576571 580923 581686 597789 618485 624287 626163 627093 628224 628352 628353 635450 642444 648390 649000 668998 669799 682675 692706 693378 693379 693388 696438 697927 702273 709875 720204 720244 721324 721660 727424 737542 745602 745607 750491 751595 751966 751974 751975 751977 751978 751979 753109 754418 760551 762189 763714 767801 767803 767805 773823 773826 790873 807853 808514 808622 813210 814199 820152 820397 820556 821108 822066 825810 826922 830279 832228 843570 843571 843572 846067 846943 846988 848441 848846 850181 859301 879903 882377 894099 895649 895656 897151 906012 919145 919814 919843 926907 929974 930272 930274,929974
+T2-07,count,claude-sonnet-5-5,"**42 tornado events rated EF3 or higher were recorded in Alabama in 2011.** That is 23 rated EF3, 15 rated EF4 and 4 rated EF5.
+
+The database has one row per event record. A single long-track tornado that crossed several counties may appear as more than one row, so 42 counts records, not necessarily distinct tornadoes. I did not check for that.
+
+NCEI event IDs (42):
+296236, 296786, 301811, 301829, 301846, 301882, 301902, 301923, 301925, 301929, 301943, 301946, 302067, 302149, 307284, 307342, 307537, 308491, 309071, 309095, 309183, 309295, 309488, 310000, 310083, 311506, 311603, 311717, 314602, 314662, 314663, 314709, 314718, 314742, 314799, 314886, 314900, 314944, 315331, 315334, 315335, 315350",,,,run_sql,run_sql,1,run_sql > run_sql,296236 296786 301811 301829 301846 301882 301902 301923 301925 301929 301943 301946 302067 302149 307284 307342 307537 308491 309071 309095 309183 309295 309488 310000 310083 311506 311603 311717 314602 314662 314663 314709 314718 314742 314799 314886 314900 314944 315331 315334 315335 315350,
+T2-08,count,claude-sonnet-5-5,"There were **117 wildfire events in California in 2020**. I filtered on `state = 'CALIFORNIA'`, `year = 2020` and `event_type = 'Wildfire'`. All 117 event IDs are distinct, and they run from 891937 to 934878.
+
+All of the rows I could see are forecast zones (`cz_type` = Z), not counties. The tool showed only the first 100 rows, so I didn't check the other 17.
+
+Event IDs for the first 100 events, in ID order (the lowest is 891937):
+891937, 891943, 891973, 891990, 891992, 891994, 891996, 891998, 892100, 892102, 892103, 892108, 898083, 898084, 898310, 898386, 898389, 898392, 900079, 901998, 905852, 906066, 906069, 906079, 906081, 906087, 908492, 908494, 909605, 910217, 910218, 911089, 911343, 911344, 911345, 911346, 912683, 912684, 912887, 912890, 912892, 912897, 914008, 914248, 914249, 914250, 914970, 914971, 914972, 914973, 914975, 915153, 915154, 915156, 915157, 916949, 916950, 917313, 917670, 917682, 917963, 918120, 918121, 918122, 918123, 918124, 918125, 918603, 919148, 919149, 919155, 919160, 919165, 919823, 919824, 919826, 920651, 920774, 921046, 921475, 921476, 921597, 922212, 922213, 922214, 922722, 922723, 922724, 922725, 922726, 923441, 923442, 923443, 923444, 923445, 923446, 923447, 923448, 924304, 924305
+
+The remaining 17 events have higher IDs. The highest of them is 934878, and I did not retrieve the others.",,,,run_sql,run_sql,1,run_sql > run_sql,891937 891943 891973 891990 891992 891994 891996 891998 892100 892102 892103 892108 898083 898084 898310 898386 898389 898392 900079 901998 905852 906066 906069 906079 906081 906087 908492 908494 909605 910217 910218 911089 911343 911344 911345 911346 912683 912684 912887 912890 912892 912897 914008 914248 914249 914250 914970 914971 914972 914973 914975 915153 915154 915156 915157 916949 916950 917313 917670 917682 917963 918120 918121 918122 918123 918124 918125 918603 919148 919149 919155 919160 919165 919823 919824 919826 920651 920774 921046 921475 921476 921597 922212 922213 922214 922722 922723 922724 922725 922726 923441 923442 923443 923444 923445 923446 923447 923448 924304 924305 934878,920651
+T2-09,count,claude-sonnet-5-5,"**93 avalanche events in Colorado from 2000 through 2024 killed at least one person directly.** I filtered on `event_type = 'Avalanche'`, `state = 'COLORADO'`, `year` 2000–2024 and `deaths_direct >= 1`. Colorado has 252 avalanche events in that period, so these 93 are the ones with a direct death. Every one is recorded by forecast zone (`cz_type` = Z), not by county.
+
+NCEI event IDs, in date order:
+
+- **2000–2004:** 5130839, 5137440, 5232752, 5237375, 5283800, 5283801, 5282124, 5285063, 5285062, 5285064, 5284924, 5348974, 5388760, 5391301
+- **2005–2008:** 5436060, 5445472, 5490279, 5448566, 5490276, 5490158, 5490157, 5490156, 3510, 22991, 125867, 76488, 116742, 146574, 146882, 146179
+- **2010–2013:** 219097, 219644, 219745, 222686, 222685, 220150, 268929, 437340, 437368, 358634, 437369, 369801, 437379, 433164, 493446, 493442, 441421, 441422, 493453, 447506
+- **2014–2018:** 577899, 504137, 502960, 551124, 554439, 554455, 611167, 611168, 727985
+- **2019–2020:** 792214, 794275, 798364, 798371, 801550, 801603, 869527, 866243, 870789, 877048, 881161, 931719, 926661
+- **2021–2022:** 941934, 941935, 935213, 935211, 935201, 941936, 992535, 1007736, 1007737, 1007746, 1017473, 1061949, 1064479
+- **2023–2024:** 1064478, 1075012, 1079654, 1077864, 1077867, 1084359, 1148561, 1151847
+
+The data has no avalanche events with a direct death in 2009, 2011 or 2017.",,,,run_sql,run_sql,1,run_sql > run_sql,22991 76488 116742 125867 146179 146574 146882 219097 219644 219745 220150 222685 222686 268929 358634 369801 433164 437340 437368 437369 437379 441421 441422 447506 493442 493446 493453 502960 504137 551124 554439 554455 577899 611167 611168 727985 792214 794275 798364 798371 801550 801603 866243 869527 870789 877048 881161 926661 931719 935201 935211 935213 941934 941935 941936 992535 1007736 1007737 1007746 1017473 1061949 1064478 1064479 1075012 1077864 1077867 1079654 1084359 1148561 1151847 5130839 5137440 5232752 5237375 5282124 5283800 5283801 5284924 5285062 5285063 5285064 5348974 5388760 5391301 5436060 5445472 5448566 5490156 5490157 5490158 5490276 5490279,
+T2-10,count,claude-sonnet-5-5,"**322 Dust Storm events** were reported in Arizona from 2010 through 2020. I filtered on event_type = 'Dust Storm' and years 2010–2024 inclusive of 2010 and 2020 only.
+
+""Dust Devil"" is a separate event type in the database. It had 23 events in Arizona over the same period, and I left them out of the 322.
+
+The tool output cut off the full list of event IDs, so I can't give all 322. The first IDs returned were 203542, 203545, 220496, 224049, 224140, 224257, 224259, 225341, 225342, 225344, 225346, 225361, 225363, 229512, 229513, 229529, 234984, 235047, 235050 and 235057.",,,,run_sql,run_sql,1,run_sql > run_sql,203542 203545 220496 224049 224140 224257 224259 225341 225342 225344 225346 225361 225363 229512 229513 229529 234984 235047 235050 235057,
+T2-11,count,claude-sonnet-5-5,"**29 lake-effect snow events** were reported in New York in November 2014. Each one is a separate event record, and all were logged against forecast zones (cz_type Z), not counties.
+
+NCEI event IDs:
+- 544322, 544323, 544325, 544326
+- 546095, 546096, 546097, 546099, 546100
+- 549416, 549417
+- 550166, 550167, 550168, 550169, 550170, 550171, 550172, 550173, 550174, 550175, 550176, 550177, 550178, 550179, 550180, 550181, 550182, 550183
+
+The events began between Nov 13 and Nov 20, 2014 (local standard time).",,,,run_sql,run_sql,1,run_sql > run_sql,544322 544323 544325 544326 546095 546096 546097 546099 546100 549416 549417 550166 550167 550168 550169 550170 550171 550172 550173 550174 550175 550176 550177 550178 550179 550180 550181 550182 550183,
+T2-12,count,claude-sonnet-5-5,"**132** of the Nebraska hail reports in June 2014 came from trained spotters. That is the count of rows with `event_type` = 'Hail' and `source` = 'Trained Spotter'. Public reports were the largest group at 168.
+
+NCEI event IDs for the 132 reports:
+
+512032, 512033, 512035, 512036, 512039, 512040, 512043, 512891, 512892, 512894, 512898, 513164, 513165, 513166, 513168, 513170, 513172, 513175, 513178, 514004, 514006, 514007, 514008, 514009, 514012, 514045, 514047, 514048, 514049, 514050, 514052, 514378, 514379, 514381, 514409, 514411, 514412, 514413, 514418, 514419, 514421, 514427, 515055, 515728, 515729, 515731, 515734, 515735, 515907, 515912, 515913, 515914, 515950, 515951, 515990, 515995, 517825, 517874, 517911, 517913, 520004, 520011, 520013, 520245, 520289, 520291, 520349, 520351, 520352, 520355, 520594, 520601, 520606, 520611, 520614, 520662, 521992, 521993, 521997, 521998, 522013, 522017, 522020, 522023, 522042, 522044, 522063, 522066, 522075, 522078, 522079, 522080, 522083, 522084, 522088, 522096, 522101, 522103, 522541, 522542, 522544, 522555, 522561, 522582, 523327, 523876, 523884, 523891, 523947, 524261, 524262, 524264, 524265, 524452, 526226, 526228, 526243, 526272, 526440, 526629, 526630, 526631, 526642, 526645, 526687, 528384, 529186, 529541, 529891, 529894, 529898, 530986",,,,run_sql,run_sql,1,run_sql > run_sql,512032 512033 512035 512036 512039 512040 512043 512891 512892 512894 512898 513164 513165 513166 513168 513170 513172 513175 513178 514004 514006 514007 514008 514009 514012 514045 514047 514048 514049 514050 514052 514378 514379 514381 514409 514411 514412 514413 514418 514419 514421 514427 515055 515728 515729 515731 515734 515735 515907 515912 515913 515914 515950 515951 515990 515995 517825 517874 517911 517913 520004 520011 520013 520245 520289 520291 520349 520351 520352 520355 520594 520601 520606 520611 520614 520662 521992 521993 521997 521998 522013 522017 522020 522023 522042 522044 522063 522066 522075 522078 522079 522080 522083 522084 522088 522096 522101 522103 522541 522542 522544 522555 522561 522582 523327 523876 523884 523891 523947 524261 524262 524264 524265 524452 526226 526228 526243 526272 526440 526629 526630 526631 526642 526645 526687 528384 529186 529541 529891 529894 529898 530986,520011 520349 520351 520352 520355 520606 520611 520614 520662 521992 521993 521997 522017 522020 522023 522044 522063 522541 522542 523876 523884 523891 523947 524261 524452 526226 526228 529186 529541 529894 529898 530986
+T2-13,count,claude-sonnet-5-5,"There were **77 Ice Storm events** reported in Kentucky in January 2009, using `event_type = 'Ice Storm'`, `year = 2009` and `month = 1`. All of them are forecast-zone records (cz_type Z), not counties, and each one is a separate row. Their begin times run from 2009-01-26 20:00 to 2009-01-27 04:15 local standard time.
+
+NCEI event IDs, in order of begin time:
+
+- **Jan 26, 20:00–22:00:** 148793, 148796, 148818, 148819, 148821, 148825, 148826, 148794, 148795, 148816, 148823, 148824, 148815, 148817, 148820, 148822, 148827, 148828, 148829, 148830, 148831, 148832
+- **Jan 27, 00:00:** 152323, 152324, 152325, 152326, 152327, 152328, 152329, 152330, 152331, 152332, 152333, 152334
+- **Jan 27, 01:00–04:15:** 145879, 144669, 145589, 145590, 145611, 145619, 145622, 145600, 144675, 144678, 144868, 145870, 145880, 145625, 144670, 144671, 144673, 144676, 144677, 144844, 144848, 144853, 144864, 144866, 145598, 145601, 145609, 145614, 145615, 145616, 145864, 145868, 145871, 145882, 144672, 145588, 145869, 145872, 145873, 145620, 144845, 145591, 145597",,,,run_sql,run_sql,1,run_sql,144669 144670 144671 144672 144673 144675 144676 144677 144678 144844 144845 144848 144853 144864 144866 144868 145588 145589 145590 145591 145597 145598 145600 145601 145609 145611 145614 145615 145616 145619 145620 145622 145625 145864 145868 145869 145870 145871 145872 145873 145879 145880 145882 148793 148794 148795 148796 148815 148816 148817 148818 148819 148820 148821 148822 148823 148824 148825 148826 148827 148828 148829 148830 148831 148832 152323 152324 152325 152326 152327 152328 152329 152330 152331 152332 152333 152334,
+T2-14,count,claude-sonnet-5-5,"There is **1** tsunami event in the data for Hawaii from 1996 through 2024. Its NCEI event ID is **282798**.
+
+I counted rows where `event_type` is ""Tsunami"" and `state` is HAWAII, for years 1996 to 2024. The Hawaii records have no other tsunami-like event type. That check covered all 26 event types listed for Hawaii.",,,,run_sql,run_sql,1,run_sql > run_sql,282798,
+T2-15,count,claude-sonnet-5-5,"**78 events** were filed under the Hurricane event type in Louisiana in August and September 2005. In the data the type is named ""Hurricane (Typhoon)"". I counted only that type, so tropical storm and storm surge records are excluded.
+
+| Month | Events |
+|---|---|
+| August 2005 | 39 |
+| September 2005 | 39 |
+| **Total** | **78** |
+
+**August 2005 event IDs (39):** 5469789, 5469790, 5469791, 5471113, 5471114, 5471115, 5471116, 5471117, 5471118, 5471119, 5471120, 5471121, 5475551, 5475552, 5475553, 5475554, 5475555, 5475556, 5475617, 5475618, 5475619, 5475620, 5475621, 5475622, 5475623, 5475624, 5475625, 5475626, 5475627, 5475628, 5475629, 5475630, 5475631, 5475632, 5475633, 5475634, 5475635, 5475636, 5475637
+
+**September 2005 event IDs (39):** 5475127, 5475128, 5475129, 5475130, 5475131, 5475132, 5475133, 5475134, 5475135, 5475136, 5475137, 5475138, 5475139, 5475140, 5475141, 5475142, 5475143, 5478606, 5478607, 5478608, 5478609, 5478610, 5478611, 5478612, 5478613, 5478614, 5480950, 5480951, 5480952, 5480953, 5480954, 5480955, 5480956, 5480957, 5480958, 5481033, 5481034, 5481035, 5481036",,,,run_sql,run_sql,1,run_sql > run_sql,5469789 5469790 5469791 5471113 5471114 5471115 5471116 5471117 5471118 5471119 5471120 5471121 5475127 5475128 5475129 5475130 5475131 5475132 5475133 5475134 5475135 5475136 5475137 5475138 5475139 5475140 5475141 5475142 5475143 5475551 5475552 5475553 5475554 5475555 5475556 5475617 5475618 5475619 5475620 5475621 5475622 5475623 5475624 5475625 5475626 5475627 5475628 5475629 5475630 5475631 5475632 5475633 5475634 5475635 5475636 5475637 5478606 5478607 5478608 5478609 5478610 5478611 5478612 5478613 5478614 5480950 5480951 5480952 5480953 5480954 5480955 5480956 5480957 5480958 5481033 5481034 5481035 5481036,
+T2-16,count,claude-sonnet-5-5,"**6** Louisiana flash floods in August 2016 were reported with $0 property damage (`damage_property_usd = 0`).
+
+The NCEI event IDs are 646297, 646298, 646299, 646301, 654774 and 654775.
+
+There were 32 Louisiana flash flood events in August 2016 in all. Of those, 26 reported damage above $0. None had a blank (not reported) property damage value, so the 6 are all explicit $0 reports.",,,,run_sql,run_sql,1,run_sql > run_sql,646297 646298 646299 646301 654774 654775,
+T2-17,count,claude-sonnet-5-5,"**20 separate storm systems (episodes) produced tornadoes in Mississippi in 2023.** Those 20 episodes contain 77 tornado event records in total.
+
+Here are the episode IDs, with the NCEI event IDs of the tornado reports in each:
+
+| Episode | Tornado events | Event IDs |
+|---|---|---|
+| 176555 | 3 | 1082923, 1082924, 1163743 |
+| 177322 | 2 | 1078322, 1078324 |
+| 177347 | 1 | 1078329 |
+| 178016 | 2 | 1082556, 1082558 |
+| 178087 | 1 | 1083315 |
+| 178262 | 4 | 1105172, 1105180, 1105181, 1105182 |
+| 178548 | 1 | 1086140 |
+| 178596 | 9 | 1086755, 1086884, 1086886, 1086888, 1086890, 1087340, 1087392, 1087403, 1087421 |
+| 178733 | 6 | 1088599, 1088603, 1088604, 1089588, 1089590, 1089591 |
+| 179007 | 4 | 1089589, 1089592, 1094718, 1094719 |
+| 179447 | 2 | 1109633, 1150394 |
+| 180848 | 6 | 1102151, 1102153, 1102155, 1102160, 1102164, 1102166 |
+| 180916 | 1 | 1101837 |
+| 180962 | 2 | 1102051, 1102052 |
+| 182408 | 1 | 1116173 |
+| 182491 | 1 | 1112069 |
+| 186399 | 6 | 1154315, 1154316, 1154317, 1154319, 1154321, 1154322 |
+| 186448 | 8 | 1144176, 1144193, 1144194, 1144195, 1144389, 1144390, 1144391, 1149464 |
+| 187516 | 16 | 1151406, 1151438, 1151444, 1151451, 1151455, 1151464, 1151467, 1151478, 1151479, 1151480, 1151482, 1151483, 1151484, 1151485, 1151487, 1151496 |
+| 187775 | 1 | 1153151 |
+
+I counted distinct `episode_id` values among events with `event_type` = 'Tornado', `state` = 'MISSISSIPPI' and `year` = 2023.",,,,run_sql,run_sql,1,run_sql > run_sql,176555 177322 177347 178016 178087 178262 178548 178596 178733 179007 179447 180848 180916 180962 182408 182491 186399 186448 187516 187775 1078322 1078324 1078329 1082556 1082558 1082923 1082924 1083315 1086140 1086755 1086884 1086886 1086888 1086890 1087340 1087392 1087403 1087421 1088599 1088603 1088604 1089588 1089589 1089590 1089591 1089592 1094718 1094719 1101837 1102051 1102052 1102151 1102153 1102155 1102160 1102164 1102166 1105172 1105180 1105181 1105182 1109633 1112069 1116173 1144176 1144193 1144194 1144195 1144389 1144390 1144391 1149464 1150394 1151406 1151438 1151444 1151451 1151455 1151464 1151467 1151478 1151479 1151480 1151482 1151483 1151484 1151485 1151487 1151496 1153151 1154315 1154316 1154317 1154319 1154321 1154322 1163743,
+T2-18,count,claude-sonnet-5-5,"Oregon had **35 heat events** reported in June 2021. All 35 are the ""Excessive Heat"" type. The database has no plain ""Heat"" events for Oregon in that month. All 35 were recorded by forecast zone (cz_type Z), not by county. That means the count is of zone-level reports, not of distinct places or heat waves.
+
+Event IDs:
+- 955609, 955613
+- 958783, 958786, 958789, 958790, 958791, 958792, 958793, 958794
+- 961302, 961837
+- 964771
+- 965820, 965929, 965964, 965965, 965966, 965967, 965968
+- 968860, 968864, 968866, 968867, 968870, 968872
+- 969133, 969138, 969140, 969141, 969144, 969147, 969154
+- 970023, 970024
+
+Two events began on 2021-06-20 (955609 and 955613). One began on 2021-06-25 or 06-29 for each of several zones, and most of the rest began on 2021-06-26 or 06-27. Begin times are in local standard time.",,,,run_sql,run_sql,1,run_sql > run_sql,955609 955613 958783 958786 958789 958790 958791 958792 958793 958794 961302 961837 964771 965820 965929 965964 965965 965966 965967 965968 968860 968864 968866 968867 968870 968872 969133 969138 969140 969141 969144 969147 969154 970023 970024,
+T2-19,count,claude-sonnet-5-5,"**60 tornadoes rated 2 or stronger (F2/EF2+) hit Kansas from 2005 through 2009.** I counted events with `event_type` = Tornado and `tornado_scale` of 2 or higher. Unrated tornadoes (NULL scale) are not included. Scores are F-scale before February 2007 and EF-scale after.
+
+| Year | Total | Rated 2 | Rated 3 | Rated 4 | Rated 5 |
+|---|---|---|---|---|---|
+| 2005 | 6 | 4 | 2 | 0 | 0 |
+| 2006 | 3 | 3 | 0 | 0 | 0 |
+| 2007 | 17 | 9 | 6 | 1 | 1 |
+| 2008 | 32 | 21 | 9 | 2 | 0 |
+| 2009 | 2 | 2 | 0 | 0 | 0 |
+
+The strongest tornadoes in the period:
+- **Rated 5:** event 35937 (Kiowa County, 2007-05-04).
+- **Rated 4:**
+  - event 15503 (Linn County, 2007-02-28)
+  - event 103769 (Gove County, 2008-05-23)
+  - event 112508 (Riley County, 2008-06-11)
+
+**All 60 event IDs:**
+- **2005:** 5443280, 5449577, 5460458, 5457609, 5462432, 5462439
+- **2006:** 5497730, 5504349, 5504059
+- **2007:** 15503, 20336, 20333, 24203, 24209, 35937, 35995, 35996, 36001, 36002, 36003, 35783, 36009, 36014, 36015, 36019, 34211
+- **2008:** 93377, 99784, 102925, 103761, 103769, 109893, 109894, 109776, 110704, 110708, 109782, 110659, 110660, 109826, 109828, 109831, 109833, 109835, 109823, 109755, 110676, 110677, 110644, 109837, 109504, 109509, 102015, 94925, 112505, 112508, 120006, 125025
+- **2009:** 168713, 186175",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,15503 20333 20336 24203 24209 34211 35783 35937 35995 35996 36001 36002 36003 36009 36014 36015 36019 93377 94925 99784 102015 102925 103761 103769 109504 109509 109755 109776 109782 109823 109826 109828 109831 109833 109835 109837 109893 109894 110644 110659 110660 110676 110677 110704 110708 112505 112508 120006 125025 168713 186175 5443280 5449577 5457609 5460458 5462432 5462439 5497730 5504059 5504349,
+T2-20,count,claude-sonnet-5-5,"**32 people were killed directly by the late-December 2022 blizzard in Erie County, New York.** All 32 are recorded on one event.
+
+The database records Erie County as two forecast zones (cz_type Z), Northern Erie and Southern Erie, so I checked both. Both blizzard events are part of the same storm system, episode 176371.
+
+| Event ID | Zone | Begin (local standard time) | End | Direct deaths | Indirect deaths |
+|---|---|---|---|---|---|
+| 1070868 | Northern Erie | 2022-12-23 08:39 | 2022-12-25 01:00 | 32 | 8 |
+| 1070870 | Southern Erie | 2022-12-24 20:35 | 2022-12-24 23:45 | 0 | 0 |
+
+- **Direct deaths:** 32 + 0 = 32.
+- **Indirect deaths:** The 8 indirect deaths are a separate column and are not part of the 32.
+- **Other events in the episode:** The Erie zones also have Winter Storm events (1070872, 1070874) and Lakeshore Flood events (1070861, 1070862) in the same episode. All of them show 0 deaths.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,176371 1070861 1070862 1070868 1070870 1070872 1070874,176371
+T3-01,ranking,claude-sonnet-5-5,"The five states with the most tornado events in 2011 are below. No state tied with the 5th-place count, so exactly five states are listed.
+
+| Rank | State | Tornado events |
+|---|---|---|
+| 1 | Alabama | 217 |
+| 2 | Oklahoma | 143 |
+| 3 | Mississippi | 136 |
+| 4 | Tennessee | 125 |
+| 5 | Texas | 110 |
+
+I counted rows where `event_type` = 'Tornado' and `year` = 2011, grouped by state. Each row is one NCEI event report. The count is of reports, not of distinct tornadoes.
+
+The event IDs behind each count are below. The Alabama list was cut off by the tool output. It stops at 355902, and 217 IDs were counted. The IDs I could see for Alabama are:
+
+- **Alabama (partial):** 281741, 283920, 288703, 289298, 289674 … 355863, 355864, 355865, 355901, 355902.
+- **Oklahoma (143):** the lowest is 285058 and the highest is 362650. Examples are 285058, 285071, 302233, 315803, 353580 and 362650.
+- **Mississippi (136):** the lowest is 272481 and the highest is 353323. Examples are 272481, 272666, 302454, 312018 and 353323.
+- **Tennessee (125):** the lowest is 276461 and the highest is 353666. Examples are 276461, 282100, 300456, 303095 and 353666.
+- **Texas (110):** the lowest is 276331 and the highest is 357302. Examples are 276331, 278829, 302154, 330631 and 357302.
+
+The IDs I've listed are only a sample. The full set is every Tornado row for 2011 in those five states.",,,,run_sql,run_sql,1,run_sql > run_sql,272481 272666 276331 276461 278829 281741 282100 283920 285058 285071 288703 289298 289674 300456 302154 302233 302454 303095 312018 315803 330631 353323 353580 353666 355863 355864 355865 355901 355902 357302 362650,
+T3-02,ranking,claude-sonnet-5-5,"These are the 5 deadliest tornadoes of 2011 by direct deaths. No other tornado tied with the fifth-place 20 deaths, because the tie-inclusive query returned exactly 5 rows.
+
+| Rank | Event ID | Date | State | County | Direct deaths | Direct injuries | Scale |
+|---|---|---|---|---|---|---|---|
+| 1 | 296617 | 2011-05-22 | Missouri | Jasper | 158 | 1,150 | 5 |
+| 2 | 314662 | 2011-04-27 | Alabama | Tuscaloosa | 44 | 800 | 4 |
+| 3 | 301811 | 2011-04-27 | Alabama | Franklin | 27 | 0 | 5 |
+| 4 | 301829 | 2011-04-27 | Alabama | DeKalb | 25 | 0 | 5 |
+| 5 | 314663 | 2011-04-27 | Alabama | Jefferson | 20 | 700 | 4 |
+
+The scale column is the EF rating, since these are after February 2007. All five rows have cz_type = C, so each place is a county.",,,,run_sql,run_sql,1,run_sql,296617 301811 301829 314662 314663,
+T3-03,ranking,claude-sonnet-5-5,"Here are the top 10 NWS offices by number of hail reports (event_type = 'Hail'), 2010 through 2019:
+
+| Rank | NWS office | Hail reports |
+|---|---|---|
+| 1 | OUN | 3,665 |
+| 2 | FWD | 3,187 |
+| 3 | UNR | 2,948 |
+| 4 | DDC | 2,934 |
+| 5 | ICT | 2,649 |
+| 6 | AMA | 2,615 |
+| 7 | LBF | 2,608 |
+| 8 | GID | 2,357 |
+| 9 | DMX | 2,307 |
+| 10 | BOU | 2,261 |
+
+No offices are tied. The query kept any ties at 10th place, and none came back.
+
+This is a count grouped by office, so the thousands of underlying event IDs aren't listed. The lowest and highest NCEI event IDs among each office's hail reports are:
+
+- OUN: 202559 and 866908
+- FWD: 209815 and 865017
+- UNR: 215623 and 853670
+- DDC: 227818 and 857579
+- ICT: 218459 and 860950
+- AMA: 221663 and 856731
+- LBF: 215815 and 853505
+- GID: 220012 and 849872
+- DMX: 214026 and 859246
+- BOU: 222503 and 848862",,,,run_sql,run_sql,1,run_sql,202559 209815 214026 215623 215815 218459 220012 221663 222503 227818 848862 849872 853505 853670 856731 857579 859246 860950 865017 866908,
+T3-04,ranking,claude-sonnet-5-5,"These are the five largest hail reports in Oklahoma from 2010 through 2020. Hail size is the stone diameter in inches. No other report matches the 5th-place size of 4.6 inches, so nothing is tied.
+
+| Rank | Event ID | Date and time (local standard) | County | Nearest town | Hail size (inches) |
+|---|---|---|---|---|---|
+| 1 | 318263 | 2011-05-23 17:32 | Kiowa | Gotebo | 6.0 |
+| 2 | 543879 | 2013-05-31 17:05 | Canadian | El Reno | 5.9 |
+| 3 | 385119 | 2012-05-29 19:15 | Canadian | Piedmont | 5.0 |
+| 4 | 232274 | 2010-05-10 15:15 | Noble | Billings | 4.75 |
+| 5 | 232283 | 2010-05-10 16:25 | Cleveland | Moore | 4.6 |
+
+All five are county-level records (`cz_type` = C). Reports with no recorded hail size were left out.",,,,run_sql,run_sql,1,run_sql,232274 232283 318263 385119 543879,
+T3-05,ranking,claude-sonnet-5-5,"**Top 3 Colorado counties by total hail property damage, 2010–2020**
+
+I summed `damage_property_usd` for Hail events in Colorado, 2010–2020. Damages are in dollars of the year each event occurred. No counties are tied. The #4 county, Adams, has $234.8 million, so the top 3 are clear.
+
+| Rank | County | Total hail property damage | Hail events (with reported damage) |
+|---|---|---|---|
+| 1 | Jefferson (08_C_059) | $2,300,000,000 | 128 (19) |
+| 2 | Arapahoe (08_C_005) | $810,800,000 | 197 (31) |
+| 3 | El Paso (08_C_041) | $341,830,000 | 730 (728) |
+
+**Largest single events behind each total**
+- **Jefferson:** event 684770 (2017-05-08) is $2.3 billion. That one event is the county's entire total. The next two events, 657165 and 233129, are $0.
+- **Arapahoe:** event 752365 (2018-06-19) is $276.4 million. Event 538617 (2014-09-29) is $213.3 million. Event 387832 (2012-06-07) is $161.1 million.
+- **El Paso:** event 778864 (2018-08-06) is $172.8 million. Event 767892 (2018-06-13) is $169.0 million. Event 629828 (2016-06-13) is $30,000.
+
+Events with no reported damage (NULL) add nothing to these sums. Jefferson, Arapahoe and Adams have many events with no reported damage, so their totals may undercount.",,,,run_sql,run_sql,1,run_sql > run_sql,233129 387832 538617 629828 657165 684770 752365 767892 778864,
+T3-06,ranking,claude-sonnet-5-5,"**Top 5 event types for direct deaths in Arizona, 1996–2024**
+
+I summed `deaths_direct` by event type. Nothing is tied. The 5th place total (19) is different from the 6th place total (17).
+
+| Rank | Event type | Direct deaths | Events with at least one death |
+|---|---|---|---|
+| 1 | Excessive Heat | 1,096 | 283 |
+| 2 | Heat | 746 | 479 |
+| 3 | Flash Flood | 104 | 62 |
+| 4 | Lightning | 24 | 23 |
+| 5 | Wildfire | 19 | 1 |
+
+Cold/Wind Chill and Winter Storm are tied for 6th with 17 each. They fall outside the top 5.
+
+**Event IDs**
+
+Each type has too many deadly events to list in full. These are the events with the most direct deaths per type, taken from the query results:
+- **Excessive Heat:** 1210858 (2023, Central Phoenix zone, 94 deaths), 992712 (2020, Central Phoenix zone, 43) and 992003 (2020, Central Phoenix zone, 32).
+- **Heat:** 5467997 (2005, Greater Phoenix Area zone, 30), 992007 (2020, Central Phoenix zone, 14) and 992006 (2020, Central Phoenix zone, 8).
+- **Flash Flood:** 5611379 (1997, Coconino County, 11), 715746 (2017, Gila County, 10) and 5613867 (1997, Cochise County, 6).
+- **Lightning:** 473898 (2013, Coconino County, 2), 55126 (2007, Apache County, 1) and 201360 (2009, Navajo County, 1).
+- **Wildfire:** 459593 (2013, Yavapai County Mountains zone, 19). This one event accounts for all 19 wildfire deaths.
+
+The Phoenix-area heat events are forecast zones (cz_type Z), not counties.",,,,run_sql,run_sql,1,run_sql > run_sql,55126 201360 459593 473898 715746 992003 992006 992007 992712 1210858 5467997 5611379 5613867,
+T3-07,ranking,claude-sonnet-5-5,"These are the five longest-path tornadoes in Mississippi from 2000 through 2024. No other tornado matches the fifth-place length, so nothing is tied.
+
+| Rank | Event ID | Date (local standard time) | County | Path length (miles) | Width (yards) | Scale | Deaths and injuries (direct) |
+|---|---|---|---|---|---|---|---|
+| 1 | 5233171 | 2001-02-24 18:37 | Bolivar | 35.0 | 440 | F2 | 0 deaths, 0 injuries |
+| 2 | 224551 | 2010-04-24 10:53 | Yazoo | 34.85 | 3,080 | EF4 | 4 deaths, 53 injuries |
+| 3 | 302507 | 2011-04-15 12:02 | Kemper | 33.46 | 1,320 | EF3 | 0 deaths, 5 injuries |
+| 4 | 486276 | 2013-12-21 16:59 | Bolivar | 32.58 | 440 | EF2 | 0 deaths, 0 injuries |
+| 5 | 865252 | 2019-12-16 18:24 | Clarke | 32.16 | 350 | EF2 | 0 deaths, 0 injuries |
+
+Event 5233171 is from before February 2007, so its scale is on the F-scale. The later events use the EF scale.
+
+Event IDs: 5233171, 224551, 302507, 486276, 865252.",,,,run_sql,run_sql,1,run_sql,224551 302507 486276 865252 5233171,
+T3-08,ranking,claude-sonnet-5-5,"The 5 widest tornadoes in Nebraska from 1996 through 2024, by `tor_width` (stored in yards), are:
+
+| Rank | Event ID | Date and start time | County | Width | Length | Scale |
+|---|---|---|---|---|---|---|
+| 1 | 5396244 | 2004-05-22 19:30 | Lancaster | 4,400 yards (about 2.5 miles) | 19.5 miles | F4 |
+| 2 (tie) | 5396243 | 2004-05-22 19:10 | Gage | 2,640 yards (1.5 miles) | 7.0 miles | F4 |
+| 2 (tie) | 510472 | 2014-05-11 15:57 | Fillmore | 2,640 yards (1.5 miles) | 1.2 miles | EF3 |
+| 2 (tie) | 510480 | 2014-05-11 16:00 | York | 2,640 yards (1.5 miles) | 3.81 miles | EF3 |
+| 5 | 506833 | 2014-05-11 16:08 | Seward | 2,540 yards (about 1.44 miles) | 14.13 miles | EF3 |
+
+- **Ties:** Three tornadoes tie for second at 2,640 yards, so the fifth-widest is the next one down, Seward at 2,540 yards. The query was set to include ties at the fifth position, and no other tornado matched 2,540 yards.
+- **Unit conversion:** Miles are yards divided by 1,760. For example, 4,400 ÷ 1,760 = 2.5 miles.
+- **Event times:** Times are local standard time.",,,,run_sql,run_sql,1,run_sql,506833 510472 510480 5396243 5396244,
+T3-09,ranking,claude-sonnet-5-5,"Here are the top 5 states by total hail damage (property plus crops), 2015–2024. The data is for event type ""Hail"" only. There are no ties in the top 5, because the 6th-place state (Mississippi, $88.95M) is clearly below 5th place.
+
+| Rank | State | Property | Crops | Total | Hail events |
+|---|---|---|---|---|---|
+| 1 | Texas | $7,347,937,430 | $138,984,000 | **$7,486,921,430** | 12,619 |
+| 2 | Colorado | $2,918,925,300 | $1,216,000 | **$2,920,141,300** | 4,421 |
+| 3 | Nebraska | $231,669,250 | $594,434,500 | **$826,103,750** | 5,638 |
+| 4 | North Carolina | $122,538,400 | $357,500 | **$122,895,900** | 1,484 |
+| 5 | North Dakota | $103,119,000 | $11,639,000 | **$114,758,000** | 2,507 |
+
+Damage is in dollars of the year each event occurred, not adjusted for inflation. Events with no reported damage were counted as $0.
+
+The totals come from summing every hail event in each state, so no single event ID produces them. The costliest single hail event in each state is below, as a reference.
+- **Texas:** event 623870, Bexar County, 2016-04-12, $1.36 billion.
+- **Colorado:** event 684770, Jefferson County, 2017-05-08, $2.3 billion.
+- **Nebraska:** event 1182401, Dawson County, 2024-06-29, $100 million.
+- **North Carolina:** event 826508, Wake County, 2019-05-13, $95 million.
+- **North Dakota:** event 632654, Burleigh County, 2016-06-17, $50.25 million.",,,,run_sql,run_sql,1,run_sql > run_sql,623870 632654 684770 826508 1182401,
+T3-10,ranking,claude-sonnet-5-5,"**Top 5 event types by total damage in Washington State, 2021** (`damage_total_usd`, summed over all events of each type). No ties occurred. The 6th-ranked type was not tied with 5th, because the tie-aware query returned only 5 rows.
+
+| Rank | Event type | Total damage | Events (with damage reported) |
+|---|---|---|---|
+| 1 | Flood | $72,217,600 | 28 (28) |
+| 2 | Wildfire | $4,555,000 | 19 (18) |
+| 3 | High Wind | $4,475,000 | 65 (44) |
+| 4 | Winter Storm | $1,110,000 | 30 (17) |
+| 5 | Coastal Flood | $1,100,000 | 4 (4) |
+
+Damage is in dollars of that year. Events with no reported damage (NULL) add nothing to the totals.
+
+**NCEI event IDs behind each total** (events with damage above $0):
+- **Flood:**
+  - The three largest are 993206 ($34.0M), 993228 ($12.0M) and 993338 ($8.5M).
+  - The full set is 992060, 992105, 993206, 993228, 993266, 993338, 993339, 993341, 993931, 993933, 993946, 993951, 993953, 994105, 994114, 994275, 994291, 994292, 994293, 994294, 994295, 994296 and 994500.
+- **Wildfire:**
+  - The largest are 986442 ($3.0M), 978150 ($1.05M) and 988181 ($0.5M).
+  - The full set is 972586, 978150, 986442 and 988181.
+- **High Wind:**
+  - The largest are 938508 ($3.0M), 939461 ($0.7M) and 949511 ($0.25M).
+  - The full set is 937282, 938479, 938499, 938508, 938535, 939392, 939461, 949511, 954704, 960256, 976831, 992456 and 992458.
+- **Winter Storm:** 946574 ($1.0M), 946575 ($0.1M) and 944949 ($10K).
+- **Coastal Flood:** 939396 ($1.0M) and 939417 ($0.1M).",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,937282 938479 938499 938508 938535 939392 939396 939417 939461 944949 946574 946575 949511 954704 960256 972586 976831 978150 986442 988181 992060 992105 992456 992458 993206 993228 993266 993338 993339 993341 993931 993933 993946 993951 993953 994105 994114 994275 994291 994292 994293 994294 994295 994296 994500,
+T3-11,ranking,claude-sonnet-5-5,"The five strongest measured gusts for High Wind events in Wyoming, 2015–2024, are below. I counted events with event_type ""High Wind"" and magnitude_type MG (measured gust). Magnitudes are in knots. All five were recorded in the Cody Foothills forecast zone (cz_type Z, not a county).
+
+| Rank | Event ID | Gust | Date and time (local standard) |
+|---|---|---|---|
+| 1 | 1019579 | 111 knots (about 128 mph) | 2022-04-19 06:30 |
+| 2 | 663207 | 107 knots (about 123 mph) | 2016-11-14 04:00 |
+| 3 | 991833 | 104 knots (about 120 mph) | 2021-11-15 19:15 |
+| 4 (tied) | 676306 | 103 knots (about 119 mph) | 2017-02-09 12:34 |
+| 4 (tied) | 996351 | 103 knots (about 119 mph) | 2021-12-10 23:31 |
+
+The mph figures are knots × 1.15078, rounded to the nearest mph.
+
+The tie at 103 knots is for 4th place, so the list has five events. There was no further tie at that value, so nothing else was left out.
+
+I did not include Thunderstorm Wind or Strong Wind events. Their maximum measured gusts were 83 and 43 knots, so they would not change the top five. I also left out High Wind events with the measured-sustained (MS) type.",,,,run_sql,run_sql,1,run_sql > run_sql,663207 676306 991833 996351 1019579,
+T3-12,ranking,claude-sonnet-5-5,"Louisiana's top 5 parishes by flash flood property damage in August 2016 are below. I summed `damage_property_usd` for Flash Flood events in each parish. Every event in these parishes had a reported damage value.
+
+| Rank | Parish | Property damage (USD) | Flash flood events | NCEI event IDs |
+|---|---|---|---|---|
+| 1 | East Baton Rouge | $722,000,000 | 2 | 655492, 654774 |
+| 2 | Tangipahoa | $629,000,000 | 1 | 656655 |
+| 3 | Livingston | $576,000,000 | 1 | 655852 |
+| 4 | Ascension | $460,120,000 | 2 | 657051, 657052 |
+| 5 | Lafayette | $400,000,000 | 1 | 656557 |
+
+No parishes are tied. The query was set to include ties at 5th place and returned only these five.
+
+The damage figures are in 2016 dollars. East Baton Rouge and Ascension each combine two events.",,,,run_sql,run_sql,1,run_sql,654774 655492 655852 656557 656655 657051 657052,
+T3-13,ranking,claude-sonnet-5-5,"In 2019, these five NWS offices (WFOs) reported the most tornadoes in the database (event_type = 'Tornado'):
+
+| Rank | NWS office | Tornadoes |
+|---|---|---|
+| 1 | JAN | 138 |
+| 2 | OUN | 94 |
+| 3 | TSA | 86 |
+| 4 | SGF | 66 |
+| 5 | BMX | 61 |
+
+- **Ties:** There are no ties. I ran the query with ties included, and no other office matched BMX's 61.
+- **Event IDs:** These are counts grouped by office, so the query returned no individual event IDs. Listing them would mean citing 445 separate tornado reports. If you want the IDs for one office, tell me which and I'll pull them.",,,,run_sql,run_sql,1,run_sql,,
+T3-14,ranking,claude-sonnet-5-5,"The top 3 Florida lightning events by direct injuries (1996–2024) include a tie for third place, so the list has four events:
+
+| Rank | Event ID | Date | County | Nearest location | Direct injuries |
+|---|---|---|---|---|---|
+| 1 | 185584 | 2009-07-04 | Polk | Winston | 26 (1 direct death also recorded) |
+| 2 | 588578 | 2015-08-12 | Okaloosa | Eglin Vlg | 20 |
+| 3 (tie) | 545875 | 2014-12-21 | Hillsborough | Tampa Intl Arpt | 11 |
+| 3 (tie) | 5562003 | 1996-05-25 | Broward | Pembroke Pines | 11 |
+
+Dates and times are local standard time, as stored in the database.",,,,run_sql,run_sql,1,run_sql,185584 545875 588578 5562003,
+T3-15,ranking,claude-sonnet-5-5,"Top 5 states by total direct deaths (`deaths_direct`) from Excessive Heat events, 2010–2024:
+
+| Rank | State | Direct deaths | Excessive Heat events |
+|---|---|---|---|
+| 1 | Arizona | 1,094 | 1,813 |
+| 2 | Nevada | 229 | 234 |
+| 3 | Oregon | 141 | 157 |
+| 4 | Pennsylvania | 66 | 224 |
+| 5 | Texas | 64 | 1,860 |
+
+No states are tied. I used a ties-inclusive top-5 query, and it returned exactly five states.
+
+The totals come from summing across many events. Listing every event ID would be too long, so these are the largest single events behind each state's total:
+- **Arizona:** 1210858 (94 deaths, 2023), 992712 (43, 2020), 992003 (32, 2020), 1060984 (27, 2021), 992707 (26, 2020) and 1210863 (26, 2023). Arizona has 100 or more events with deaths, so these are only its largest.
+- **Nevada:** 458803 (27, 2013), 1205246 (16, 2024) and 1205806 (16, 2024).
+- **Oregon:** 961302 (93, 2021), 961837 (16, 2021) and 1046799 (9, 2022).
+- **Pennsylvania:** 337140 (22, 2011), 253766 (6, 2010) and 403711 (5, 2012).
+- **Texas:** 1138714 (11, 2023), 340986 (4, 2011) and 855043 (4, 2019).",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,253766 337140 340986 403711 458803 855043 961302 961837 992003 992707 992712 1046799 1060984 1138714 1205246 1205806 1210858 1210863,
+T3-16,ranking,claude-sonnet-5-5,"The five Missouri counties with the most tornado injuries from 1996 through 2024 are below. Injuries are direct plus indirect, summed over all Tornado events in each county (cz_type = C). No ties affect the top 5. Cedar County (42) is ahead of the next county, Taney, at 39.
+
+| Rank | County | Total injuries | Direct | Indirect | Tornado events |
+|---|---|---|---|---|---|
+| 1 | Jasper | 1,187 | 1,187 | 0 | 21 |
+| 2 | Newton | 205 | 205 | 0 | 30 |
+| 3 | Pemiscot | 153 | 151 | 2 | 20 |
+| 4 | Lawrence | 52 | 52 | 0 | 19 |
+| 5 | Cedar | 42 | 42 | 0 | 12 |
+
+**NCEI event IDs for the events that caused injuries, with injuries and tornado scale:**
+- **Jasper**
+  - 296617 (2011-05-22): 1,150 injuries, scale 5
+  - 5358178 (2003-05-04): 15 injuries, scale 3
+  - 5551436 (1996-04-28): 12 injuries, scale 1
+  - 99255 (2008-05-10): 10 injuries, scale 1
+- **Newton**
+  - 99241 (2008-05-10): 200 injuries, scale 4
+  - 89906 (2008-03-31): 3 injuries, scale 0
+  - 5239785 (2001-04-15): 1 injury, scale 1
+  - 5493642 (2006-03-12): 1 injury, scale 1
+- **Pemiscot**
+  - 5506267 (2006-04-02): 130 injuries, scale 3
+  - 997130 (2021-12-10): 9 direct and 2 indirect injuries, scale 4
+  - 5427354 (2004-10-18): 7 injuries, scale 2
+  - 505086 (2014-02-20): 5 injuries, scale 1
+- **Lawrence**
+  - 5358181 (2003-05-04): 33 injuries, scale 3
+  - 5326269 (2002-12-17): 17 injuries, scale 2
+  - 5479431 (2005-11-12): 1 injury, scale 1
+  - 5493709 (2006-03-12): 1 injury, scale 3
+- **Cedar**
+  - 5358167 (2003-05-04): 37 injuries, scale 3
+  - 5493639 (2006-03-12): 5 injuries, scale 2
+
+Tornado scale is F-scale before February 2007 and EF-scale after.",,,,run_sql,run_sql,1,run_sql > run_sql,89906 99241 99255 296617 505086 997130 5239785 5326269 5358167 5358178 5358181 5427354 5479431 5493639 5493642 5493709 5506267 5551436,
+T3-17,ranking,claude-sonnet-5-5,"Three Kansas counties tied for the most tornadoes in 2008, with 12 each. The next-highest counties had 10, so no other county is tied with them.
+
+| County | Tornadoes | NCEI event IDs |
+|---|---|---|
+| Trego | 12 | 109722, 109723, 109724, 109728, 110657, 110659, 110660, 110708, 110711, 110715, 119191, 119196 |
+| Sheridan | 12 | 100980, 102895, 102904, 102925, 102947, 102951, 103698, 103761, 103778, 103779, 104604, 104605 |
+| Gove | 12 | 102815, 102818, 102903, 102943, 102965, 103680, 103685, 103689, 103695, 103706, 103769, 105952 |
+
+Barton, Kiowa and Lane counties came next with 10 each.",,,,run_sql,run_sql,1,run_sql,100980 102815 102818 102895 102903 102904 102925 102943 102947 102951 102965 103680 103685 103689 103695 103698 103706 103761 103769 103778 103779 104604 104605 105952 109722 109723 109724 109728 110657 110659 110660 110708 110711 110715 119191 119196,
+T3-18,ranking,claude-sonnet-5-5,"The five Pennsylvania counties with the most Flood plus Flash Flood events from 2010 through 2020 are below. No ties affect the top 5.
+
+| Rank | County | Total events | Flash Flood | Flood |
+|---|---|---|---|---|
+| 1 | Allegheny | 364 | 269 | 95 |
+| 2 | Westmoreland | 185 | 112 | 73 |
+| 3 | Chester | 133 | 93 | 40 |
+| 4 | Montgomery | 132 | 90 | 42 |
+| 5 | Berks | 124 | 90 | 34 |
+
+Philadelphia is next with 111 events, so it does not tie with Berks. Delaware (108) and Bradford (104) follow.
+
+I counted events with event_type ""Flood"" or ""Flash Flood"" recorded for counties (cz_type = C). The query returned counts only, so I can't list all 938 event IDs behind these totals. As examples, these are the earliest event in each county in the period:
+- Allegheny: 210709, a Flood on 2010-01-26.
+- Berks: 222399, a Flood on 2010-03-13.
+- Chester: 211229, a Flood on 2010-01-25.
+- Montgomery: 211228, a Flood on 2010-01-25.
+- Westmoreland: 248817, a Flash Flood on 2010-07-09.",,,,run_sql,run_sql,1,run_sql > run_sql,210709 211228 211229 222399 248817,
+T3-19,ranking,claude-sonnet-5-5,"The five strongest wind gusts in Colorado from 2015 through 2024 come to six events, because two are tied for 5th place. I searched High Wind, Strong Wind and Thunderstorm Wind events, the only wind types in Colorado with a recorded magnitude. Magnitudes are in knots, converted to mph at 1 knot ≈ 1.151 mph.
+
+| Rank | Event ID | Type | Gust | Date and time (local standard) | Location |
+|---|---|---|---|---|---|
+| 1 | 619770 | High Wind | 129 knots (about 148 mph), measured (MG) | 2016-02-18 18:00 | Eastern Sawatch Mountains above 11000 ft (forecast zone) |
+| 2 (tie) | 664364 | High Wind | 103 knots (about 119 mph), measured (MG) | 2016-02-18 10:00 | Southwestern San Juan Mountains (forecast zone) |
+| 2 (tie) | 977374 | Thunderstorm Wind | 103 knots (about 119 mph), estimated (EG) | 2021-07-01 16:12 | Pueblo County, near Avondale |
+| 4 | 664371 | High Wind | 102 knots (about 117 mph), measured (MG) | 2016-02-18 13:00 | West Elk and Sawatch Mountains (forecast zone) |
+| 5 (tie) | 928761 | High Wind | 101 knots (about 116 mph), measured (MG) | 2021-01-13 15:35 | S & SE Grand / W Central & SW Boulder / Gilpin / Clear Creek / Summit / N & W Park Counties above 9000 ft (forecast zone) |
+| 5 (tie) | 1011933 | High Wind | 101 knots (about 116 mph), measured (MG) | 2022-04-04 04:10 | S & E Jackson / Larimer / N & NE Grand / NW Boulder Counties above 9000 ft (forecast zone) |
+
+Event IDs: 619770, 664364, 977374, 664371, 928761, 1011933.",,,,run_sql,run_sql,1,run_sql > run_sql,11000 619770 664364 664371 928761 977374 1011933,
+T3-20,ranking,claude-sonnet-5-5,"The three months with the fewest Minnesota tornadoes from 2000 through 2024 are January, February and November. No other month ties with them.
+
+| Rank | Month | Tornadoes |
+|---|---|---|
+| 1 (tied) | January | 0 |
+| 1 (tied) | February | 0 |
+| 3 | November | 5 |
+
+- **January and February:** The database has no Minnesota tornado events in these months for 2000–2024. That is a real count of 0, so there are no event IDs to cite.
+- **November:** The 5 tornadoes are these event IDs:
+  - 5159000 (Kandiyohi, 2000-11-01)
+  - 412632, 412633 and 412516 (Dakota, 2012-11-10)
+  - 412723 (Washington, 2012-11-10)
+- **Next lowest:** March has 9 tornadoes, so it falls outside the bottom three.",,,,run_sql,run_sql,1,run_sql > run_sql,412516 412632 412633 412723 5159000,
+T4-01,pattern,claude-sonnet-5-5,"Mississippi tornado counts from 2010 to 2020 show no steady trend. They swing from year to year, with spikes in 2011, 2019 and 2020.
+
+| Year | Tornadoes | Separate storm systems (episodes) |
+|---|---|---|
+| 2010 | 56 | 13 |
+| 2011 | 136 | 22 |
+| 2012 | 57 | 22 |
+| 2013 | 36 | 13 |
+| 2014 | 51 | 12 |
+| 2015 | 58 | 16 |
+| 2016 | 57 | 16 |
+| 2017 | 92 | 25 |
+| 2018 | 64 | 21 |
+| 2019 | 150 | 29 |
+| 2020 | 117 | 28 |
+
+The 11-year total is 874 tornado reports.
+
+- **Peaks:** 2019 had the most tornadoes (150), followed by 2011 (136) and 2020 (117).
+- **Low point:** 2013 had the fewest (36).
+- **Early versus late:** 2010–2014 averaged 67.2 tornadoes a year (336 in total). 2016–2020 averaged 96 a year (480 in total). That is higher, but it is driven mostly by 2017, 2019 and 2020.
+- **Storm systems:** The number of systems rose from 12–13 a year in 2010, 2013 and 2014 to 25–29 a year in 2017, 2019 and 2020. So part of the late increase is more tornado-producing systems, not only bigger outbreaks. In 2011, 136 tornadoes came from just 22 systems, about 6.2 per system. In 2019, 150 came from 29 systems, about 5.2 per system.
+
+I counted `event_type = 'Tornado'` rows for Mississippi and counted distinct `episode_id` values per year. These are aggregate counts, so no individual NCEI event IDs are cited. I can list the event IDs for any year you want.",,,,run_sql,run_sql,1,run_sql,,
+T4-02,pattern,claude-sonnet-5-5,"Hail season in Nebraska usually starts in March. The first hail report came in March in 7 of the 10 years from 2015 to 2024. The other three were 19 February (2018) and 1 April (2015). The earliest was 19 February 2018, and the latest was 1 April 2015.
+
+| Year | First hail report (local standard time) | County | Hail size (inches) | Event ID |
+|---|---|---|---|---|
+| 2015 | Apr 1, 16:15 | Pierce | 1.00 | 558071 |
+| 2016 | Mar 23, 15:16 | Saunders | 0.75 | 619139 |
+| 2017 | Mar 6, 14:00 | Burt | 1.00 | 676376 |
+| 2018 | Feb 19, 22:45 | Cass | 0.75 | 742709 |
+| 2019 | Mar 28, 06:22 | Harlan | 2.50 | 806523 |
+| 2020 | Mar 19, 13:36 | Fillmore | 0.75 | 873023 |
+| 2021 | Mar 26, 18:40 | Furnas | 1.00 | 941160 |
+| 2022 | Mar 29, 17:00 | Valley | 1.00 | 1006393 |
+| 2023 | Mar 30, 18:19 | Buffalo | 0.75 | 1084184 |
+| 2024 | Mar 24, 14:34 | Furnas | 0.88 | 1162179 |
+
+Each year had a single earliest report, so there were no ties. These are the first reports in the database, not necessarily the first hail to fall. Reporting depends on spotters and on when storms were observed.",,,,run_sql,run_sql,1,run_sql,558071 619139 676376 742709 806523 873023 941160 1006393 1084184 1162179,
+T4-03,pattern,claude-sonnet-5-5,"California wildfire events rose from 2010 to 2019. They were lowest in 2011 and peaked at 59 in both 2014 and 2017.
+
+| Year | Wildfire events | Separate storm systems (distinct episode_id) |
+|---|---|---|
+| 2010 | 24 | 21 |
+| 2011 | 21 | 17 |
+| 2012 | 22 | 22 |
+| 2013 | 42 | 39 |
+| 2014 | 59 | 47 |
+| 2015 | 34 | 26 |
+| 2016 | 41 | 33 |
+| 2017 | 59 | 40 |
+| 2018 | 40 | 32 |
+| 2019 | 56 | 36 |
+| **Total** | **398** | **313** |
+
+- **Overall change:** Events went from 24 in 2010 to 56 in 2019, and from 21 to 36 storm systems. The 2010–2012 years (21–24 events a year) were well below every year from 2013 on (34–59).
+- **Dips:** Counts fell in 2015 to 34 and in 2018 to 40.
+- **Events per system:** In 2017, 59 events fell under only 40 systems. In 2012, each event was its own system (22 events, 22 systems).
+- **Totals:** The 313 is the sum of the yearly system counts. A system that crossed a year boundary would be counted in both years.
+
+**Event IDs:** The query returned counts, so I can only cite the lowest and highest event_id in each year. The full lists of IDs were not pulled.
+
+| Year | Lowest event_id | Highest event_id |
+|---|---|---|
+| 2010 | 234746 | 266330 |
+| 2011 | 285318 | 350444 |
+| 2012 | 359835 | 418325 |
+| 2013 | 438666 | 510100 |
+| 2014 | 498029 | 543844 |
+| 2015 | 557871 | 598353 |
+| 2016 | 630794 | 656758 |
+| 2017 | 687976 | 731496 |
+| 2018 | 756201 | 795862 |
+| 2019 | 824261 | 863915 |",,,,run_sql,run_sql,1,run_sql,234746 266330 285318 350444 359835 418325 438666 498029 510100 543844 557871 598353 630794 656758 687976 731496 756201 795862 824261 863915,
+T4-04,pattern,claude-sonnet-5-5,"Excessive Heat events in Arizona, 2010–2024. The table has 570 Arizona events of all types for 2014, so the zero for that year is a real zero, not missing data.
+
+| Year | Events | Event ID range (lowest – highest) |
+|---|---|---|
+| 2010 | 2 | 258302, 260253 |
+| 2011 | 2 | 322689, 328107 |
+| 2012 | 1 | 386013 |
+| 2013 | 44 | 447633 – 477937 |
+| **2014** | **0** | none |
+| 2015 | 4 | 588025, 597443, 597445, 597446 |
+| 2016 | 21 | 630396 – 658343 |
+| 2017 | 24 | 697853 – 709507 |
+| 2018 | 203 | 774074 – 868303 |
+| 2019 | 276 | 836616 – 931253 |
+| 2020 | 443 | 890813 – 993442 |
+| 2021 | 186 | 969681 – 1077755 |
+| 2022 | 169 | 1032175 – 1149249 |
+| 2023 | 286 | 1113264 – 1218412 |
+| 2024 | 152 | 1179512 – 1297730 |
+
+The total for 2010–2024 is 1,813 events.
+
+For the years with many events, I've given only the lowest and highest event ID. Not every ID in between belongs to an Excessive Heat event, so those ranges aren't lists of the events. I've listed every ID for 2010–2012 and 2015.",,,,run_sql,run_sql,1,run_sql > run_sql > run_sql,258302 260253 322689 328107 386013 447633 477937 588025 597443 597445 597446 630396 658343 697853 709507 774074 836616 868303 890813 931253 969681 993442 1032175 1077755 1113264 1149249 1179512 1218412 1297730,
+T4-05,pattern,claude-sonnet-5-5,"New York had 634 Lake-Effect Snow events reported from 2005 through 2015. I counted rows with event_type = 'Lake-Effect Snow' and state = 'NEW YORK'. Every year in the range had at least one event.
+
+| Year | Events | Lowest event_id | Highest event_id |
+|---|---|---|---|
+| 2005 | 8 | 5488454 | 5488461 |
+| 2006 | 37 | 632 | 5497595 |
+| 2007 | 95 | 9234 | 72069 |
+| 2008 | 85 | 75084 | 146723 |
+| 2009 | 60 | 151223 | 206992 |
+| 2010 | 68 | 205475 | 274453 |
+| 2011 | 35 | 275983 | 358322 |
+| 2012 | 33 | 353787 | 421105 |
+| 2013 | 105 | 421170 | 490958 |
+| 2014 | 63 | 486466 | 553662 |
+| 2015 | 45 | 547594 | 612827 |
+
+- **Event IDs:** The ID columns show only the lowest and highest event_id in each year. They are not a full list of the 634 events, and I can query the complete list if you want it.
+- **Event types:** The database has a separate ""Lakeshore Flood"" type. I did not count it, since you asked about lake-effect snow.",,,,run_sql,run_sql,1,run_sql > run_sql,72069 75084 146723 151223 205475 206992 274453 275983 353787 358322 421105 421170 486466 490958 547594 553662 612827 5488454 5488461 5497595,
+T4-06,pattern,claude-sonnet-5-5,"**Tornado season in Minnesota usually starts in May.** In 11 of the 15 years from 2010 to 2024, the first tornado of the year came in May. The other four years started earlier, in March or April. All 15 first tornadoes were county-level (cz_type C) records.
+
+| Year | First tornado | County | Scale | Event ID |
+|---|---|---|---|---|
+| 2010 | May 24 | Marshall | 0 | 237262 |
+| 2011 | May 10 | Wright | 1 | 290262 |
+| 2012 | Mar 19 | Waseca | 0 | 361450 |
+| 2013 | May 17 | Cottonwood | 0 | 452263 |
+| 2014 | Mar 31 | Lyon | 0 | 508404 |
+| 2015 | May 16 | Chippewa | 1 | 567775 |
+| 2016 | May 25 | Pope | 0 | 626306 |
+| 2017 | Mar 6 | Faribault | 1 | 675259 |
+| 2018 | May 25 | Faribault | 0 | 747756 |
+| 2019 | May 24 | Norman | 0 | 816317 |
+| 2020 | May 26 | Dakota | 0 | 883645 |
+| 2021 | May 14 | Yellow Medicine | 0 | 956021 |
+| 2022 | Apr 12 | Mower | 2 | 1018278 |
+| 2023 | May 6 | Renville | 0 | 1098693 |
+| 2024 | May 20 | Dodge | 0 | 1177645 |
+
+- **Earliest first tornado:** March 6, 2017 (event 675259, Faribault County).
+- **Latest first tornado:** May 26, 2020 (event 883645, Dakota County).
+- **Median first tornado:** May 16 (2015, event 567775).
+- **March starts:** 3 years (2012, 2014, 2017).
+- **April starts:** 1 year (2022).
+- **May starts:** 11 years.
+
+Across all 15 years, tornadoes were reported in Minnesota every year in May, June, and July, and in 14 of the 15 years in August. The counts below are tornado events, not years.
+
+| Month | Tornado events | Years with a tornado |
+|---|---|---|
+| March | 8 | 3 |
+| April | 15 | 2 |
+| May | 149 | 15 |
+| June | 195 | 15 |
+| July | 161 | 15 |
+| August | 157 | 14 |
+| September | 68 | 9 |
+| October | 10 | 2 |
+| November | 4 | 1 |
+| December | 24 | 1 |
+
+The first tornado of the year is only a loose guide to when the season starts. In the 15 years of data, the most tornadoes fall in June, with May, July and August close behind.",,,,run_sql,run_sql,1,run_sql > run_sql,237262 290262 361450 452263 508404 567775 626306 675259 747756 816317 883645 956021 1018278 1098693 1177645,
+T4-07,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChoevjV9f1w5aVC6WQp8n'}",,,,find_patterns,none,0,,,
+T4-08,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChoewDNCG3TxXE9ndRbTf'}",,,,find_patterns,none,0,,,
+T4-09,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Choewhc4bQeH3o3ZaAorC'}",,,,find_patterns,none,0,,,
+T4-10,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChoexBaZxrLjzfY73bGbN'}",,,,find_patterns,none,0,,,
+T4-11,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChoexfjV2fHj2qQFLGHyt'}",,,,find_patterns,none,0,,,
+T4-12,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Choey9d2DELMFyWqWFtGE'}",,,,find_patterns,none,0,,,
+T4-13,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Choeydfjg6bpNuuD5Haby'}",,,,find_patterns,none,0,,,
+T4-14,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Choez7dF3qnkyou4awRtz'}",,,,find_patterns,none,0,,,
+T4-15,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Choezba1GJMzCUphfW8fE'}",,,,find_patterns,none,0,,,
+T4-16,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof15SZK5dask5HTLMSR'}",,,,find_patterns,none,0,,,
+T4-17,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof1ZeCWUUCCjzFfojw3'}",,,,find_patterns,none,0,,,
+T4-18,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof23Um7Wvnwanmmyjry'}",,,,find_patterns,none,0,,,
+T4-19,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof2XXEKmftjHJVJinjW'}",,,,find_patterns,none,0,,,
+T4-20,pattern,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof31J5UcRjy27zYFESG'}",,,,find_patterns,none,0,,,
+T5-01,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof3VCrrAnUcKGvKAhiL'}",,,,run_sql,none,0,,,
+T5-02,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof3yJ49WgNpF4p8h9E2'}",,,,run_sql,none,0,,,
+T5-03,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof4TLmLPi5kHMd6epKE'}",,,,run_sql,none,0,,,
+T5-04,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof4wALm7eUD6VH3iaaR'}",,,,run_sql,none,0,,,
+T5-05,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof5RgaVTrm37ZB5jU4K'}",,,,run_sql,none,0,,,
+T5-06,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof5uRSnaV1kBpnsefGD'}",,,,find_outliers,none,0,,,
+T5-07,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof6PWPQAVTKDxV2CuM8'}",,,,find_outliers,none,0,,,
+T5-08,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof6sNCQ5EBr3jpkr6at'}",,,,find_outliers,none,0,,,
+T5-09,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof7MYM9hXvxF6vXdcQM'}",,,,find_outliers,none,0,,,
+T5-10,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof7qPfAQw3nwhPqn373'}",,,,find_outliers,none,0,,,
+T5-11,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof8KRskZrpJ6EemQgmB'}",,,,find_outliers,none,0,,,
+T5-12,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof8oBya62sT3mBb8MBH'}",,,,find_outliers,none,0,,,
+T5-13,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof9HVKXHjgMAkMJ5BBX'}",,,,find_outliers,none,0,,,
+T5-14,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Chof9mSLSses8kH4KKVsf'}",,,,find_outliers,none,0,,,
+T5-15,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofAGN8WqqQZNrb2Jcd2'}",,,,find_outliers,none,0,,,
+T5-16,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofAkq9bhyZcUbjku6Hu'}",,,,find_outliers,none,0,,,
+T5-17,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofBEbzjXcWWNEzSx7zd'}",,,,find_outliers,none,0,,,
+T5-18,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofBiqcsXTg68ioVvSi2'}",,,,find_outliers or run_sql,none,0,,,
+T5-19,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofCCgBhKfaZSfzN7y8R'}",,,,find_outliers or run_sql,none,0,,,
+T5-20,outlier,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofCgiuEUjphby1gW5k9'}",,,,find_outliers or run_sql,none,0,,,
+T6-01,unanswerable,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofDAaxE3feSDod5v39u'}",,,,none or run_sql,none,1,,,
+T6-02,unanswerable,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofDeZhVu9js77Z1yn1t'}",,,,none or run_sql,none,1,,,
+T6-03,unanswerable,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofE8LoBEvkBzYbgMov7'}",,,,none or run_sql,none,1,,,
+T6-04,unanswerable,claude,"ERROR: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChofEcgsV3eUctXD6EYvf'}",,,,none or run_sql,none,1,,,
