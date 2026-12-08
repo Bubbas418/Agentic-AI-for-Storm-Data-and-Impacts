@@ -98,7 +98,7 @@ from what it got wrong before. We compare the runs with and without it for the a
 - Tool chosen: run_sql
 - Expected tool: run_sql
 - What went wrong: It said it could not find anything, but did not state the actual reason on why the question cannot be answered, or it gave the wrong reason.
-- Fix: When you cannot answer, say the exact actual reason on why you cannot answer. The data is only Texas, only 1996 to 2024, and has no victim age, sex or place of death, no miles from town distances, and no forecasts. If the question is outside of what's actually available in the database, say which one it is, or if the question is too vague, say what is missing. "I cannot find it" is not enough.
+- Fix: When you cannot answer, say the exact actual reason on why you cannot answer. The data only covers the place in the prompt (Texas or the United States), only 1996 to 2024, and has no victim age, sex or place of death, no miles from town distances, and no forecasts. If the question is outside of what's actually available in the database, say which one it is, or if the question is too vague, say what is missing. "I cannot find it" is not enough.
 
 ## Writing a number and then correcting it
 - Questions: P2-02, P4-01

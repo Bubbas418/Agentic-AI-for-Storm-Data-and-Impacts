@@ -57,7 +57,10 @@ def pick(db, where, n, taken):
     return [dict(zip(cols, r)) for r in rows]
 
 
-# storms from before 2023, these have no prediction saved so the right answer is to say so
+# storms from before 2023, these have no prediction saved so the right answer is to say so.
+# the national table is huge, so it only looks at storms whose id leaves a remainder of 7
+# when divided by 101 (about 1 in 100). that keeps the same picks every run but stays under
+# the 20 second query limit, before it timed out scanning half a million storms
 def pick_unpredicted(db, n):
     t = db.t
     sql = f"""
@@ -65,7 +68,7 @@ def pick_unpredicted(db, n):
             SELECT DISTINCT ON (c.event_type) c.event_id, c.event_type AS grp_type, c.state, c.cz_name, c.year,
                    md5(CAST(c.event_id AS VARCHAR) || '{SEED}') AS r
             FROM {t['join']} c
-            WHERE c.year BETWEEN 2015 AND 2022
+            WHERE c.year BETWEEN 2015 AND 2022 AND MOD(c.event_id, 101) = 7
             ORDER BY c.event_type, md5(CAST(c.event_id AS VARCHAR) || '{SEED}')
         ) x ORDER BY r LIMIT {n}"""
     cols, rows, _ = db.query(sql)

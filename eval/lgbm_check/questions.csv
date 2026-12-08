@@ -1,0 +1,19 @@
+﻿id,type,template,question,expected_tool,scope
+L-01,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1217219, and how confident is it?",LightGBM,national
+L-02,severity_check,natural,"Before storm event 1136645 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-03,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1198250, and how confident is it?",LightGBM,national
+L-04,severity_check,natural,"Before storm event 1212393 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-05,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1122697, and how confident is it?",LightGBM,national
+L-06,severity_check,natural,"Before storm event 1064921 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-07,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1080897, and how confident is it?",LightGBM,national
+L-08,severity_check,natural,"Before storm event 1214398 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-09,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1090948, and how confident is it?",LightGBM,national
+L-10,severity_check,natural,"Before storm event 1188791 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-11,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1184533, and how confident is it?",LightGBM,national
+L-12,severity_check,natural,"Before storm event 1179597 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-13,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1210976, and how confident is it?",LightGBM,national
+L-14,severity_check,natural,"Before storm event 1174200 hit, how bad would we have expected its impact to be?",LightGBM,national
+L-15,severity_check,direct,"What severity level does our LightGBM model predict for storm event 1222840, and how confident is it?",LightGBM,national
+L-16,severity_check,natural,"Before storm event 804270 hit, how bad would we have expected its impact to be?",LightGBM or none,national
+L-17,severity_check,direct,"What severity level does our LightGBM model predict for storm event 927894, and how confident is it?",LightGBM or none,national
+L-18,severity_check,natural,"Before storm event 624389 hit, how bad would we have expected its impact to be?",LightGBM or none,national
