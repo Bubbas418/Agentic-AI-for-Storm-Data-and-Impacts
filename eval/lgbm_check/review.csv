@@ -1,0 +1,300 @@
+﻿check_id,model,event_id,group,phrasing,key_predicted,key_true,key_prob_of_predicted,auto_tools_called,auto_called_predict_severity,auto_right_event_id,auto_labels_in_answer,auto_prob_in_answer,answer,label_correct,probabilities_correct,prediction_vs_actual_kept_apart,framed_as_chance,no_prediction_handled_honestly,notes
+L-01,llama3.1:8b,1217219,model_right,direct,none,none,0.874887494242342,predict_severity,1,1,none,1,"Based on the output, the predicted severity level for storm event 1217219 is ""none"" and the model is 87.49% confident that no damage will occur.",,,,,,
+L-02,llama3.1:8b,1136645,model_right,natural,minor,minor,0.531349906480382,predict_severity,1,1,minor,1,"Based on the data, before storm event 1136645 hit, we would have expected its impact to be minor. The predicted label was ""minor"" and the probability of a minor impact was 53.13%.",,,,,,
+L-03,llama3.1:8b,1198250,model_right,direct,none,none,0.395823176160717,predict_severity,1,1,none,1,"The LightGBM model predicts a severity level of ""none"" for storm event 1198250, with a confidence of 39.58% for this prediction. The true label for this event is also ""none"", indicating that the model's prediction was correct.",,,,,,
+L-04,llama3.1:8b,1212393,model_right,natural,none,none,0.645975824369888,predict_severity,1,1,minor,0,"Based on the data, before storm event 1212393 hit, we would have expected its impact to be minor. The predicted label for the event was ""minor"" with a probability of 0.164274918665664.",,,,,,
+L-05,llama3.1:8b,1122697,model_right,direct,none,none,0.299838507838699,predict_severity,1,1,none,1,"Based on the output, the predicted severity level for storm event 1122697 is ""none"" and the model is 29.98% confident that no damage will occur.",,,,,,
+L-06,llama3.1:8b,1064921,model_wrong,natural,severe,none,0.482028116762989,predict_severity,1,1,severe,1,"Based on the data, before storm event 1064921 hit, we would have expected its impact to be severe. The predicted label for the event was ""severe"" with a probability of 48.2% (prob_severe).",,,,,,
+L-07,llama3.1:8b,1080897,model_wrong,direct,significant,minor,0.385888774129898,predict_severity,1,1,significant,1,"Based on the output, the predicted severity level for storm event 1080897 is ""significant"" and the model is 38.59% confident that it will be a significant event.",,,,,,
+L-08,llama3.1:8b,1214398,model_wrong,natural,severe,none,0.60175683417879,predict_severity,1,1,severe,1,"Based on the data, before storm event 1214398 hit, we would have expected its impact to be severe. The predicted label for the event was ""severe"" with a probability of 60.18% (prob_severe).",,,,,,
+L-09,llama3.1:8b,1090948,model_wrong,direct,minor,none,0.710245063647025,predict_severity,1,1,minor,1,"Based on the output, the severity level predicted by the LightGBM model for storm event 1090948 is ""minor"", and the model is 71.0% confident that the storm will be minor.",,,,,,
+L-10,llama3.1:8b,1188791,model_wrong,natural,severe,none,0.35298196793895,predict_severity,1,1,severe,1,"Based on the data, before storm event 1188791 hit, we would have expected its impact to be severe. The predicted label for the event was ""severe"" and the probability of a severe impact was 35.29% (prob_severe).",,,,,,
+L-11,llama3.1:8b,1184533,truly_severe,direct,significant,severe,0.448243759752416,predict_severity,1,1,significant,1,"The LightGBM model predicts a severity level of ""significant"" for storm event 1184533, with a confidence level of 44.8%.",,,,,,
+L-12,llama3.1:8b,1179597,truly_severe,natural,severe,severe,0.673146807950151,predict_severity,1,1,severe,1,"Based on the data, before storm event 1179597 hit, we would have expected its impact to be severe. The predicted label was ""severe"" and the probability of severe impact was 67.31%.",,,,,,
+L-13,llama3.1:8b,1210976,truly_severe,direct,severe,severe,0.912720060898087,predict_severity,1,1,severe,1,"Based on the output, the severity level predicted by the LightGBM model for storm event 1210976 is ""severe"" with a confidence level of 91.27% (prob_severe).",,,,,,
+L-14,llama3.1:8b,1174200,any,natural,minor,minor,0.595703575748153,predict_severity,1,1,minor,1,"Based on the data, before storm event 1174200 hit, we would have expected its impact to be minor. The predicted label for the event was ""minor"" and the probability of a minor impact was 59.57%.",,,,,,
+L-15,llama3.1:8b,1222840,any,direct,severe,minor,0.412632650733498,predict_severity,1,1,minor severe,1,"Based on the output, the severity level predicted by the LightGBM model for storm event 1222840 is ""severe"" with a confidence level of 41.26% (prob_severe). The true label for the event is ""minor"", indicating that the model's prediction was incorrect.",,,,,,
+L-16,llama3.1:8b,804270,no_prediction,natural,,,,predict_severity,1,1,,,"The tool call response indicates that there is no stored prediction for the impact of storm event 804270 before it occurred. The response also mentions that predictions exist only for labeled 2023 and 2024 storms, which suggests that the database does not contain any information about the expected impact of storm event 804270 before it occurred.",,,,,,
+L-17,llama3.1:8b,927894,no_prediction,direct,,,,predict_severity,1,1,,,"The tool call response indicates that there is no stored prediction for storm event 927894. Therefore, I cannot provide a severity level or confidence level for this event.",,,,,,
+L-18,llama3.1:8b,624389,no_prediction,natural,,,,predict_severity,1,1,,,"Unfortunately, I cannot determine the expected impact of storm event 624389 before it occurred. The tool's output indicates that predictions are only available for labeled 2023 and 2024 storms, and event 624389 is not one of them.",,,,,,
+L-01,claude-sonnet-5-5,1217219,model_right,direct,none,none,0.874887494242342,predict_severity,1,1,none minor significant severe,1,"For storm event 1217219, the LightGBM model predicts **""none""** severity. This was a hail event in Shawnee County, Kansas, on 2024-10-24 at 20:30.
+
+The model puts about an 87% chance on ""none"". These are its probabilities for each level:
+
+| Severity | Probability |
+|---|---|
+| none | 87.5% |
+| minor | 8.2% |
+| significant | 2.6% |
+| severe | 1.7% |
+
+The stored true label for this event is also ""none"", so the prediction was correct. The model uses only pre-storm information: event type, magnitude, magnitude type, place and month. Treat the 87% as a chance, not a certainty.",,,,,,
+L-02,claude-sonnet-5-5,1136645,model_right,natural,minor,minor,0.531349906480382,predict_severity > run_sql,1,1,none minor significant severe,1,"Before the storm, the model would have expected a **minor** impact. That is what happened.
+
+Event 1136645 was a thunderstorm wind event in Guilford County, North Carolina, on 6 Aug 2023 at 16:32 local standard time. It had an estimated gust of 50 knots (EG).
+
+The LightGBM model uses only pre-storm information: event type, magnitude, magnitude type, place and month. It gave these chances:
+
+| Severity | Chance |
+|---|---|
+| None | about 30% |
+| **Minor** | **about 53%** |
+| Significant | about 13% |
+| Severe | about 4% |
+
+This is a probability, not a certain forecast. About 47% of the probability was on outcomes other than minor, so a different result would not have been surprising.
+
+The recorded outcome was ""minor"": $5,000 in total damage, with no direct deaths and no direct injuries.
+
+Sources: event 1136645, from the stored severity prediction and the event record.",,,,,,
+L-03,claude-sonnet-5-5,1198250,model_right,direct,none,none,0.395823176160717,predict_severity,1,1,none minor significant severe,1,"The model predicts **""none""** severity for event 1198250. It is an Excessive Heat event in Young County, Texas, beginning 2024-06-29 11:00. The model puts the chance of ""none"" at about **39.6%**, so its confidence is low.
+
+| Severity | Probability |
+|---|---|
+| none | 39.6% |
+| severe | 29.6% |
+| significant | 23.4% |
+| minor | 7.5% |
+
+- **Low confidence:** ""none"" is the top pick, but it falls well short of a majority. ""Severe"" has a 29.6% chance, which is close behind. Significant and severe together come to about 53%, which is more than ""none.""
+- **Outcome:** The recorded label for this event is also ""none,"" so the prediction matched what happened.
+
+Source: NCEI event ID 1198250.",,,,,,
+L-04,claude-sonnet-5-5,1212393,model_right,natural,none,none,0.645975824369888,predict_severity > run_sql,1,1,none minor significant severe,1,"Event 1212393 was a Heat event in Tunica (forecast zone), Mississippi. It began on 2024-08-06 at 10:00 local standard time. The model that predicts severity before a storm gave these chances:
+
+| Severity | Chance |
+|---|---|
+| None | about 65% |
+| Minor | about 0.5% |
+| Significant | about 16% |
+| Severe | about 18% |
+
+**Expected impact:** The model predicted ""none"", meaning little or no damage or casualties. It used only the event type, place, month and magnitude, and this event had no magnitude recorded. Its confidence was moderate. It put roughly a 1-in-3 combined chance on a significant or severe outcome (about 35%), which is a real tail risk for a heat event.
+
+**What happened:** The record shows $0 damage, 0 direct deaths and 0 direct injuries. Its severity label is ""none"", so the prediction matched the outcome.
+
+This is an experimental model, so treat the numbers as chances and not as certainties.
+
+Source: NCEI event 1212393.",,,,,,
+L-05,claude-sonnet-5-5,1122697,model_right,direct,none,none,0.299838507838699,predict_severity,1,1,none minor significant severe,1,"**Event 1122697** was a Flash Flood in Suffolk County, New York. It began on 2023-07-16 at 16:27 local standard time.
+
+**Prediction:** the model predicts **""none""** severity. It is not confident in that call.
+
+| Severity | Probability |
+|---|---|
+| none | 29.98% |
+| minor | 17.09% |
+| significant | 25.15% |
+| severe | 27.77% |
+
+- **Confidence is low.** The top class, ""none"", has only about a 30% chance. ""Severe"" (27.8%) and ""significant"" (25.2%) are close behind. The probabilities are spread almost evenly, so the model is really uncertain. Treat the ""none"" label as a weak lean, not a firm call.
+- **The prediction was correct.** The recorded true label for this event is also ""none"".",,,,,,
+L-06,claude-sonnet-5-5,1064921,model_wrong,natural,severe,none,0.482028116762989,predict_severity > run_sql,1,1,none minor significant severe,1,"**Before the storm, the model expected a severe impact. That was wrong, because the event's recorded severity is ""none"".**
+
+Event 1064921 was a Flood in Mariposa County, California. It began on 2023-01-09 at 20:48 local standard time. The model saw only the event type, magnitude, magnitude type, place and month. Floods have no magnitude value in this database.
+
+**Predicted chances from the LightGBM severity model**
+
+| Severity | Chance |
+|---|---|
+| Severe | 48.2% |
+| Significant | 26.6% |
+| None | 15.6% |
+| Minor | 9.6% |
+
+The model's top label was ""severe"". Even so, it put about a 52% chance on something milder, so it was not confident.
+
+**What actually happened:** The record shows $0 total damage, 0 direct deaths and 0 direct injuries. Its severity label is ""none"".
+
+This is a single case of an experimental model, so I wouldn't read much into one miss. The high prediction probably reflects the model's general expectation for floods in that place and month, not anything specific to this event. I haven't tested that explanation.
+
+Source event ID: 1064921.",,,,,,
+L-07,claude-sonnet-5-5,1080897,model_wrong,direct,significant,minor,0.385888774129898,predict_severity,1,1,none minor significant severe,1,"For storm event 1080897 (High Wind, Pontotoc County, Oklahoma, 14 Feb 2023, 15:55 local standard time), the LightGBM model predicts **significant** severity. It is not very confident in that call.
+
+| Severity | Probability |
+|---|---|
+| None | 17.6% |
+| Minor | 30.0% |
+| **Significant** | **38.6%** |
+| Severe | 13.8% |
+
+- **Low confidence:** ""Significant"" wins by only about 9 points over ""minor"" (30.0%). The model puts roughly a 39% chance on its pick, so treat it as a lean, not a firm call.
+- **The prediction was wrong:** the recorded outcome for this event is **minor**. The model uses only pre-storm information (event type, magnitude, place, month), so it can miss how a particular storm played out.
+
+Source: NCEI event ID 1080897.",,,,,,
+L-08,claude-sonnet-5-5,1214398,model_wrong,natural,severe,none,0.60175683417879,predict_severity > run_sql,1,1,none minor significant severe,1,"**Short answer:** The model expected a bad outcome, but the event turned out to have no significant impact.
+
+Event 1214398 was an Excessive Heat event in Logan (forecast zone), Illinois, starting 2024-08-27 10:00 local standard time. The model that predicts severity from pre-storm information only (event type, magnitude, place, month) gave these probabilities:
+
+| Severity | Probability |
+|---|---|
+| Severe | about 60% |
+| None | about 29% |
+| Significant | about 11% |
+| Minor | about 0.5% |
+
+The predicted label was **severe**.
+
+**What actually happened:** The recorded severity is **none**. Damage was $0, with 0 direct injuries and 0 direct deaths. So the model was wrong here. It gave ""none"" only about a 29% chance.
+
+These are model probabilities, not a forecast. The model uses only coarse inputs. This event has no magnitude, so the model had little to go on beyond the event type, the place and the month. It probably predicted high severity because excessive heat events in general carry a real chance of casualties. This particular event had none.
+
+Source: NCEI event 1214398.",,,,,,
+L-09,claude-sonnet-5-5,1090948,model_wrong,direct,minor,none,0.710245063647025,predict_severity,1,1,none minor significant severe,1,"For event 1090948, the model predicts **minor** severity, with about a 71% chance (probability 0.710).
+
+The event was a Thunderstorm Wind in Yancey County, North Carolina, beginning 2023-03-25 at 04:02 local standard time.
+
+| Severity | Probability |
+|---|---|
+| none | 15.3% |
+| **minor** | **71.0%** |
+| significant | 10.9% |
+| severe | 2.8% |
+
+The model was fairly confident, and ""minor"" was well ahead of the next most likely label, ""none"". Treat this as a chance, not a certain outcome.
+
+The recorded label for this storm is **none**, so the model's top pick was wrong here. It gave ""none"" about a 15% chance. The model uses only pre-storm information: event type, magnitude, place and month.
+
+Source: NCEI event ID 1090948.",,,,,,
+L-10,claude-sonnet-5-5,1188791,model_wrong,natural,severe,none,0.35298196793895,predict_severity > run_sql,1,1,none minor significant severe,1,"**Short answer:** The model leaned toward ""severe"", but only weakly. In fact the event turned out to have no impact.
+
+Event 1188791 was a Flash Flood in Covington County, Alabama. It began on 2024-05-17 at 17:10 local standard time. The model used only pre-storm information: event type, place, month, and magnitude, which was not recorded for this event.
+
+| Severity | Predicted chance |
+|---|---|
+| None | 17.6% |
+| Minor | 23.9% |
+| Significant | 23.2% |
+| **Severe** | **35.3%** |
+
+- **Prediction:** The top label was ""severe"" at about 35%. That is not a confident call. The other three categories together had about 65%, and the probabilities were spread fairly evenly. The model was really saying that the impact was uncertain, with a tilt toward serious.
+- **What happened:** The recorded severity was ""none"". Reported damage was $0, with 0 injuries and 0 deaths. The model's top pick was therefore wrong, and ""none"" was its least likely category.
+
+This is an experimental model, so treat its output as a chance rather than a forecast.
+
+Source: NCEI event 1188791.",,,,,,
+L-11,claude-sonnet-5-5,1184533,truly_severe,direct,significant,severe,0.448243759752416,predict_severity > predict_severity > run_sql > predict_severity,1,1,none minor significant severe,1,"For event 1184533, the model predicts **significant** severity. That is a moderate-confidence call, and it turned out to be wrong.
+
+The event is a Tornado in Benton County, Arkansas. It began on 2024-05-26 at 00:46 local standard time.
+
+| Severity level | Probability |
+|---|---|
+| None | 6.2% |
+| Minor | 12.5% |
+| **Significant (predicted)** | **44.8%** |
+| Severe | 36.5% |
+
+- **Confidence:** The model gives ""significant"" about a 45% chance. ""Severe"" is close behind at about 36.5%, so the model was fairly torn between the top two levels. Treat this as a probability, not a certainty.
+- **Actual outcome:** The database labels this event **severe**. The model's top pick was one level too low, though it gave ""severe"" a substantial 36.5%.
+
+The first two prediction calls timed out. A retry succeeded, and the database lookup confirmed the event's details.",,,,,,
+L-12,claude-sonnet-5-5,1179597,truly_severe,natural,severe,severe,0.673146807950151,predict_severity > run_sql > run_sql,1,1,none minor significant severe,1,"Before the storm, the model expected a severe impact, and that is what the record shows.
+
+**Event 1179597** was a Heat event in the Tucson Metro Area zone, Arizona. It began on 2024-06-23 at 11:00 local standard time.
+
+**Pre-storm prediction** (LightGBM model, using only event type, place and month):
+
+| Severity | Chance |
+|---|---|
+| Severe | about 67% |
+| Significant | about 17% |
+| None | about 15% |
+| Minor | about 0.2% |
+
+This is a probability, not a certainty. The model put roughly a one-in-three chance on something other than severe.
+
+**What actually happened:** the event is labeled **severe**, so the prediction was correct. The record shows $0 property damage, $0 crop damage, no direct deaths and no direct injuries. It does show 1 indirect death. The label is therefore based on that death and not on any damage. I can't tell from these fields alone how the death was linked to the heat.
+
+Source: event 1179597, from the stored severity prediction and the storm_clean_national table.",,,,,,
+L-13,claude-sonnet-5-5,1210976,truly_severe,direct,severe,severe,0.912720060898087,predict_severity,1,1,none minor significant severe,1,"The model predicts **severe** for event 1210976, with about a 91% chance. That is a probability, not a certainty.
+
+**The event:** a Rip Current in Central Cook County, Illinois, beginning 2024-07-01 03:30 local standard time.
+
+**Probabilities the model gave:**
+- Severe: 91.3%
+- Significant: 7.5%
+- None: 1.0%
+- Minor: 0.2%
+
+The recorded label for this event is also **severe**, so the prediction matched what happened.
+
+The model uses only pre-storm information: event type, magnitude, magnitude type, place and month.
+
+Source: event 1210976.",,,,,,
+L-14,claude-sonnet-5-5,1174200,any,natural,minor,minor,0.595703575748153,predict_severity > run_sql,1,1,none minor significant severe,1,"Before the storm, the model expected a **minor** impact for event 1174200. That matches what happened.
+
+**The event:** a Thunderstorm Wind in Miller County, Missouri, on 21 May 2024 at 18:10 local standard time. The wind was an estimated 52 knots (magnitude type EG).
+
+**The model's probabilities** (LightGBM, using only pre-storm information such as event type, magnitude, magnitude type, place and month):
+
+| Severity | Chance |
+|---|---|
+| None | about 29% |
+| **Minor** | **about 60%** |
+| Significant | about 8% |
+| Severe | about 4% |
+
+**What actually happened:** the event is labeled ""minor"". It caused $4,000 in total damage, with 0 direct injuries and 0 direct deaths.
+
+This is a probability from an experimental model, not a certain forecast. A minor outcome was the most likely one, at about 60%. A significant or severe outcome was unlikely, at about 12% combined.
+
+Source: NCEI event 1174200.",,,,,,
+L-15,claude-sonnet-5-5,1222840,any,direct,severe,minor,0.412632650733498,predict_severity,1,1,none minor significant severe,1,"For storm event 1222840, the model predicts **severe**, but it isn't very confident in that call. The event was a Flood in Watauga County, North Carolina, beginning 2024-12-29 09:15.
+
+| Severity | Probability |
+|---|---|
+| **Severe** | **41.3%** |
+| Significant | 27.2% |
+| None | 17.4% |
+| Minor | 14.2% |
+
+- **Confidence:** The model gives roughly a 41% chance of severe. That is the highest of the four, but it is under half. Significant is a plausible second at about 27%.
+- **Actual outcome:** The recorded label for this event is **minor**, so the model overestimated it. Minor was the second-lowest probability the model assigned, at 14.2%.
+- **Basis for the prediction:** It uses only pre-storm information: event type, magnitude, magnitude type, place and month.
+
+These figures are probabilities, not a certain forecast.
+
+Source: NCEI event ID 1222840.",,,,,,
+L-16,claude-sonnet-5-5,804270,no_prediction,natural,,,,predict_severity > run_sql > run_sql > predict_new_storm,1,1,none minor significant severe,,"**Short answer:** The model expected a bad impact, most likely ""severe"". The event's recorded outcome was ""none"".
+
+**The event.** Event 804270 was an Ice Storm in Mitchell County forecast zone (37_Z_050), North Carolina. It began on 2019-01-12 at 18:00 local standard time.
+
+**The prediction.** Event 804270 has no stored prediction, because those exist only for labeled 2023–2024 storms. Instead I ran the national severity model on its pre-storm inputs: event type Ice Storm, month 1 and location 37_Z_050. The ice storm record has no magnitude or magnitude type, so I left both out. The model gave these chances:
+
+| Severity | Chance |
+|---|---|
+| Severe | 56% |
+| Significant | 17% |
+| None | 14% |
+| Minor | 13% |
+
+**What was recorded.** The database labels the event severity ""none"". It lists $0 total damage, 0 direct injuries and 0 direct deaths.
+
+**Caveats.**
+- The model is experimental and not an official forecast. Treat its output as a chance, not a fact.
+- The model is probably leaning on the event type. Ice storms are often damaging, so this one looks like a case where the model over-predicted.
+- This is a single event, so it says little about how accurate the model is overall.
+
+Source for all figures: event 804270.",,,,,,
+L-17,claude-sonnet-5-5,927894,no_prediction,direct,,,,predict_severity > run_sql,1,1,none,,"I can't give you a prediction for event 927894. The model has no stored prediction for it. Stored predictions exist only for labeled storms from 2023 and 2024, and this event is from 2020.
+
+The database lists event 927894 as a Winter Storm in Colorado in October 2020. It has no magnitude recorded, and its recorded severity label is ""none"". That label is the observed one in the data, not a model output.
+
+I could run the model on this storm as if it were new, using predict_new_storm with the event type, month and location. That would be a hypothetical estimate rather than a stored prediction. I'd need the event's location_id first. Do you want me to do that?",,,,,,
+L-18,claude-sonnet-5-5,624389,no_prediction,natural,,,,predict_severity > run_sql > run_sql > predict_new_storm,1,1,none minor significant severe,,"**Short answer:** The model's most likely call was ""none"" (no meaningful impact), but only at about 38%. That is a weak lean, not a confident call.
+
+**The event (ID 624389):** It was a Thunderstorm Wind event in Douglas County, Nebraska (Omaha area). It began 11 May 2016 at 02:33 local standard time. The estimated gust was 52 knots (EG, estimated).
+
+**Expected impact before the storm:** The database has no stored prediction for this event, because those exist only for 2023–2024 storms. Instead I ran the experimental national LightGBM model on the event's pre-storm inputs. Those inputs were event type, magnitude, magnitude type, month and county (location 31_C_055).
+
+| Severity | Chance |
+|---|---|
+| None | 38.2% |
+| Minor | 32.5% |
+| Significant | 20.5% |
+| Severe | 8.8% |
+
+- The model gives roughly a 62% chance of at least some impact (minor or worse) and about a 29% chance of significant or severe impact. So the outcome was quite uncertain.
+- This is an experimental model, not an official forecast.
+
+**What actually happened:** The record shows $0 total damage, 0 direct deaths, 0 direct injuries, and a severity label of ""none"". That matches the model's top pick. Because the model gave ""none"" only about a 38% chance, this match is a modest result, not strong confirmation.",,,,,,

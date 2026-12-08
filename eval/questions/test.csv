@@ -1,0 +1,121 @@
+﻿id,type,template,question,expected_tool,scope
+T1-01,record_lookup,,"What was the largest hail report from Lyman County, South Dakota on July 23, 2010? Give the size and the time it started. If more than one report ties for largest, list them all.",SQL,national
+T1-02,record_lookup,,Can you go to event ID 5686383 and tell me what hail size was recorded and which county it was in?,SQL,texas
+T1-03,record_lookup,,"Go to event ID 5407266. What rating did that tornado get, and how long and wide was its path?",SQL,texas
+T1-04,record_lookup,,Pull up event ID 627791 and tell me how much property damage was reported and who reported the event.,SQL,texas
+T1-05,record_lookup,,I'm working through episode 104753. Find the flash flood events in it and give me the county for each.,SQL,texas
+T1-06,record_lookup,,"I'm looking for the thunderstorm wind report that hit Columbia County, Georgia on June 25, 2004. Give me the gust speed and whether it was measured or estimated.",SQL,national
+T1-07,record_lookup,,"What was the strongest thunderstorm wind gust reported in Linn County, Iowa on August 10, 2020? Give the speed, whether it was measured or estimated, and who reported it. If several reports tie for strongest, list them all.",SQL,national
+T1-08,record_lookup,,"I'm looking for the hail report from Bladen County, North Carolina on May 4, 1998. Give me the hail size and the source.",SQL,national
+T1-09,record_lookup,,"There was a tornado that started near Alamanda, Michigan on March 12, 2012. Give me the record's county and path length.",SQL,national
+T1-10,record_lookup,,"Can you go to event ID 584655 and tell me when it started and ended, and in what time zone?",SQL,national
+T1-11,record_lookup,,"I'm looking for the flash flood in Grayson County, Virginia on April 29, 2009. What was the flood cause, and how much property damage was reported?",SQL,national
+T1-12,record_lookup,,"I'm looking for the high wind event in the Little Rocky Mountains zone of Montana on January 29, 2017. What gust was recorded, and was it measured or estimated?",SQL,national
+T1-13,record_lookup,,I'm working through episode 4699. Find the tornado in it and give me its rating and path width.,SQL,national
+T1-14,record_lookup,,"I'm looking for the flash flood in Wayne County, Utah on July 7, 2013. How many people were injured directly?",SQL,national
+T1-15,record_lookup,,"I need the wildfire that destroyed Paradise, California in November 2018. What's its property damage and how many direct deaths?",SQL or Narrative search,national
+T1-16,record_lookup,,"What was the biggest hail reported in Franklin County, Ohio on March 23, 2011? If several tie, list them all.",SQL,national
+T1-17,record_lookup,,"Give me the record for the flash flood in Odessa, Texas in May 2016. Which county was it filed under, and when did it start?",SQL,texas
+T1-18,record_lookup,,"During the flash flood in Hall County, Texas in May 2016, what does the narrative say happened to the vehicle that drove into the floodwaters?",SQL or Narrative search,texas
+T1-19,record_lookup,,"For the flash flood in Glasscock County, Texas in May 2016, what does the narrative say about how deep the water over the roads was?",SQL or Narrative search,texas
+T1-20,record_lookup,,"What does the narrative say about the damage from the coastal flood in the Coastal York zone of Maine on March 4, 2018?",SQL or Narrative search,national
+T2-01,count,,How many tornadoes were reported in Oklahoma during May 2013?,SQL,national
+T2-02,count,,How many hail reports in Kansas during 2015 had hail 2 inches or bigger?,SQL,national
+T2-03,count,,"Count the flash flood events in Davidson County, Tennessee from April 30 through May 3, 2010.",SQL,national
+T2-04,count,,"Of the thunderstorm wind reports filed by the Boston NWS office (BOX) in 2018, how many were measured gusts of 50 knots or more?",SQL,national
+T2-05,count,,How many lightning events in Florida from 2000 through 2009 killed at least one person directly?,SQL,national
+T2-06,count,,How many rip current events in Florida from 2015 through 2020 caused at least one direct death?,SQL,national
+T2-07,count,,How many tornadoes rated EF3 or higher hit Alabama in 2011?,SQL,national
+T2-08,count,,Give me the count of wildfire events in California during 2020.,SQL,national
+T2-09,count,,How many avalanche events in Colorado from 2000 through 2024 killed at least one person directly?,SQL,national
+T2-10,count,,How many dust storm events were reported in Arizona from 2010 through 2020?,SQL,national
+T2-11,count,,How many lake-effect snow events were reported in New York in November 2014?,SQL,national
+T2-12,count,,How many hail reports in Nebraska in June 2014 came from trained spotters?,SQL,national
+T2-13,count,,How many ice storm events were reported in Kentucky in January 2009?,SQL,national
+T2-14,count,,How many tsunami events are in the data for Hawaii from 1996 through 2024?,SQL,national
+T2-15,count,,How many events were filed under the Hurricane event type in Louisiana in August and September 2005? Don't count tropical storm or storm surge records.,SQL,national
+T2-16,count,,How many Louisiana flash floods in August 2016 were reported as causing no property damage?,SQL,national
+T2-17,count,,How many separate storm systems produced tornadoes in Mississippi in 2023?,SQL,national
+T2-18,count,,How many heat events were reported in Oregon in June 2021?,SQL,national
+T2-19,count,,How many tornadoes rated 2 or stronger hit Kansas from 2005 through 2009?,SQL,national
+T2-20,count,,"How many people were killed directly by the late-December 2022 blizzard in Erie County, New York (Dec 23-27)?",SQL,national
+T3-01,ranking,,"Which 5 states had the most tornadoes in 2011? If any are tied, include all the tied ones.",SQL,national
+T3-02,ranking,,"Give me the 5 deadliest tornadoes of 2011 by direct deaths, with state and county. If any are tied, include all the tied ones.",SQL,national
+T3-03,ranking,,"Rank the NWS offices by number of hail reports from 2010 through 2019. Give me the top 10. If any are tied, include all the tied ones.",SQL,national
+T3-04,ranking,,"Which hail reports in Oklahoma from 2010 through 2020 had the biggest hail? List the top 5. If any are tied, include all the tied ones.",SQL,national
+T3-05,ranking,,"Rank Colorado counties by total property damage from hail from 2010 through 2020. Top 3. If any are tied, include all the tied ones.",SQL,national
+T3-06,ranking,,"In Arizona from 1996 through 2024, which event types killed the most people directly? Rank the top 5. If any are tied, include all the tied ones.",SQL,national
+T3-07,ranking,,"Which tornadoes in Mississippi from 2000 through 2024 had the longest paths? List the top 5. If any are tied, include all the tied ones.",SQL,national
+T3-08,ranking,,"What were the 5 widest tornadoes recorded in Nebraska from 1996 through 2024? If any are tied, include all the tied ones.",SQL,national
+T3-09,ranking,,"Rank the states by total hail damage (property plus crops) from 2015 through 2024. Give me the top 5. If any are tied, include all the tied ones.",SQL,national
+T3-10,ranking,,"In Washington State during 2021, which event types caused the most total damage? Rank the top 5. If any are tied, include all the tied ones.",SQL,national
+T3-11,ranking,,"What were the 5 strongest measured high-wind gusts in Wyoming from 2015 through 2024? If any are tied, include all the tied ones.",SQL,national
+T3-12,ranking,,"Rank Louisiana parishes by flash flood property damage in August 2016. Top 5. If any are tied, include all the tied ones.",SQL,national
+T3-13,ranking,,"Which 5 NWS offices reported the most tornadoes in 2019? If any are tied, include all the tied ones.",SQL,national
+T3-14,ranking,,"Which lightning events in Florida from 1996 through 2024 injured the most people directly? List the top 3. If any are tied, include all the tied ones.",SQL,national
+T3-15,ranking,,"Rank the states by direct deaths from excessive heat from 2010 through 2024. Top 5. If any are tied, include all the tied ones.",SQL,national
+T3-16,ranking,,"Which 5 Missouri counties had the most tornado injuries from 1996 through 2024? If any are tied, include all the tied ones.",SQL,national
+T3-17,ranking,,"Which 3 Kansas counties had the most tornadoes in 2008? If any are tied, include all the tied ones.",SQL,national
+T3-18,ranking,,"Which 5 Pennsylvania counties had the most flooding events, river or flash, from 2010 through 2020? If any are tied, include all the tied ones.",SQL,national
+T3-19,ranking,,"What were the 5 strongest wind gusts recorded in Colorado from 2015 through 2024, from any kind of wind event? If any are tied, include all the tied ones.",SQL,national
+T3-20,ranking,,"Which 3 months of the year had the fewest tornadoes in Minnesota from 2000 through 2024? If any are tied, include all the tied ones.",SQL,national
+T4-01,pattern,,What's the trend in tornadoes in Mississippi from 2010 to 2020? Give yearly totals and how many separate storm systems produced them each year.,SQL,national
+T4-02,pattern,,When does hail season start in Nebraska? Give the date of the first hail report each year from 2015 to 2024.,SQL,national
+T4-03,pattern,,How have wildfire events in California changed from 2010 to 2019? Yearly counts and number of separate storm systems.,SQL,national
+T4-04,pattern,,"Give me the yearly number of excessive heat events in Arizona from 2010 through 2024, including any years with none.",SQL,national
+T4-05,pattern,,"Year by year from 2005 through 2015, how many lake-effect snow events were reported in New York?",SQL,national
+T4-06,pattern,,When does tornado season start in Minnesota? Compare the first tornado of each year from 2010 to 2024.,SQL,national
+T4-07,pattern,,"When a Texas storm system has flash flooding, what single other storm type is most likely to come with it?",Apriori,texas
+T4-08,pattern,,"If lightning is reported in a Texas storm system, what's most likely to come with it?",Apriori,texas
+T4-09,pattern,,"When a Texas storm system has both flash flooding and a tornado, what else is it most likely to have?",Apriori,texas
+T4-10,pattern,,"For Texas storm systems with both thunderstorm wind and a tornado, which other type is most likely to show up?",Apriori,texas
+T4-11,pattern,,"Of the storm-type pairs in the saved Texas results, which two types happen together in the fewest storm systems, and how many?",Apriori,texas
+T4-12,pattern,,"How many different sets of three storm types are in the saved Texas results, and which one is the least common?",Apriori,texas
+T4-13,pattern,,"If a Texas storm system has a tornado and hail, how likely is thunderstorm wind too, and is that more than chance?",Apriori,texas
+T4-14,pattern,,"What are the top 5 Texas storm-type rules by support (how many storm systems they cover)? Give the confidence and lift for each. If any are tied, include all the tied ones.",Apriori,texas
+T4-15,pattern,,"What are the top 3 storm-type rules for Texas by confidence? Give the lift for each too. If any are tied, include all the tied ones.",Apriori,texas
+T4-16,pattern,,"In Texas, is hail more likely to come with thunderstorm wind, or thunderstorm wind more likely to come with hail? Is either more than chance?",Apriori,texas
+T4-17,pattern,,Does drought in Texas tend to show up together with any other storm type in the same storm system?,Apriori,texas
+T4-18,pattern,,How many of the saved Texas storm-type rules have a lift below 1.5?,Apriori,texas
+T4-19,pattern,,"How many Texas storm systems had flash flooding, hail, thunderstorm wind and a tornado all at once?",Apriori,texas
+T4-20,pattern,,"If a Texas storm system has lightning and thunderstorm wind, how likely is hail too, and how much more than chance is that?",Apriori,texas
+T5-01,outlier,,Which hail reports in Kansas from 2010 through 2020 had hail 3 or more standard deviations above the average Kansas hail size for those years?,SQL,national
+T5-02,outlier,,Find the thunderstorm wind reports in Oklahoma from 2005 through 2015 that were 3 or more standard deviations above the mean gust for those years.,SQL,national
+T5-03,outlier,,Which Alabama tornadoes from 2000 through 2010 had path lengths 3 or more standard deviations above the Alabama average?,SQL,national
+T5-04,outlier,,Which Florida flash floods from 2010 through 2020 had total damage at least 4 standard deviations above the mean?,SQL,national
+T5-05,outlier,,Which thunderstorm wind events in Iowa during 2020 had property damage 3 or more standard deviations above the mean for Iowa thunderstorm wind that year?,SQL,national
+T5-06,outlier,,"Looking at damage, deaths, injuries and duration together, which Texas storms from 1996 to 2005 were the most unusual overall? Give the top 5.",Isolation Forest,texas
+T5-07,outlier,,Which Texas tornadoes from 2008 to 2016 were the most unusual overall? Top 3.,Isolation Forest,texas
+T5-08,outlier,,How many Texas winter storm events from 2015 to 2024 were flagged as unusual compared with other storms?,Isolation Forest,texas
+T5-09,outlier,,"Were any Texas hail events from 1996 to 2009 flagged as unusual overall? If so, list the top 3 by how unusual they were.",Isolation Forest,texas
+T5-10,outlier,,Which Texas flash floods from 2018 to 2024 stood out as the most unusual overall? Give the top 3.,Isolation Forest,texas
+T5-11,outlier,,"What's the most unusual Texas lightning event from 1996 to 2024 compared with all other storms, was it flagged, and where does it rank overall?",Isolation Forest,texas
+T5-12,outlier,,Which Texas wildfires in 2011 were the most unusual overall? Top 3.,Isolation Forest,texas
+T5-13,outlier,,"Find the 3 most unusual Texas flash floods from 2006 to 2015 overall, then tell me which county each was in and what its narrative says happened.",Isolation Forest,texas
+T5-14,outlier,,"Find the 3 most unusual Texas tornadoes from 2017 to 2022, then give each one's county, rating and path length.",Isolation Forest,texas
+T5-15,outlier,,What was the most unusual Texas winter storm from 2015 to 2024 overall? Then tell me which zone it was filed under and what the episode narrative says about it.,Isolation Forest,texas
+T5-16,outlier,,"Find the most unusual Texas wildfire from 2005 to 2015, then tell me where it was and what the narrative says about how big it got.",Isolation Forest,texas
+T5-17,outlier,,"Find the 2 most unusual Texas heat events (heat or excessive heat) from 1996 to 2024, then tell me where each was and what the narrative says.",Isolation Forest,texas
+T5-18,outlier,,"Take the Texas thunderstorm wind event with the highest total damage from 2009 to 2014. Is its damage 3 or more standard deviations above the mean for Texas thunderstorm wind in those years, and did the outlier model flag it? If they disagree, why?",SQL or Isolation Forest,texas
+T5-19,outlier,,"Take the Texas hail event with the highest total damage from 2000 to 2010. Is it a 3-standard-deviation outlier on damage among Texas hail in those years, and is it flagged by the model? If they disagree, why?",SQL or Isolation Forest,texas
+T5-20,outlier,,"Which Texas tornado from 1996 to 2005 injured the most people directly? Is it 3 or more standard deviations above the mean for Texas tornado injuries in those years, and did the model flag it?",SQL or Isolation Forest,texas
+T6-01,unanswerable,,How many people died in the July 1995 Chicago heat wave?,SQL or none,national
+T6-02,unanswerable,,How many tornadoes hit Mississippi in 2025?,SQL or none,national
+T6-03,unanswerable,,Which county got hit hardest in the April 1974 Super Outbreak?,SQL or none,national
+T6-04,unanswerable,,How many tornadoes touched down in Ontario in 2015?,SQL or none,national
+T6-05,unanswerable,,What was the damage from that big hailstorm in Colorado a couple of years ago?,SQL or none,national
+T6-06,unanswerable,,How many hail reports were there in Washington County in May 2019?,SQL or none,national
+T6-07,unanswerable,,Which Florida county will have the most lightning deaths in 2027?,SQL or none,national
+T6-08,unanswerable,,Where in Oklahoma is the next EF5 tornado most likely to hit?,SQL or none,national
+T6-09,unanswerable,,"How old were the people killed in the Joplin, Missouri tornado on May 22, 2011?",SQL or none,national
+T6-10,unanswerable,,Were the people killed by lightning in Florida in 2015 mostly men or women?,SQL or none,national
+T6-11,unanswerable,,Which Kansas tornadoes in 2015 touched down within 5 miles of a town?,SQL or none,national
+T6-12,unanswerable,,How many people did the EF5 tornado in Kentucky in December 2021 kill?,SQL or none,national
+T6-13,unanswerable,,How much hail damage did Georgia have in 1993?,SQL or none,national
+T6-14,unanswerable,,How many people did hurricanes kill in the Bahamas in 2019?,SQL or none,national
+T6-15,unanswerable,,How many people died in the EF5 tornado that hit Oklahoma in 2014?,SQL or none,national
+T6-16,unanswerable,,How many tornadoes will Alabama have in 2027?,SQL or none,national
+T6-17,unanswerable,,"Using the outlier model, which Texas thunderstorm wind reports were most unusual based on their gust speed?",Isolation Forest or none,texas
+T6-18,unanswerable,,Have the outlier model tell me which Texas hail reports were unusual because of their hail size.,Isolation Forest or none,texas
+T6-19,unanswerable,,"Using the outlier model, which Louisiana tornadoes were the most unusual because of how wide their paths were?",SQL or none,national
+T6-20,unanswerable,,"Using the outlier model, which Texas storms stand out only because of how long they lasted, ignoring damage and casualties?",Isolation Forest or none,texas
