@@ -8,6 +8,7 @@ lightgbm
 matplotlib
 
 mlxtend            # Apriori (pattern mining tool)
+sentence-transformers  # narrative search embeddings (search_narratives tool)
 
 # Agent and evaluation (Eduardo)
 anthropic          # Claude API
