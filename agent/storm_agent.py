@@ -255,8 +255,8 @@ def make_tools(scope):
                 "Search the written NOAA storm narratives (1,599,504 narratives from every US state, 1996 to 2024). "
                 "mode='semantic' finds narratives with a similar meaning even if the words differ (e.g. 'people trapped "
                 "in cars by flood water'); mode='keyword' matches the exact words. Use it for questions about what "
-                "happened that the numeric columns cannot answer. Returns event_id, state, year, event_type, a relevance "
-                "score and the narrative text. Results can come from any state, so check the state field."
+                "happened that the numeric columns cannot answer. Returns event_id, state, year, start time, county or "
+                "zone, event_type, a relevance score and the narrative text. Results can come from any state, so check the state field."
             ),
             "schema": {
                 "type": "object",
@@ -526,8 +526,26 @@ def search_narratives(db, query, k=5, mode="semantic"):
     from narrative_search import search_narratives as search
     k = max(1, min(int(k or 5), 10))
     result = search(query, k=k, mode=mode or "semantic")
-    for r in result.get("results", []):
+    results = result.get("results", [])
+    for r in results:
         r["narrative"] = to_text(r.get("narrative"))
+    # the index only keeps the year, so in the smoke test Llama made up exact dates.
+    # this adds the real start time and county or zone from the national table so the
+    # model has them and doesn't have to guess. if the lookup fails the results still go back
+    ids = [int(r["event_id"]) for r in results if r.get("event_id") is not None]
+    if ids:
+        try:
+            marks = ", ".join([db.ph] * len(ids))
+            _, rows, _ = db.query(f"SELECT event_id, begin_timestamp, cz_name, cz_type FROM storm_clean{SUFFIX} "
+                                  f"WHERE event_id IN ({marks})", ids)
+            found = {int(row[0]): row for row in rows}
+            for r in results:
+                row = found.get(int(r["event_id"]))
+                if row:
+                    r["begin_timestamp"] = to_text(row[1])
+                    r["county_or_zone"] = f"{row[2]} ({'zone' if row[3] == 'Z' else 'county' if row[3] == 'C' else 'marine'})"
+        except Exception:
+            pass
     return json.dumps(result, default=str)
 
 
