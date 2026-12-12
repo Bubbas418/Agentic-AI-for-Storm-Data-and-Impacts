@@ -1,0 +1,16 @@
+# Suggested reviewers for changes. GitHub honors CODEOWNERS only when
+# these accounts have the required repository permissions.
+* @Bubbas418 @eduardomerchan-ct
+
+# Michael: data processing and models
+/DuckDB/ @Bubbas418
+/tools/ @Bubbas418
+
+# Eduardo: agent and evaluation
+/agent/ @eduardomerchan-ct
+/eval/ @eduardomerchan-ct
+
+# Shared documentation and results
+/docs/ @Bubbas418 @eduardomerchan-ct
+/README.md @Bubbas418 @eduardomerchan-ct
+/SECURITY.md @Bubbas418 @eduardomerchan-ct
