@@ -26,6 +26,19 @@ Place all 29 `StormEvents_details-...csv.gz` archives in `~/storm-data/raw` (on 
 
 The data pipeline parses text damage such as `50.00K` into dollars, converts timestamps, normalizes F/EF tornado ratings, keeps narratives and geographic columns, and creates `location_id` from state FIPS, location type and location FIPS. Missing reported damage is **NULL**, not zero. Impact severity uses the custom primary $50K/$1M thresholds and a $12K/$300K sensitivity alternative.
 
+### Download processed project artifacts
+
+The complete processed dataset, trained LightGBM models,
+and narrative embeddings are available in storm-handoff.zip.
+
+[Download processed data (4.2 GB)](https://uconn-my.sharepoint.com/:u:/g/personal/mfs23006_uconn_edu/IQD9OSqLmVqlRqtoAzosrXGEAcvqGmC7qOsBv04U0KS0xH8?e=GWw6Ru)
+
+A smaller sample is available at
+[sample/storm_clean_sample.csv](../sample/storm_clean_sample.csv).
+
+The sample contains 1,000 randomly selected rows from
+the cleaned national storm dataset.
+
 ## Rebuild locally
 
 Run from the repository root after installing `requirements.txt` and placing the NOAA archives in `~/storm-data/raw`:
