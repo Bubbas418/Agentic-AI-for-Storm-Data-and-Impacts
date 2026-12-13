@@ -87,8 +87,9 @@ The code on GitHub is not sufficient by itself to run the saved live model and l
     vectors.npy
 ```
 
-The trained no-location and sensitivity variants have their own similarly named model and category JSON files. A packaged copy of these artifacts is not provided in this repository. **A verified shared-file link or transfer instructions must be supplied by the maintainers before independent reproduction is possible.** Never assume the large archive is available merely because the source code is public.
+The trained no-location and sensitivity variants have their own similarly named model and category JSON files. A packaged copy of these artifacts is not provided in this repository. **The complete processed dataset, trained models, and narrative index are available through the OneDrive handoff link in the Processed data section above.** Never assume the large archive is available merely because the source code is public.
 
 ## Reproducibility notes
 
 The full dataset requires substantial compute, disk, and remote database capacity. Semantic similarity retrieves candidate narratives, and the agent still needs to verify that each candidate supports the requested claim. NWS active alerts are live and therefore cannot be reproduced from a later API call without archived responses.
+
